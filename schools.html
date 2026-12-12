@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073765">
+<title>विद्यालय | खेड़िया ग्राम पंचायत</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf4fa;color:#163653;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+header{background:#073765;color:#fff;padding:17px max(4%,calc((100% - 1100px)/2))}
+header a{color:#fff;text-decoration:none}
+header h1{margin:5px 0;font-size:25px}
+main{max-width:1050px;margin:22px auto;padding:0 14px 40px}
+.panel,.card{background:#fff;border:1px solid #d8e5ef;border-radius:14px;padding:17px;margin:14px 0;box-shadow:0 3px 10px #173d5c0b}
+h2{color:#073765;margin:5px 0 12px}
+h3{color:#0a477b;margin:5px 0}
+.muted{color:#687d90;font-size:13px}
+.field{width:100%;padding:11px;border:1px solid #cbd9e5;border-radius:8px;font:inherit;margin:5px 0 12px;background:white}
+.btn{border:0;border-radius:8px;background:#073765;color:white;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;margin:3px}
+.secondary{background:#e8f1f8;color:#073765}
+.danger{background:#ad2930;color:white}
+.hidden{display:none!important}
+.status{font-size:13px;color:#205a3d;min-height:20px;overflow-wrap:anywhere}
+.error{color:#ad2930}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
+.person{display:flex;align-items:center;gap:14px}
+.avatar{width:92px;height:92px;flex:0 0 92px;border-radius:50%;object-fit:cover;border:3px solid #d7e8f5;background:#edf4fa}
+footer{text-align:center;background:#062e52;color:#e4f1fa;padding:18px;font-size:13px}
+button:disabled{opacity:.6;cursor:wait}
+@media(max-width:520px){.person{align-items:flex-start}.avatar{width:76px;height:76px;flex-basis:76px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← मुख्य पृष्ठ</a>
+  <h1>📚 विद्यालय एवं संपर्क विवरण</h1>
+  <div>खेड़िया ग्राम पंचायत • पंचायत समिति मासलपुर • जिला करौली</div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>📚 विद्यालय एवं संपर्क विवरण</h2>
+    <p class="muted">Government School में Principal और Private School में Director की फोटो व संपर्क विवरण जोड़ें।</p>
+    <p id="admin-state" class="status">Admin स्थिति जांची जा रही है...</p>
+  </section>
+
+  <section id="admin-box" class="panel hidden">
+    <h2>🔐 Admin: जानकारी जोड़ें / बदलें</h2>
+    <form id="entry-form">
+      <label for="title">विद्यालय का नाम</label>
+      <input class="field" id="title" type="text" required maxlength="120">
+
+      <label for="schoolType">विद्यालय का प्रकार</label>
+      <select class="field" id="schoolType">
+        <option value="Government School">Government School</option>
+        <option value="Private School">Private School</option>
+      </select>
+
+      <label for="person">प्रधानाचार्य / Director का नाम</label>
+      <input class="field" id="person" type="text" maxlength="120">
+
+      <label for="phone">मोबाइल नंबर</label>
+      <input class="field" id="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
+
+      <label for="village">गांव</label>
+      <input class="field" id="village" type="text" maxlength="100" value="खेड़िया">
+
+      <label for="photo">फोटो (मोबाइल Gallery से)</label>
+      <input class="field" id="photo" type="file" accept="image/*">
+      <p class="muted">छोटी और साफ फोटो चुनें। फोटो अपने आप compress होगी।</p>
+
+      <button class="btn" id="save-btn" type="submit">Publish / Save</button>
+      <button class="btn secondary hidden" id="cancel-btn" type="button">Cancel</button>
+      <p id="form-status" class="status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>प्रकाशित जानकारी</h2>
+    <div id="records" class="grid">लोड हो रहा है...</div>
+  </section>
+</main>
+
+<footer>खेड़िया ग्राम पंचायत • यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
+
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {
+  getFirestore, collection, addDoc, doc, updateDoc, deleteDoc,
+  onSnapshot, serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+
+const $ = id => document.getElementById(id);
+const COLLECTION = 'schools';
+const ADMIN_EMAILS = [
+  'kakainarahul2004@gmail.com',
+  'tinkulalmeena05@gmail.com'
+];
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let allowed = false;
+let editId = null;
+let records = [];
+let unsubscribeSchools = null;
+
+function isAdmin(user) {
+  return !!user && ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+}
+
+function safeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[char]));
+}
+
+function collectForm() {
+  return {
+    title: $('title').value.trim(),
+    schoolType: $('schoolType').value,
+    person: $('person').value.trim(),
+    phone: $('phone').value.trim(),
+    village: $('village').value.trim()
+  };
+}
+
+function fillForm(record) {
+  $('title').value = record.title || '';
+  $('schoolType').value = record.schoolType || 'Government School';
+  $('person').value = record.person || '';
+  $('phone').value = record.phone || '';
+  $('village').value = record.village || '';
+  $('photo').value = '';
+}
+
+async function photoData(file) {
+  if (!file) return '';
+  if (!file.type.startsWith('image/')) {
+    throw new Error('कृपया image file चुनें।');
+  }
+
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error('फोटो खुल नहीं पाई। दूसरी फोटो चुनें।'));
+      image.src = objectUrl;
+    });
+
+    const maxSide = 480;
+    const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('फोटो compress नहीं हो पाई।');
+
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.60);
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
+function render(list) {
+  const box = $('records');
+  box.replaceChildren();
+
+  if (!list.length) {
+    box.textContent = 'अभी कोई जानकारी प्रकाशित नहीं है।';
+    return;
+  }
+
+  list.forEach(record => {
+    const card = document.createElement('article');
+    card.className = 'card';
+
+    const photo = record.photo
+      ? `<img class="avatar" src="${record.photo}" alt="विद्यालय प्रतिनिधि">`
+      : '<div class="avatar" aria-hidden="true"></div>';
+
+    card.innerHTML = `
+      <div class="person">
+        ${photo}
+        <div>
+          <h3>${safeText(record.title)}</h3>
+          <b>${safeText(record.schoolType)}</b><br>
+          ${safeText(record.person || 'नाम उपलब्ध नहीं')}<br>
+          मोबाइल: ${safeText(record.phone || 'उपलब्ध नहीं')}<br>
+          ${safeText(record.village || '')}
+        </div>
+      </div>`;
+
+    if (allowed) {
+      const controls = document.createElement('div');
+      controls.style.marginTop = '12px';
+      controls.innerHTML =
+        '<button class="btn secondary" type="button">Edit</button>' +
+        '<button class="btn danger" type="button">Delete</button>';
+
+      controls.children[0].addEventListener('click', () => beginEdit(record));
+      controls.children[1].addEventListener('click', async () => {
+        if (!confirm('क्या इस विद्यालय की जानकारी हटाना चाहते हैं?')) return;
+        try {
+          await deleteDoc(doc(db, COLLECTION, record.id));
+          $('form-status').textContent = 'जानकारी delete हो गई।';
+          $('form-status').classList.remove('error');
+        } catch (error) {
+          showError('Delete नहीं हुआ: ' + error.message);
+        }
+      });
+
+      card.append(controls);
+    }
+    box.append(card);
+  });
+}
+
+function showError(message) {
+  $('form-status').textContent = message;
+  $('form-status').classList.add('error');
+}
+
+function resetForm() {
+  editId = null;
+  $('entry-form').reset();
+  $('village').value = 'खेड़िया';
+  $('save-btn').textContent = 'Publish / Save';
+  $('cancel-btn').classList.add('hidden');
+}
+
+function beginEdit(record) {
+  editId = record.id;
+  fillForm(record);
+  $('save-btn').textContent = 'Update';
+  $('cancel-btn').classList.remove('hidden');
+  $('admin-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('cancel-btn').addEventListener('click', () => {
+  resetForm();
+  $('form-status').textContent = '';
+  $('form-status').classList.remove('error');
+});
+
+$('entry-form').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!allowed || !isAdmin(auth.currentUser)) {
+    showError('Admin login required. पहले live-news.html पर Admin login करें।');
+    return;
+  }
+
+  const data = collectForm();
+  if (!data.title) {
+    showError('विद्यालय का नाम भरें।');
+    return;
+  }
+
+  const saveButton = $('save-btn');
+  saveButton.disabled = true;
+  saveButton.textContent = 'Saving...';
+  $('form-status').classList.remove('error');
+  $('form-status').textContent = 'जानकारी सेव हो रही है...';
+
+  try {
+    const file = $('photo').files?.[0];
+    if (file) data.photo = await photoData(file);
+
+    if (editId) {
+      data.updatedAt = serverTimestamp();
+      await updateDoc(doc(db, COLLECTION, editId), data);
+      $('form-status').textContent = 'विद्यालय की जानकारी सफलतापूर्वक update हो गई।';
+    } else {
+      data.createdAt = serverTimestamp();
+      data.createdBy = auth.currentUser.email;
+      await addDoc(collection(db, COLLECTION), data);
+      $('form-status').textContent = 'विद्यालय की जानकारी सफलतापूर्वक publish हो गई।';
+    }
+
+    resetForm();
+  } catch (error) {
+    showError('Save नहीं हुआ: ' + error.message);
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = editId ? 'Update' : 'Publish / Save';
+  }
+});
+
+onAuthStateChanged(auth, user => {
+  allowed = isAdmin(user);
+  $('admin-box').classList.toggle('hidden', !allowed);
+  $('admin-state').textContent = allowed
+    ? 'Admin login: ' + user.email
+    : 'Admin सुविधा के लिए live-news.html पर पहले Login करें।';
+  render(records);
+});
+
+try {
+  unsubscribeSchools = onSnapshot(
+    collection(db, COLLECTION),
+    snapshot => {
+      records = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+      records.sort((a, b) =>
+        (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)
+      );
+      render(records);
+    },
+    error => {
+      $('records').textContent = 'जानकारी लोड नहीं हुई: ' + error.message;
+    }
+  );
+} catch (error) {
+  $('records').textContent = 'Firebase error: ' + error.message;
+}
+</script>
+</body>
+</html>
