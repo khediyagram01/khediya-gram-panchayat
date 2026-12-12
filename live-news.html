@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="खेड़िया ग्राम पंचायत की लाइव खबरें और जनहित अपडेट">
+<meta name="theme-color" content="#073765">
+<title>Live News | खेड़िया ग्राम पंचायत</title>
+<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}
+body{background:#edf4fa;color:#163653;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0;line-height:1.6}
+.head{background:#073765;color:#fff;padding:18px max(5%,calc((100% - 1050px)/2))}
+.head a{color:#fff;text-decoration:none}.head h1{margin:0;font-size:26px}
+.page{max-width:1000px;margin:22px auto;padding:0 16px 40px}
+.panel{background:#fff;border:1px solid #d8e5ef;border-radius:14px;padding:20px;margin:15px 0}
+.live-label{display:inline-flex;align-items:center;gap:8px;background:#e51f2a;color:#fff;border-radius:22px;padding:5px 13px;font-weight:900}
+.dot{width:9px;height:9px;background:#fff;border-radius:50%;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.field{width:100%;padding:11px;border:1px solid #cbd9e5;border-radius:8px;font:inherit;margin:6px 0 12px}
+.btn{border:0;border-radius:8px;background:#073765;color:white;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;margin:3px}
+.btn.secondary{background:#e8f1f8;color:#073765}.btn.danger{background:#ad2930}
+.news{border:1px solid #dce6ee;border-left:4px solid #e51f2a;border-radius:10px;padding:15px;margin:12px 0;background:#fff}
+.date{font-size:12px;color:#6b7e90}.muted{color:#65788b;font-size:13px}
+.hidden{display:none!important}a{color:#07558b}.status{font-size:13px;color:#205a3d}
+.admin-subhead{font-size:18px;color:#073765;margin:0 0 8px}
+.admin-summary{cursor:pointer;font-weight:750;color:#073765;list-style:none;padding:4px 0;display:flex;justify-content:space-between}.admin-summary::-webkit-details-marker{display:none}.admin-summary:after{content:"＋";font-size:20px;color:#0878bd}details[open]>.admin-summary:after{content:"−"}
+</style>
+</head>
+<body>
+<header class="head">
+  <a href="index.html">← मुख्य पृष्ठ</a>
+  <h1>📡 LIVE NEWS & UPDATES</h1>
+  <div>खेड़िया ग्राम पंचायत • ताजा खबरें और जनहित सूचनाएं</div>
+</header>
+
+<main class="page">
+  <section class="panel">
+    <span class="live-label"><span class="dot"></span> LIVE UPDATES</span>
+    <h2>ग्राम पंचायत की ताजा खबरें</h2>
+    <p class="muted">यहां अधिकृत प्रशासक द्वारा प्रकाशित विस्तृत खबरें और अपडेट दिखाई देंगे।</p>
+    <div id="news-list" aria-live="polite">खबरें लोड हो रही हैं...</div>
+  </section>
+
+  <section class="panel">
+    <details id="login-details"><summary class="admin-summary">🔐 प्रशासकीय लॉगिन</summary>
+    <p class="muted">लॉगिन के बाद ऊपर की छोटी सूचना और नीचे की विस्तृत खबरें अलग-अलग नियंत्रित की जा सकती हैं।</p>
+    <label for="admin-email">ईमेल</label>
+    <input class="field" id="admin-email" type="email" autocomplete="username" placeholder="Admin email">
+    <label for="admin-password">पासवर्ड</label>
+    <input class="field" id="admin-password" type="password" autocomplete="current-password" placeholder="Password">
+    <button class="btn" id="login-btn" type="button">Login</button>
+    <button class="btn secondary" id="logout-btn" type="button">Logout</button>
+    <p class="status" id="admin-status" aria-live="polite">Guest mode</p>
+    </details>
+  </section>
+
+  <!-- TOP TICKER ADMIN: controls ONLY the red ticker on index.html -->
+  <section class="panel hidden" id="top-news-admin">
+    <details id="top-news-details"><summary class="admin-summary">🔴 ऊपर LIVE NEWS की सूचना जोड़ें / बदलें</summary>
+    <p class="muted">यहां लिखी छोटी सूचना केवल Homepage के ऊपर लाल LIVE NEWS ticker में चलेगी। नीचे की विस्तृत खबरों पर इसका असर नहीं होगा।</p>
+    <label for="top-news-description">सूचना का संक्षिप्त विवरण</label>
+    <textarea class="field" id="top-news-description" rows="2" maxlength="180" placeholder="उदाहरण: ग्राम सभा की बैठक रविवार सुबह 11 बजे अटल सेवा केंद्र पर होगी।"></textarea>
+    <button class="btn" id="top-news-publish" type="button">ऊपर सूचना Publish करें</button>
+    <p class="status" id="top-news-status" aria-live="polite"></p>
+    <h3 class="admin-subhead">ऊपर चल रही सूचनाएं</h3>
+    <div id="top-news-admin-list">सूचनाएं लोड हो रही हैं...</div>
+    </details>
+  </section>
+
+  <!-- BOTTOM NEWS ADMIN: controls ONLY the detailed news below -->
+  <section class="panel hidden" id="news-form-box">
+    <details id="news-details"><summary class="admin-summary">📰 विस्तृत खबर जोड़ें / बदलें</summary>
+    <h2 id="form-heading">नीचे नई विस्तृत खबर प्रकाशित करें</h2>
+    <p class="muted">यहां प्रकाशित खबर केवल इसी LIVE NEWS & UPDATES पेज पर दिखाई देगी; Homepage के ऊपर ticker में नहीं।</p>
+    <label for="news-title">शीर्षक</label>
+    <input class="field" id="news-title" maxlength="140" placeholder="खबर का शीर्षक">
+    <label for="news-description">विवरण</label>
+    <textarea class="field" id="news-description" rows="4" maxlength="3000" placeholder="खबर का पूरा विवरण"></textarea>
+    <label for="news-link">संबंधित लिंक (वैकल्पिक)</label>
+    <input class="field" id="news-link" type="url" placeholder="https://...">
+    <button class="btn" id="publish-btn" type="button">नीचे की खबर Publish करें</button>
+    <button class="btn secondary hidden" id="cancel-edit-btn" type="button">Cancel Edit</button>
+    <p class="status" id="publish-status" aria-live="polite"></p>
+    </details>
+  </section>
+
+  <section class="panel">
+    <p class="muted">सुरक्षा: वेबसाइट में Admin ईमेल की सूची केवल अतिरिक्त UI नियंत्रण है। वास्तविक सुरक्षा Firebase Authentication और Firestore Security Rules से लागू होनी चाहिए। Firebase configuration उपलब्ध न होने पर लॉगिन/खबरें काम नहीं करेंगी।</p>
+  </section>
+</main>
+
+<script type="module">
+const el = id => document.getElementById(id);
+const list = el('news-list');
+let editingId = null;
+
+try {
+  const { firebaseConfig } = await import('./firebase-config.js');
+  const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');
+  const {
+    getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+  } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+  const {
+    getFirestore, collection, addDoc, getDocs, query, orderBy,
+    serverTimestamp, deleteDoc, doc, updateDoc, onSnapshot
+  } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+
+  const ADMIN_EMAILS = ['kakainarahul2004@gmail.com', 'tinkulalmeena05@gmail.com'];
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const isAdmin = user => !!user && ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+
+  el('login-btn').addEventListener('click', async () => {
+    const email = el('admin-email').value.trim().toLowerCase();
+    const password = el('admin-password').value;
+    if (!email || !password) {
+      el('admin-status').textContent = 'ईमेल और पासवर्ड दोनों भरें।';
+      return;
+    }
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      el('admin-password').value = '';
+    } catch (e) {
+      el('admin-status').textContent = 'Login नहीं हुआ: ' + e.message;
+    }
+  });
+
+  el('logout-btn').addEventListener('click', async () => {
+    try { await signOut(auth); }
+    catch (e) { el('admin-status').textContent = e.message; }
+  });
+
+  // TOP TICKER: separate Firestore collection "topTicker"
+  el('top-news-publish').addEventListener('click', async () => {
+    const user = auth.currentUser;
+    const description = el('top-news-description').value.trim();
+    if (!isAdmin(user)) {
+      el('top-news-status').textContent = 'Admin login required.';
+      return;
+    }
+    if (!description) {
+      el('top-news-status').textContent = 'कृपया सूचना का विवरण लिखें।';
+      return;
+    }
+    try {
+      await addDoc(collection(db, 'topTicker'), {
+        description,
+        createdAt: serverTimestamp(),
+        createdBy: user.email
+      });
+      el('top-news-description').value = '';
+      el('top-news-status').textContent = 'ऊपर की सूचना Publish हो गई।';
+    } catch (e) {
+      el('top-news-status').textContent = 'Publish नहीं हुआ: ' + e.message;
+    }
+  });
+
+  function renderTopTickerAdmin(snapshot) {
+    const box = el('top-news-admin-list');
+    box.replaceChildren();
+    if (snapshot.empty) {
+      box.textContent = 'अभी ऊपर के लिए कोई सूचना प्रकाशित नहीं है।';
+      return;
+    }
+    snapshot.forEach(item => {
+      const data = item.data();
+      const row = document.createElement('article');
+      row.className = 'news';
+      const p = document.createElement('p');
+      p.textContent = data.description || '';
+      const date = document.createElement('p');
+      date.className = 'date';
+      date.textContent = data.createdAt?.toDate
+        ? data.createdAt.toDate().toLocaleString('hi-IN')
+        : 'नई सूचना';
+      const del = document.createElement('button');
+      del.className = 'btn danger';
+      del.textContent = 'ऊपर से हटाएं';
+      del.addEventListener('click', async () => {
+        if (!confirm('क्या आप यह सूचना ऊपर के ticker से हटाना चाहते हैं?')) return;
+        try {
+          await deleteDoc(doc(db, 'topTicker', item.id));
+        } catch (e) {
+          el('top-news-status').textContent = 'Delete नहीं हुआ: ' + e.message;
+        }
+      });
+      row.append(p, date, del);
+      box.append(row);
+    });
+  }
+
+  // Realtime list for the top-only admin panel
+  onSnapshot(
+    query(collection(db, 'topTicker'), orderBy('createdAt', 'desc')),
+    snapshot => renderTopTickerAdmin(snapshot),
+    error => {
+      el('top-news-admin-list').textContent = 'ऊपर की सूचनाएं लोड नहीं हुईं: ' + error.message;
+    }
+  );
+
+  // BOTTOM DETAILED NEWS: separate existing collection "news"
+  function resetForm() {
+    editingId = null;
+    el('news-title').value = '';
+    el('news-description').value = '';
+    el('news-link').value = '';
+    el('form-heading').textContent = 'नीचे नई विस्तृत खबर प्रकाशित करें';
+    el('publish-btn').textContent = 'नीचे की खबर Publish करें';
+    el('cancel-edit-btn').classList.add('hidden');
+  }
+  el('cancel-edit-btn').addEventListener('click', resetForm);
+
+  el('publish-btn').addEventListener('click', async () => {
+    const user = auth.currentUser;
+    if (!isAdmin(user)) {
+      el('publish-status').textContent = 'Admin login required.';
+      return;
+    }
+    const title = el('news-title').value.trim();
+    const description = el('news-description').value.trim();
+    const link = el('news-link').value.trim();
+    if (!title || !description) {
+      el('publish-status').textContent = 'शीर्षक और विवरण दोनों भरें।';
+      return;
+    }
+    if (link && !/^https:\/\//i.test(link)) {
+      el('publish-status').textContent = 'Link https:// से शुरू होना चाहिए।';
+      return;
+    }
+    try {
+      if (editingId) {
+        await updateDoc(doc(db, 'news', editingId), {
+          title, description, link, updatedAt: serverTimestamp()
+        });
+        el('publish-status').textContent = 'नीचे की खबर Update हो गई।';
+      } else {
+        await addDoc(collection(db, 'news'), {
+          title, description, link,
+          createdAt: serverTimestamp(),
+          createdBy: user.email
+        });
+        el('publish-status').textContent = 'नीचे की खबर Publish हो गई।';
+      }
+      resetForm();
+      el('news-details').open = false;
+    } catch (e) {
+      el('publish-status').textContent = 'Save नहीं हुआ: ' + e.message;
+    }
+  });
+
+  function renderBottomNews(snapshot) {
+    list.replaceChildren();
+    if (snapshot.empty) {
+      list.textContent = 'अभी कोई विस्तृत खबर प्रकाशित नहीं हुई है।';
+      return;
+    }
+    snapshot.forEach(item => {
+      const d = item.data();
+      const card = document.createElement('article');
+      card.className = 'news';
+
+      const badge = document.createElement('span');
+      badge.className = 'live-label';
+      badge.textContent = 'LIVE UPDATE';
+
+      const h = document.createElement('h3');
+      h.textContent = d.title || 'बिना शीर्षक की सूचना';
+
+      const p = document.createElement('p');
+      p.textContent = d.description || '';
+
+      const date = document.createElement('p');
+      date.className = 'date';
+      date.textContent = d.createdAt?.toDate
+        ? d.createdAt.toDate().toLocaleString('hi-IN')
+        : 'नई सूचना';
+
+      card.append(badge, h, p, date);
+
+      if (d.link && /^https:\/\//i.test(d.link)) {
+        const a = document.createElement('a');
+        a.href = d.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = 'संबंधित लिंक देखें ↗';
+        card.append(a);
+      }
+
+      if (isAdmin(auth.currentUser)) {
+        const edit = document.createElement('button');
+        edit.className = 'btn secondary';
+        edit.textContent = 'Edit';
+        edit.addEventListener('click', () => {
+          editingId = item.id;
+          el('news-title').value = d.title || '';
+          el('news-description').value = d.description || '';
+          el('news-link').value = d.link || '';
+          el('form-heading').textContent = 'नीचे की खबर Edit करें';
+          el('publish-btn').textContent = 'Update News';
+          el('cancel-edit-btn').classList.remove('hidden');
+          el('news-details').open = true;
+          el('news-form-box').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        const del = document.createElement('button');
+        del.className = 'btn danger';
+        del.textContent = 'Delete';
+        del.addEventListener('click', async () => {
+          if (!confirm('क्या आप यह विस्तृत खबर delete करना चाहते हैं?')) return;
+          try {
+            await deleteDoc(doc(db, 'news', item.id));
+          } catch (e) {
+            alert('Delete नहीं हुआ: ' + e.message);
+          }
+        });
+        card.append(edit, del);
+      }
+      list.append(card);
+    });
+  }
+
+  onSnapshot(
+    query(collection(db, 'news'), orderBy('createdAt', 'desc')),
+    snapshot => renderBottomNews(snapshot),
+    error => {
+      list.textContent = 'विस्तृत खबरें लोड नहीं हुईं: ' + error.message;
+    }
+  );
+
+  onAuthStateChanged(auth, user => {
+    const allowed = isAdmin(user);
+    el('top-news-admin').classList.toggle('hidden', !allowed);
+    el('news-form-box').classList.toggle('hidden', !allowed);
+    el('admin-status').textContent = allowed
+      ? 'Admin login: ' + user.email
+      : (user ? 'इस ईमेल को Admin permission नहीं है।' : 'Guest mode');
+  });
+
+} catch (e) {
+  list.textContent = 'Live News service connect नहीं हुई। firebase-config.js और Firebase setup जांचें: ' + e.message;
+  el('admin-status').textContent = 'Firebase configuration या setup में समस्या है।';
+}
+</script>
+</body>
+</html>
