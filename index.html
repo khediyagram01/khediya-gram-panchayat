@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Khediya Gram Panchayat - notices, public information, development updates and village services.">
+<title>Khediya Gram Panchayat</title>
+<style>
+:root{--green:#176b45;--deep:#104b34;--gold:#e7b84b;--paper:#f5f8f5;--ink:#1c2b23;--muted:#64736a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit;text-decoration:none}.top{background:var(--deep);color:white;padding:7px 5%;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{background:white;padding:16px 5%;display:flex;align-items:center;gap:14px;border-bottom:1px solid #e4ebe5}
+.seal{width:58px;height:58px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:26px;flex:none}
+.brand h1{font-size:clamp(20px,3vw,29px);margin:0;color:var(--deep);line-height:1.25}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}
+nav{background:var(--green);padding:0 5%;display:flex;gap:0;overflow-x:auto;color:white}
+nav a{padding:13px 15px;white-space:nowrap;font-size:14px}nav a:hover{background:var(--deep)}
+.hero{padding:58px 5%;background:linear-gradient(110deg,rgba(10,57,38,.92),rgba(23,107,69,.76)),linear-gradient(135deg,#9dbda4,#e9d9a8);color:white}
+.hero-inner{max-width:1100px;margin:auto}.eyebrow{color:#f4d78e;font-weight:bold;letter-spacing:1px;font-size:13px}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.18;margin:10px 0}.hero p{max-width:680px;color:#edf5ef}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:11px 18px;border-radius:7px;background:var(--gold);color:#263426;font-weight:bold}.btn.alt{background:transparent;border:1px solid white;color:white}
+.wrap{max-width:1100px;margin:auto;padding:34px 5%}.section-title{margin-bottom:20px}.section-title h2{margin:0;color:var(--deep);font-size:25px}.section-title p{margin:5px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border:1px solid #e5ece6;border-radius:12px;padding:19px;box-shadow:0 3px 14px rgba(15,60,35,.045)}
+.card .ico{font-size:27px}.card h3{margin:8px 0 5px;color:var(--deep);font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+.notice{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid #e8eee9;padding:13px 0}.notice:last-child{border:0}.tag{font-size:11px;background:#edf6ef;color:var(--green);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.callout{background:#eaf3ec;border-left:4px solid var(--green);padding:17px;border-radius:8px}
+footer{background:#103f2d;color:#e8f1eb;padding:30px 5%;margin-top:25px}footer .foot{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer p{margin:4px 0;color:#c9d9ce;font-size:13px}
+.small{font-size:12px;color:var(--muted)}.lang{margin-left:auto;align-self:center;border:1px solid #cbd9cf;background:white;border-radius:6px;padding:8px}
+@media(max-width:600px){header{padding:12px 4%}.seal{width:48px;height:48px}.top{padding:7px 4%}.hero{padding:42px 5%}.wrap{padding:28px 5%}.lang{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><span>जन सेवा • पारदर्शिता • ग्राम विकास</span><span>Welcome to Khediya Gram Panchayat</span></div>
+<header>
+  <div class="seal" aria-hidden="true">🌿</div>
+  <div class="brand"><h1>Khediya Gram Panchayat</h1><p>ग्राम पंचायत खेड़िया | Village information & public updates</p></div>
+  <button class="lang" onclick="toggleLang()">हिंदी / English</button>
+</header>
+<nav>
+  <a href="#home">मुख्य पृष्ठ / Home</a><a href="#about">हमारे बारे में / About</a><a href="#notices">सूचनाएं / Notices</a><a href="#works">विकास कार्य / Works</a><a href="#schemes">योजनाएं / Schemes</a><a href="#gallery">गैलरी / Gallery</a><a href="#contact">संपर्क / Contact</a>
+</nav>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+  <div class="eyebrow">OUR VILLAGE • OUR PRIDE</div>
+  <h2>खेड़िया ग्राम पंचायत में आपका स्वागत है</h2>
+  <p>गांव की सूचनाएं, ग्राम सभा, विकास कार्य और जनहित से जुड़ी जानकारी एक ही स्थान पर। हमारा उद्देश्य है कि हर नागरिक तक सही जानकारी सरलता से पहुंचे।</p>
+  <div class="actions"><a class="btn" href="#notices">Latest Notices / नवीनतम सूचना</a><a class="btn alt" href="#contact">Contact Panchayat / संपर्क करें</a></div>
+</div></section>
+
+<section class="wrap" id="about"><div class="section-title"><h2>हमारी ग्राम पंचायत / About Our Panchayat</h2><p>खेड़िया गांव से जुड़ी बुनियादी जानकारी।</p></div>
+<div class="grid">
+  <article class="card"><div class="ico">🏡</div><h3>गांव का परिचय</h3><p>यहां खेड़िया गांव का इतिहास, भौगोलिक जानकारी और प्रमुख सुविधाओं का परिचय जोड़ा जाएगा।</p></article>
+  <article class="card"><div class="ico">🤝</div><h3>पंचायत नेतृत्व</h3><p>सरपंच, उपसरपंच, वार्ड पंच और पंचायत प्रतिनिधियों की सत्यापित जानकारी यहां प्रकाशित होगी।</p></article>
+  <article class="card"><div class="ico">📍</div><h3>पंचायत क्षेत्र</h3><p>पंचायत का पता, संबंधित ब्लॉक/पंचायत समिति और जिला विवरण यहां जोड़ा जाएगा।</p></article>
+</div></section>
+
+<section class="wrap" id="notices"><div class="section-title"><h2>नवीनतम सूचनाएं / Latest Notices</h2><p>पंचायत की आधिकारिक रूप से जारी सूचनाएं यहां प्रदर्शित होंगी।</p></div>
+<div class="card">
+  <div class="notice"><div><strong>सूचना / Notice</strong><div class="small">नई सूचना प्रकाशित होने पर उसका शीर्षक, तारीख और PDF लिंक यहां जोड़ा जाएगा।</div></div><span class="tag">अपडेट करें</span></div>
+  <div class="notice"><div><strong>ग्राम सभा / Gram Sabha</strong><div class="small">बैठक की तारीख, समय, स्थान और एजेंडा यहां प्रकाशित करें।</div></div><span class="tag">अपडेट करें</span></div>
+  <div class="notice"><div><strong>जनहित सूचना / Public Notice</strong><div class="small">नागरिकों के लिए जरूरी घोषणाएं यहां जोड़ी जाएंगी।</div></div><span class="tag">अपडेट करें</span></div>
+</div></section>
+
+<section class="wrap" id="works"><div class="section-title"><h2>ग्राम विकास कार्य / Development Works</h2><p>स्वीकृत, जारी और पूर्ण कार्यों की जानकारी पारदर्शी रूप से साझा करें।</p></div>
+<div class="grid">
+  <article class="card"><div class="ico">🚰</div><h3>पेयजल व्यवस्था</h3><p>पानी की उपलब्धता, टंकी, पाइपलाइन और मरम्मत संबंधी अपडेट।</p></article>
+  <article class="card"><div class="ico">🛣️</div><h3>सड़क एवं नाली</h3><p>सड़क, नाली और सार्वजनिक आधारभूत सुविधाओं के कार्य।</p></article>
+  <article class="card"><div class="ico">⚽</div><h3>खेल मैदान</h3><p>खेल मैदान और युवाओं के लिए खेल सुविधाओं से संबंधित अपडेट।</p></article>
+  <article class="card"><div class="ico">🐄</div><h3>पशु एवं चरागाह</h3><p>पशुओं के लिए पानी, आश्रय और चारागाह से जुड़ी जानकारी।</p></article>
+</div></section>
+
+<section class="wrap" id="schemes"><div class="section-title"><h2>सरकारी योजनाएं / Government Schemes</h2><p>योजना की पात्रता और आवेदन की जानकारी हमेशा संबंधित आधिकारिक विभाग से सत्यापित करें।</p></div>
+<div class="grid">
+  <article class="card"><h3>ग्रामीण आवास</h3><p>आवास योजनाओं की जानकारी और आधिकारिक आवेदन लिंक यहां जोड़ा जाएगा।</p></article>
+  <article class="card"><h3>रोजगार एवं आजीविका</h3><p>ग्रामीण रोजगार और आजीविका योजनाओं की जानकारी।</p></article>
+  <article class="card"><h3>स्वच्छता एवं स्वास्थ्य</h3><p>स्वच्छता, पेयजल और स्वास्थ्य कार्यक्रमों की जानकारी।</p></article>
+</div></section>
+
+<section class="wrap" id="gallery"><div class="section-title"><h2>फोटो गैलरी / Village Gallery</h2><p>गांव और विकास कार्यों की वास्तविक तस्वीरें यहां जोड़ी जाएंगी।</p></div>
+<div class="grid"><div class="card"><div class="ico">📷</div><h3>ग्राम पंचायत भवन</h3><p>फोटो अपलोड करना बाकी है।</p></div><div class="card"><div class="ico">🌳</div><h3>गांव की सुविधाएं</h3><p>फोटो अपलोड करना बाकी है।</p></div><div class="card"><div class="ico">🏗️</div><h3>विकास कार्य</h3><p>कार्य की वास्तविक तस्वीरें और तारीख जोड़ें।</p></div></div></section>
+
+<section class="wrap" id="contact"><div class="section-title"><h2>संपर्क करें / Contact Us</h2><p>नागरिक सुझाव और संपर्क विवरण।</p></div>
+<div class="callout"><strong>Khediya Gram Panchayat</strong><p>पता: ग्राम खेड़िया, पंचायत समिति मसालपुर, जिला करौली, राजस्थान — कृपया आधिकारिक पते की पुष्टि करके ही प्रकाशित करें।</p><p>फोन / ईमेल: पंचायत द्वारा सत्यापित संपर्क विवरण यहां जोड़ें।</p><p class="small">यह वेबसाइट प्रारंभिक सूचना-पोर्टल नमूना है। यह सरकारी वेबसाइट होने का दावा नहीं करती। प्रकाशित करने से पहले सभी विवरण संबंधित पंचायत/अधिकृत अधिकारी से सत्यापित करें।</p></div>
+</section>
+</main>
+<footer><div class="foot"><div><strong>Khediya Gram Panchayat</strong><p>ग्राम विकास में जनभागीदारी और पारदर्शिता।</p></div><div><p>© <span id="year"></span> Khediya Gram Panchayat</p><p>Community information website</p></div></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+let english=false;
+function toggleLang(){
+ english=!english;
+ document.documentElement.lang=english?'en':'hi';
+ document.querySelector('.hero h2').textContent=english?'Welcome to Khediya Gram Panchayat':'खेड़िया ग्राम पंचायत में आपका स्वागत है';
+ document.querySelector('.hero p').textContent=english?'Find village notices, Gram Sabha updates, development works and public information in one place.':'गांव की सूचनाएं, ग्राम सभा, विकास कार्य और जनहित से जुड़ी जानकारी एक ही स्थान पर। हमारा उद्देश्य है कि हर नागरिक तक सही जानकारी सरलता से पहुंचे।';
+}
+</script>
+</body></html>
