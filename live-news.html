@@ -131,7 +131,11 @@ try {
   const isAdmin = user => !!user && ADMIN_PHONES.includes(user.phoneNumber || '');
 
   el('send-otp-btn').addEventListener('click', async () => {
-    const phone = el('admin-phone').value.replace(/[\\s()-]/g, '');
+    const rawPhone = el('admin-phone').value.trim();
+    const digits = rawPhone.replace(/\\D/g, '');
+    const phone = digits.length === 10
+      ? '+91' + digits
+      : (digits.length === 12 && digits.startsWith('91') ? '+' + digits : (rawPhone.startsWith('+') ? '+' + digits : ''));
     if (!/^\\+91[6-9]\\d{9}$/.test(phone)) {
       el('admin-status').textContent = 'कृपया सही भारतीय मोबाइल नंबर +91 के साथ भरें।';
       return;
@@ -143,12 +147,12 @@ try {
     try {
       el('send-otp-btn').disabled = true;
       if (recaptchaVerifier) recaptchaVerifier.clear();
-      recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+      recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'normal' });
       confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
       el('otp-entry').classList.remove('hidden');
       el('admin-status').textContent = 'OTP भेज दिया गया है। SMS में आया 6 अंकों का OTP भरें।';
     } catch (e) {
-      el('admin-status').textContent = 'OTP नहीं भेजा जा सका: ' + e.message;
+      el('admin-status').textContent = 'OTP नहीं भेजा जा सका (' + (e.code || 'error') + '): ' + e.message;
       if (recaptchaVerifier) { recaptchaVerifier.clear(); recaptchaVerifier = null; }
     } finally {
       el('send-otp-btn').disabled = false;
