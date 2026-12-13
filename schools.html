@@ -6,29 +6,19 @@
 <meta name="theme-color" content="#073765">
 <title>विद्यालय | खेड़िया ग्राम पंचायत</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#edf4fa;color:#163653;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
-header{background:#073765;color:#fff;padding:17px max(4%,calc((100% - 1100px)/2))}
-header a{color:#fff;text-decoration:none}
-header h1{margin:5px 0;font-size:25px}
-main{max-width:1050px;margin:22px auto;padding:0 14px 40px}
-.panel,.card{background:#fff;border:1px solid #d8e5ef;border-radius:14px;padding:17px;margin:14px 0;box-shadow:0 3px 10px #173d5c0b}
-h2{color:#073765;margin:5px 0 12px}
-h3{color:#0a477b;margin:5px 0}
-.muted{color:#687d90;font-size:13px}
-.field{width:100%;padding:11px;border:1px solid #cbd9e5;border-radius:8px;font:inherit;margin:5px 0 12px;background:white}
-.btn{border:0;border-radius:8px;background:#073765;color:white;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;margin:3px}
-.secondary{background:#e8f1f8;color:#073765}
-.danger{background:#ad2930;color:white}
-.hidden{display:none!important}
-.status{font-size:13px;color:#205a3d;min-height:20px;overflow-wrap:anywhere}
-.error{color:#ad2930}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
-.person{display:flex;align-items:center;gap:14px}
-.avatar{width:92px;height:92px;flex:0 0 92px;border-radius:50%;object-fit:cover;border:3px solid #d7e8f5;background:#edf4fa}
-footer{text-align:center;background:#062e52;color:#e4f1fa;padding:18px;font-size:13px}
-button:disabled{opacity:.6;cursor:wait}
-@media(max-width:520px){.person{align-items:flex-start}.avatar{width:76px;height:76px;flex-basis:76px}}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#14213a;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+.mast{background:#fff;display:grid;grid-template-columns:125px 1fr 205px;align-items:center;gap:14px;padding:10px max(18px,4vw);border-bottom:1px solid #e4e9f1}.gov{text-align:center;font-weight:800;color:#111}.gov span{display:block;font-size:38px}.center{text-align:center;color:#092b63}.center h1{font-size:clamp(23px,3vw,38px);line-height:1.1;margin:0;font-weight:900}.center b{font-size:clamp(15px,1.8vw,21px);color:#111}.center p{margin:2px 0 0;font-size:13px;font-weight:700}.slogan{text-align:center;color:#164326;font-weight:800}.slogan span{font-size:35px;display:block}
+nav{background:#092e68;display:flex;justify-content:center;flex-wrap:wrap;box-shadow:0 3px 8px #0b244b30}nav a{color:white;text-decoration:none;padding:12px 13px;font-weight:800;font-size:13px}nav a:hover,nav a.active{background:#ffdf58;color:#09244f}
+.hero{position:relative;max-width:1500px;margin:auto;min-height:165px;overflow:hidden;background:linear-gradient(110deg,#06265d,#0756a2);color:#fff;display:flex;align-items:center;border-bottom:5px solid #f1c329}.hero:after{content:"";position:absolute;right:0;top:0;width:52%;height:100%;background:linear-gradient(90deg,#0756a288,transparent),url('images/atal-seva-kendra-hero.png') center/cover no-repeat;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}.hero-copy{position:relative;z-index:1;padding:20px 4%;max-width:65%}.hero h2{font-size:clamp(29px,4vw,49px);line-height:1.15;margin:0;font-weight:900}.hero h2:after{content:"";display:block;width:290px;max-width:95%;height:5px;background:#f5c52b;margin:10px 0}.hero p{margin:0;font-size:clamp(13px,1.7vw,19px);font-weight:800}
+.breadcrumb{max-width:1450px;margin:10px auto;padding:8px 16px;color:#092e68;font-weight:700;background:#f1f6fb;border-radius:10px}.breadcrumb a{color:#092e68;text-decoration:none}
+.notice{max-width:1450px;margin:12px auto;padding:12px 18px;border:1.5px solid #e9b51b;border-radius:15px;background:#fff9e6;display:flex;align-items:center;gap:14px;font-weight:800}.notice span:first-child{font-size:26px;color:#d6a400}
+main{max-width:1450px;margin:16px auto 35px;padding:0 16px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;border-bottom:4px solid #f1cf59;padding-bottom:8px}.section-head h2{margin:0;color:#092b63;font-size:clamp(22px,3vw,32px)}.count{background:#092b63;color:white;border-radius:30px;padding:8px 17px;font-weight:900;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:#fff;border:1.5px solid #b7cbe3;border-radius:19px;padding:13px;box-shadow:0 5px 0 #e6bd37,0 9px 13px #102e5530;display:flex;flex-direction:column;min-width:0}.school-top{display:grid;grid-template-columns: minmax(100px,46%) 1fr;gap:12px;align-items:start}.school-photo{width:100%;height:165px;object-fit:cover;border-radius:12px;background:#edf3f8;border:1px solid #dce5ef}.school-photo.placeholder{display:grid;place-items:center;font-size:58px}.card h3{font-size:clamp(17px,1.65vw,22px);line-height:1.3;color:#092b63;margin:0 0 7px}.type{display:inline-block;border-radius:20px;background:#e1f0ff;color:#123d78;padding:4px 10px;font-size:12px;font-weight:900;margin-bottom:8px}.type.private{background:#eee4ff;color:#54239a}.meta{font-size:14px;font-weight:700;margin:5px 0;color:#202b3d}.meta b{color:#092b63}.actions{display:flex;gap:8px;margin-top:auto;padding-top:13px}.btn{flex:1;text-align:center;text-decoration:none;border:1.5px solid #dfa900;border-radius:28px;padding:8px 7px;color:#092b63;font-weight:900;font-size:13px;background:white}.btn.primary{background:#092e68;color:white;border-color:#092e68}.btn.admin{flex:0 0 auto;background:#e7f0f8;border:0;border-radius:7px;padding:6px 12px}.btn.danger{background:#b32632;color:white}
+.panel{background:white;border:1px solid #d8e5ef;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 3px 10px #173d5c0b}.panel h2{color:#092b63;margin:4px 0 10px}.field{width:100%;padding:10px;border:1px solid #cbd9e5;border-radius:8px;font:inherit;margin:5px 0 12px;background:white}.hidden{display:none!important}.status{font-size:13px;color:#205a3d;min-height:20px;overflow-wrap:anywhere}.error{color:#ad2930}.muted{color:#687d90;font-size:13px}.btn:disabled{opacity:.6;cursor:wait}
+.admin-compact-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:260px;padding:7px 11px;margin:0 0 8px;border:1px solid #c8d6e3;border-radius:9px;background:#edf3f8;color:#163c60;font-size:12px;font-weight:800}.admin-compact-toggle:after{content:'＋'}.admin-compact-toggle[aria-expanded="true"]:after{content:'−'}.admin-compact-content[hidden]{display:none!important}.admin-compact-shell{padding:9px!important;margin-top:8px!important;border-radius:11px!important}
+footer{text-align:center;background:#08285e;color:#eef4ff;padding:16px;font-size:13px;border-top:4px solid #efc22a}
+@media(max-width:900px){.mast{grid-template-columns:60px 1fr}.slogan{display:none}.gov span{font-size:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:145px}}
+@media(max-width:560px){.mast{grid-template-columns:38px 1fr;padding:9px}.center h1{font-size:20px}.center b{font-size:12px}.center p{font-size:10px}.gov span{font-size:24px}.gov{font-size:9px}nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}nav a{white-space:nowrap;padding:10px;font-size:12px}.hero{min-height:130px}.hero-copy{max-width:72%;padding:15px}.hero h2{font-size:26px}.hero p{font-size:12px}.breadcrumb{font-size:12px}.notice{margin:10px;padding:10px;font-size:13px}.grid{grid-template-columns:1fr}.school-top{grid-template-columns:38% 1fr}.school-photo{height:145px}.card h3{font-size:19px}.section-head h2{font-size:21px}.count{font-size:12px;padding:6px 10px}.actions .btn{font-size:12px}}
 </style>
 
 <style id="compact-admin-controls-style">
@@ -45,58 +35,23 @@ button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
-<header>
-  <a href="index.html">← मुख्य पृष्ठ</a>
-  <h1>📚 विद्यालय एवं संपर्क विवरण</h1>
-  <div>खेड़िया ग्राम पंचायत • पंचायत समिति मासलपुर • जिला करौली</div>
-</header>
-
+<header class="mast"><div class="gov"><span>🇮🇳</span>राजस्थान सरकार</div><div class="center"><h1>ग्राम पंचायत खेड़िया</h1><b>Khediya Gram Panchayat</b><p>पंचायत समिति – मासलपुर　|　जिला – करौली (राजस्थान)</p></div><div class="slogan"><span>🌳 🏡</span>स्वच्छ गाँव • समृद्ध गाँव<br>विकसित खेड़िया</div></header>
+<nav><a href="index.html">⌂　मुख्य पृष्ठ</a><a href="village.html">ग्राम पंचायत⌄</a><a href="janpratinidhi.html">जनप्रतिनिधि</a><a href="notices.html">सूचनाएं / आदेश</a><a href="development.html">विकास कार्य</a><a href="schemes.html">सरकारी योजनाएँ</a><a class="active" href="gram-suvidha.html">ग्राम सुविधाएँ</a><a href="online-services.html">ऑनलाइन जनसेवाएँ</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क करें</a></nav>
+<section class="hero"><div class="hero-copy"><h2>🎓 विद्यालय एवं शैक्षणिक विवरण</h2><p>ग्राम पंचायत खेड़िया क्षेत्र के समस्त विद्यालयों की जानकारी</p></div></section>
+<div class="breadcrumb"><a href="index.html">⌂ मुख्य पृष्ठ</a>　›　<a href="gram-suvidha.html">ग्राम सुविधाएँ</a>　›　विद्यालय एवं शैक्षणिक विवरण</div>
+<div class="notice"><span>ⓘ</span><span>यहाँ ग्राम पंचायत खेड़िया क्षेत्र में संचालित सभी राजकीय एवं निजी विद्यालयों की जानकारी, कक्षाएँ, संपर्क विवरण एवं अन्य महत्वपूर्ण विवरण उपलब्ध हैं।</span></div>
 <main>
-  <section class="panel">
-    <h2>📚 विद्यालय एवं संपर्क विवरण</h2>
-    <p class="muted">Government School में Principal और Private School में Director की फोटो व संपर्क विवरण जोड़ें।</p>
-    <p id="admin-state" class="status">Admin स्थिति जांची जा रही है...</p>
-  </section>
-
-  <section id="admin-box" class="panel hidden">
-    <h2>🔐 Admin: जानकारी जोड़ें / बदलें</h2>
-    <form id="entry-form">
-      <label for="title">विद्यालय का नाम</label>
-      <input class="field" id="title" type="text" required maxlength="120">
-
-      <label for="schoolType">विद्यालय का प्रकार</label>
-      <select class="field" id="schoolType">
-        <option value="Government School">Government School</option>
-        <option value="Private School">Private School</option>
-      </select>
-
-      <label for="person">प्रधानाचार्य / Director का नाम</label>
-      <input class="field" id="person" type="text" maxlength="120">
-
-      <label for="phone">मोबाइल नंबर</label>
-      <input class="field" id="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
-
-      <label for="village">गांव</label>
-      <input class="field" id="village" type="text" maxlength="100" value="खेड़िया">
-
-      <label for="photo">फोटो (मोबाइल Gallery से)</label>
-      <input class="field" id="photo" type="file" accept="image/*">
-      <p class="muted">छोटी और साफ फोटो चुनें। फोटो अपने आप compress होगी।</p>
-
-      <button class="btn" id="save-btn" type="submit">Publish / Save</button>
-      <button class="btn secondary hidden" id="cancel-btn" type="button">Cancel</button>
-      <p id="form-status" class="status" role="status"></p>
-    </form>
-  </section>
-
-  <section class="panel">
-    <h2>प्रकाशित जानकारी</h2>
-    <div id="records" class="grid">लोड हो रहा है...</div>
-  </section>
-</main>
-
-<footer>खेड़िया ग्राम पंचायत • यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
-
+<div class="section-head"><h2>📚 हमारे क्षेत्र के विद्यालय</h2><span class="count">🎓 कुल विद्यालय : <b id="school-count">3</b></span></div>
+<section id="admin-box" class="panel hidden"><h2>🔐 Admin: विद्यालय की जानकारी जोड़ें / बदलें</h2><p id="admin-state" class="status">Admin स्थिति जांची जा रही है...</p><form id="entry-form">
+<label for="title">विद्यालय का नाम</label><input class="field" id="title" type="text" required maxlength="120">
+<label for="schoolType">विद्यालय का प्रकार</label><select class="field" id="schoolType"><option value="Government School">राजकीय विद्यालय</option><option value="Private School">निजी विद्यालय</option></select>
+<label for="person">प्रधानाचार्य / Director का नाम</label><input class="field" id="person" type="text" maxlength="120">
+<label for="phone">मोबाइल नंबर</label><input class="field" id="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
+<label for="village">गांव</label><input class="field" id="village" type="text" maxlength="100" value="खेड़िया">
+<label for="photo">फोटो (मोबाइल Gallery से)</label><input class="field" id="photo" type="file" accept="image/*"><p class="muted">छोटी और साफ फोटो चुनें। फोटो अपने आप compress होगी।</p>
+<button class="btn primary" id="save-btn" type="submit">Publish / Save</button><button class="btn admin hidden" id="cancel-btn" type="button">Cancel</button><p id="form-status" class="status" role="status"></p></form></section>
+<section id="records" class="grid" aria-live="polite">लोड हो रहा है...</section>
+</main><footer>खेड़िया ग्राम पंचायत • यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
 <script type="module">
 import { firebaseConfig } from './firebase-config.js';
 import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
@@ -181,60 +136,33 @@ async function photoData(file) {
   }
 }
 
-function render(list) {
-  const box = $('records');
-  box.replaceChildren();
-
-  if (!list.length) {
-    box.textContent = 'अभी कोई जानकारी प्रकाशित नहीं है।';
-    return;
-  }
-
-  list.forEach(record => {
-    const card = document.createElement('article');
-    card.className = 'card';
-
-    const photo = record.photo
-      ? `<img class="avatar" src="${record.photo}" alt="विद्यालय प्रतिनिधि">`
-      : '<div class="avatar" aria-hidden="true"></div>';
-
-    card.innerHTML = `
-      <div class="person">
-        ${photo}
-        <div>
-          <h3>${safeText(record.title)}</h3>
-          <b>${safeText(record.schoolType)}</b><br>
-          ${safeText(record.person || 'नाम उपलब्ध नहीं')}<br>
-          मोबाइल: ${safeText(record.phone || 'उपलब्ध नहीं')}<br>
-          ${safeText(record.village || '')}
-        </div>
-      </div>`;
-
-    if (allowed) {
-      const controls = document.createElement('div');
-      controls.style.marginTop = '12px';
-      controls.innerHTML =
-        '<button class="btn secondary" type="button">Edit</button>' +
-        '<button class="btn danger" type="button">Delete</button>';
-
-      controls.children[0].addEventListener('click', () => beginEdit(record));
-      controls.children[1].addEventListener('click', async () => {
-        if (!confirm('क्या इस विद्यालय की जानकारी हटाना चाहते हैं?')) return;
-        try {
-          await deleteDoc(doc(db, COLLECTION, record.id));
-          $('form-status').textContent = 'जानकारी delete हो गई।';
-          $('form-status').classList.remove('error');
-        } catch (error) {
-          showError('Delete नहीं हुआ: ' + error.message);
-        }
-      });
-
-      card.append(controls);
-    }
-    box.append(card);
-  });
+function displaySchoolName(record){
+ const t=(record.title||'').toLowerCase();
+ if(t.includes('gomti')||t.includes('गोमती')) return 'गोमती उच्च माध्यमिक विद्यालय, खेड़िया';
+ if(t.includes('shuk')||t.includes('शुक')) return 'शुकदेव आदर्श उच्च माध्यमिक विद्यालय, खेड़िया';
+ if(t.includes('govt')||t.includes('government')||t.includes('राजकीय')) return 'राजकीय उच्च माध्यमिक विद्यालय, खेड़िया';
+ return record.title||'विद्यालय';
 }
-
+function render(list) {
+ const box=$('records');box.replaceChildren();
+ $('school-count').textContent=String(list.length);
+ if(!list.length){box.textContent='अभी कोई जानकारी प्रकाशित नहीं है।';return;}
+ list.forEach(record=>{
+  const card=document.createElement('article');card.className='card';
+  const type=(record.schoolType||'').toLowerCase().includes('private')?'निजी विद्यालय':'राजकीय विद्यालय';
+  const photo=record.photo?'<img class="school-photo" src="'+record.photo+'" alt="विद्यालय की फोटो">':'<div class="school-photo placeholder">🏫</div>';
+  const phone=record.phone?'<a href="tel:'+safeText(record.phone)+'">'+safeText(record.phone)+'</a>':'उपलब्ध नहीं';
+  card.innerHTML='<div class="school-top">'+photo+'<div><h3>'+safeText(displaySchoolName(record))+'</h3><span class="type '+(type==='निजी विद्यालय'?'private':'')+'">'+type+'</span><div class="meta">🎓 कक्षाएँ : 1 से 12</div><div class="meta">📍 स्थान : '+safeText(record.village||'खेड़िया')+'</div><div class="meta">☎ संपर्क : '+phone+'</div><div class="meta">प्रधानाचार्य / Director : '+safeText(record.person||'जानकारी उपलब्ध नहीं')+'</div></div></div><div class="actions"><a class="btn primary" href="school-details.html">विस्तृत विवरण देखें →</a><a class="btn" href="school-details.html">विद्यालय जानकारी</a></div>';
+  if(allowed){
+   const controls=document.createElement('div');controls.className='actions';
+   controls.innerHTML='<button class="btn admin" type="button">Edit</button><button class="btn danger admin" type="button">Delete</button>';
+   controls.children[0].addEventListener('click',()=>beginEdit(record));
+   controls.children[1].addEventListener('click',async()=>{if(!confirm('क्या इस विद्यालय की जानकारी हटाना चाहते हैं?'))return;try{await deleteDoc(doc(db,COLLECTION,record.id));$('form-status').textContent='जानकारी delete हो गई।';$('form-status').classList.remove('error')}catch(error){showError('Delete नहीं हुआ: '+error.message)}});
+   card.append(controls);
+  }
+  box.append(card);
+ });
+}
 function showError(message) {
   $('form-status').textContent = message;
   $('form-status').classList.add('error');
