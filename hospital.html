@@ -1,31 +1,37 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#073765"><title>अस्पताल एवं पशु चिकित्सालय | खेड़िया ग्राम पंचायत</title>
+<meta name="theme-color" content="#09265f"><title>अस्पताल एवं पशु चिकित्सालय | खेड़िया ग्राम पंचायत</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edf4fa;color:#163653;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
-header{background:linear-gradient(110deg,#073765,#07558b);color:#fff;padding:17px max(4%,calc((100% - 1080px)/2))}
-header a{color:#fff;text-decoration:none;font-weight:700}header h1{margin:7px 0 2px;font-size:26px}
-main{max-width:1050px;margin:24px auto;padding:0 14px 40px}.panel,.card{background:#fff;border:1px solid #d8e5ef;border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #173d5c0c}
-h2{color:#073765;margin:4px 0 12px}h3{color:#0a477b;margin:4px 0}.muted{color:#687d90;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.choice{display:block;text-decoration:none;text-align:center;padding:27px 18px;border:1px solid #d6e5f0;border-radius:15px;background:#f8fbfe;color:#123b5c}
-.choice .ico{font-size:42px}.choice b{display:block;font-size:21px;margin:8px}.choice:hover{border-color:#4b91c4;background:#eef7ff}
-.field{width:100%;padding:11px;border:1px solid #cbd9e5;border-radius:8px;font:inherit;margin:5px 0 12px;background:#fff}
-.btn{border:0;border-radius:8px;background:#073765;color:white;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;margin:3px}
-.secondary{background:#e8f1f8;color:#073765}.danger{background:#ad2930}.hidden{display:none!important}
-.status{font-size:13px;color:#205a3d;min-height:20px}.profile{display:flex;align-items:center;gap:18px}
-.avatar{width:112px;height:112px;flex:0 0 112px;border-radius:50%;object-fit:cover;border:4px solid #d7e8f5;background:#edf4fa}
-footer{text-align:center;background:#062e52;color:#e4f1fa;padding:18px;font-size:13px}
-@media(max-width:520px){.profile{align-items:flex-start}.avatar{width:86px;height:86px;flex-basis:86px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17233f;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+.topline{height:8px;background:linear-gradient(90deg,#071f55,#d5a51d,#071f55)}
+header{background:#fff;border-bottom:1px solid #dfe5ef;padding:15px clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:15px}
+header a{color:#123a7a;text-decoration:none;font-weight:800}header h1{margin:3px 0;color:#09265f;font-size:clamp(20px,3vw,30px)}header p{margin:0;color:#62718a;font-size:13px}
+.brand{display:flex;align-items:center;gap:13px}.brand-icon{width:55px;height:55px;border-radius:14px;background:#fff5d8;border:1px solid #e8cf82;display:grid;place-items:center;font-size:29px}
+.farmer-banner{position:relative;max-width:1180px;margin:18px auto 0;padding:0 16px}
+.farmer-scene{height:190px;border-radius:18px;overflow:hidden;position:relative;border:2px solid #e3bd4e;background:linear-gradient(180deg,#b9d9f2 0%,#e5f0f6 43%,#9ab86b 44%,#3c8b45 100%);box-shadow:0 8px 22px #12244a18}
+.farmer-scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:43%;background:repeating-linear-gradient(175deg,#2c7b3b 0 8px,#5a9c48 9px 17px)}
+.hills{position:absolute;left:0;right:0;top:35%;height:30%;background:linear-gradient(155deg,transparent 0 12%,#879a8d 13% 30%,transparent 31%),linear-gradient(25deg,transparent 0 25%,#778d83 26% 46%,transparent 47%);opacity:.8}
+.farmer{position:absolute;right:8%;bottom:0;font-size:112px;filter:drop-shadow(0 5px 4px #20331b55);line-height:1}
+.banner-copy{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:55%;color:#09265f;text-shadow:0 1px 0 #fff}
+.banner-copy b{display:block;font-size:clamp(25px,4vw,42px);line-height:1.2}.banner-copy span{font-weight:700;font-size:clamp(12px,1.8vw,17px)}
+main{max-width:1180px;margin:20px auto 34px;padding:0 16px}
+.intro{background:#fff;border:1px solid #e2e7ef;border-radius:15px;padding:17px 20px;margin-bottom:16px;box-shadow:0 4px 14px #12244a0a}
+.intro h2{margin:0;color:#09265f;font-size:22px}.intro p{margin:5px 0 0;color:#65718a;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.choice{display:flex;align-items:center;gap:17px;text-decoration:none;color:#152746;background:#fff;border:1px solid #dfe5ee;border-radius:17px;padding:23px;min-height:155px;box-shadow:0 5px 17px #142c4d0c;transition:.18s}
+.choice:hover{transform:translateY(-3px);border-color:#d6ad38;box-shadow:0 10px 23px #142c4d16}
+.ico{width:82px;height:82px;flex:0 0 82px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff7df,#f0f4fb);border:1px solid #ead99e;font-size:43px}
+.copy b{display:block;color:#123a7a;font-size:22px;margin-bottom:4px}.copy span{display:block;color:#5c6d85;font-size:13px}.more{display:inline-block;margin-top:10px;color:#09265f;font-weight:800;font-size:13px}.more:after{content:"　→";color:#c08a00}
+footer{text-align:center;background:#071f55;color:#eaf0fa;padding:17px;font-size:12px;border-top:4px solid #d5a51d}
+@media(max-width:620px){header{align-items:flex-start}.brand-icon{width:44px;height:44px;font-size:24px}.farmer-scene{height:145px}.farmer{font-size:82px;right:2%}.banner-copy{left:5%;max-width:60%}.grid{grid-template-columns:1fr}.choice{min-height:125px;padding:16px}.ico{width:68px;height:68px;flex-basis:68px;font-size:35px}.copy b{font-size:19px}main{margin-top:14px}}
 </style></head><body>
-<header><a href="index.html">← मुख्य पृष्ठ</a><h1>खेड़िया ग्राम पंचायत</h1><div>पंचायत समिति मासलपुर • जिला करौली • राजस्थान</div></header>
-<main>
-<section class="panel"><h2>🏥 अस्पताल एवं पशु चिकित्सालय</h2>
-<p>जिस सुविधा की जानकारी देखनी हो, उस पर क्लिक करें।</p>
+<div class="topline"></div>
+<header><div class="brand"><div class="brand-icon">✚</div><div><a href="index.html">← मुख्य पृष्ठ</a><h1>ग्राम पंचायत खेड़िया</h1><p>पंचायत समिति मासलपुर • जिला करौली • राजस्थान</p></div></div><strong style="color:#9a7417">स्वास्थ्य एवं पशु चिकित्सा सेवाएँ</strong></header>
+<section class="farmer-banner" aria-label="किसान और खेत"><div class="farmer-scene"><div class="hills"></div><div class="banner-copy"><b>स्वास्थ्य सुविधाएँ</b><span>ग्राम पंचायत खेड़िया की स्वास्थ्य एवं पशु चिकित्सा सेवाएँ</span></div><div class="farmer" aria-hidden="true">👨🏽‍🌾</div></div></section>
+<main><section class="intro"><h2>अस्पताल एवं पशु चिकित्सालय</h2><p>जिस सुविधा की जानकारी देखनी हो, उस पर क्लिक करें। संपर्क, समय और उपलब्ध सेवाओं की जानकारी संबंधित पेज पर देखें।</p></section>
 <div class="grid">
-<a class="choice" href="human-hospital.html"><span class="ico">🏥</span><b>मानव अस्पताल</b><span>PHC / MO की जानकारी, संपर्क और समय</span></a>
-<a class="choice" href="veterinary-hospital.html"><span class="ico">🐄</span><b>पशु चिकित्सालय</b><span>Veterinary Hospital / LSA की जानकारी, संपर्क और समय</span></a>
-</div></section>
-</main>
+<a class="choice" href="human-hospital.html"><div class="ico">🏥</div><div class="copy"><b>अस्पताल</b><span>PHC / MO की जानकारी, संपर्क और समय</span><span class="more">विवरण देखें</span></div></a>
+<a class="choice" href="veterinary-hospital.html"><div class="ico">🐄</div><div class="copy"><b>पशु चिकित्सालय</b><span>Veterinary Hospital / LSA की जानकारी, संपर्क और समय</span><span class="more">विवरण देखें</span></div></a>
+</div></main>
 <footer>खेड़िया ग्राम पंचायत • यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
 </body></html>
