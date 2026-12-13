@@ -1,37 +1,48 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09265f"><title>अस्पताल एवं पशु चिकित्सालय | खेड़िया ग्राम पंचायत</title>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#092b63">
+<title>स्वास्थ्य सुविधाएँ | ग्राम पंचायत खेड़िया</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17233f;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
-.topline{height:8px;background:linear-gradient(90deg,#071f55,#d5a51d,#071f55)}
-header{background:#fff;border-bottom:1px solid #dfe5ef;padding:15px clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:15px}
-header a{color:#123a7a;text-decoration:none;font-weight:800}header h1{margin:3px 0;color:#09265f;font-size:clamp(20px,3vw,30px)}header p{margin:0;color:#62718a;font-size:13px}
-.brand{display:flex;align-items:center;gap:13px}.brand-icon{width:55px;height:55px;border-radius:14px;background:#fff5d8;border:1px solid #e8cf82;display:grid;place-items:center;font-size:29px}
-.farmer-banner{position:relative;max-width:1180px;margin:18px auto 0;padding:0 16px}
-.farmer-scene{height:190px;border-radius:18px;overflow:hidden;position:relative;border:2px solid #e3bd4e;background:linear-gradient(180deg,#b9d9f2 0%,#e5f0f6 43%,#9ab86b 44%,#3c8b45 100%);box-shadow:0 8px 22px #12244a18}
-.farmer-scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:43%;background:repeating-linear-gradient(175deg,#2c7b3b 0 8px,#5a9c48 9px 17px)}
-.hills{position:absolute;left:0;right:0;top:35%;height:30%;background:linear-gradient(155deg,transparent 0 12%,#879a8d 13% 30%,transparent 31%),linear-gradient(25deg,transparent 0 25%,#778d83 26% 46%,transparent 47%);opacity:.8}
-.farmer{position:absolute;right:8%;bottom:0;font-size:112px;filter:drop-shadow(0 5px 4px #20331b55);line-height:1}
-.banner-copy{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:55%;color:#09265f;text-shadow:0 1px 0 #fff}
-.banner-copy b{display:block;font-size:clamp(25px,4vw,42px);line-height:1.2}.banner-copy span{font-weight:700;font-size:clamp(12px,1.8vw,17px)}
-main{max-width:1180px;margin:20px auto 34px;padding:0 16px}
-.intro{background:#fff;border:1px solid #e2e7ef;border-radius:15px;padding:17px 20px;margin-bottom:16px;box-shadow:0 4px 14px #12244a0a}
-.intro h2{margin:0;color:#09265f;font-size:22px}.intro p{margin:5px 0 0;color:#65718a;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.choice{display:flex;align-items:center;gap:17px;text-decoration:none;color:#152746;background:#fff;border:1px solid #dfe5ee;border-radius:17px;padding:23px;min-height:155px;box-shadow:0 5px 17px #142c4d0c;transition:.18s}
-.choice:hover{transform:translateY(-3px);border-color:#d6ad38;box-shadow:0 10px 23px #142c4d16}
-.ico{width:82px;height:82px;flex:0 0 82px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff7df,#f0f4fb);border:1px solid #ead99e;font-size:43px}
-.copy b{display:block;color:#123a7a;font-size:22px;margin-bottom:4px}.copy span{display:block;color:#5c6d85;font-size:13px}.more{display:inline-block;margin-top:10px;color:#09265f;font-weight:800;font-size:13px}.more:after{content:"　→";color:#c08a00}
-footer{text-align:center;background:#071f55;color:#eaf0fa;padding:17px;font-size:12px;border-top:4px solid #d5a51d}
-@media(max-width:620px){header{align-items:flex-start}.brand-icon{width:44px;height:44px;font-size:24px}.farmer-scene{height:145px}.farmer{font-size:82px;right:2%}.banner-copy{left:5%;max-width:60%}.grid{grid-template-columns:1fr}.choice{min-height:125px;padding:16px}.ico{width:68px;height:68px;flex-basis:68px;font-size:35px}.copy b{font-size:19px}main{margin-top:14px}}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#111d34;font-family:Arial,"Noto Sans Devanagari",sans-serif;line-height:1.55}
+.mast{background:#fff;display:grid;grid-template-columns:150px 1fr 240px;align-items:center;gap:18px;padding:12px max(22px,4vw);border-bottom:1px solid #e5e9f0}
+.gov{text-align:center;color:#111;font-weight:700}.emblem{font-size:42px;display:block}.center{text-align:center;color:#092b63}.center h1{font-size:clamp(25px,3.4vw,43px);line-height:1.1;margin:0;font-weight:900}.center b{font-size:clamp(16px,2vw,23px);color:#111}.center p{margin:2px 0 0;font-weight:700}.slogan{text-align:center;color:#123c20;font-size:19px;font-weight:800}.slogan .tree{font-size:42px;display:block}
+nav{background:#092e68;color:#fff;display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;box-shadow:0 3px 8px #0b244b30}nav a{color:white;text-decoration:none;padding:13px 15px;font-weight:800;font-size:14px}nav a:hover,nav a.active{background:#ffdf58;color:#09244f}
+.hero{max-width:1500px;margin:8px auto 0;min-height:184px;position:relative;overflow:hidden;background:linear-gradient(110deg,#06265d,#0756a2);display:flex;align-items:center;color:white;border-bottom:5px solid #f2bf22}
+.hero:after{content:"";position:absolute;right:0;top:0;width:54%;height:100%;background:linear-gradient(90deg,#0756a2aa,transparent),url('images/atal-seva-kendra-hero.png') center 48%/cover no-repeat;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);opacity:.95}
+.hero:before{content:"";position:absolute;right:51%;top:-20px;height:230px;width:13px;background:#f4c52b;transform:rotate(18deg);z-index:1}
+.hero-copy{position:relative;z-index:2;padding:24px 4%;max-width:58%}.hero-title{font-size:clamp(30px,4.2vw,55px);font-weight:900;line-height:1.1}.hero-title:after{content:"";display:block;width:270px;max-width:90%;height:6px;background:#f7c52c;margin:12px 0}.hero-copy p{font-size:clamp(14px,1.7vw,20px);font-weight:700;margin:0}.heart{font-size:54px;vertical-align:middle;margin-right:16px}
+.notice{max-width:1460px;margin:14px auto;padding:12px 22px;border:1.5px solid #e9b51b;border-radius:18px;background:#fffdf4;display:flex;align-items:center;gap:18px;font-size:clamp(14px,1.6vw,20px);font-weight:800}.info{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#f0b900;color:#fff;display:grid;place-items:center;font-size:30px}
+main{max-width:1460px;margin:16px auto 35px;padding:0 22px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{position:relative;overflow:hidden;background:#fff;border:1.5px solid #1b4b86;border-radius:24px;min-height:500px;padding:22px 24px 82px;box-shadow:0 7px 0 #efc326,0 12px 12px #12345a35}
+.card:after{content:"";position:absolute;right:-65px;bottom:-78px;width:210px;height:130px;border-radius:50%;border:15px solid #f3c21c;pointer-events:none}
+.card-top{display:grid;grid-template-columns:145px 1fr 38%;gap:14px;align-items:center;padding-bottom:13px;border-bottom:1px solid #d8e1ed}
+.bigico{width:140px;height:140px;border-radius:50%;background:#eaf5ff;display:grid;place-items:center;font-size:76px}.card.vet .bigico{background:#fff3d8}
+.card-title h2{font-size:clamp(27px,3vw,42px);color:#0b3472;margin:0 0 2px;font-weight:900}.card-title p{font-size:16px;font-weight:800;margin:0}.available{display:inline-block;background:#079b3d;color:white;border-radius:25px;padding:5px 17px;font-weight:900;margin-top:10px}
+.photo{height:150px;border-radius:12px;background-size:cover;background-position:center;display:grid;place-items:center;font-size:65px}
+.hospital-photo{background:linear-gradient(140deg,#d8edff,#fff 60%,#b8d8ec)}.vet-photo{background:linear-gradient(140deg,#e6f6dc,#f9edcf)}
+.details{padding:10px 0 0}.detail{display:flex;gap:13px;align-items:flex-start;padding:4px 0;font-size:clamp(14px,1.45vw,18px);font-weight:700}.di{width:34px;flex:0 0 34px;color:#0b3a7c;font-size:22px;text-align:center}.detail b{color:#111}
+.actions{position:absolute;bottom:22px;left:24px;right:24px;display:flex;gap:14px;z-index:2}.btn{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;border-radius:40px;padding:10px 12px;text-decoration:none;font-size:clamp(15px,1.6vw,22px);font-weight:900;border:2px solid #e6a900;color:#092e68;background:white}.btn.primary{background:#093a7d;color:white;border-color:#093a7d}.btn:hover{filter:brightness(1.08)}
+footer{background:#08285e;color:#eef4ff;text-align:center;padding:16px;font-size:13px;border-top:4px solid #efc22a}
+@media(max-width:900px){.mast{grid-template-columns:70px 1fr;padding:10px 14px}.slogan{display:none}.gov .emblem{font-size:34px}nav a{padding:10px 9px;font-size:12px}.cards{grid-template-columns:1fr}.card{min-height:420px}.hero{min-height:160px}.hero:after{width:50%}.card-top{grid-template-columns:100px 1fr 30%}.bigico{width:96px;height:96px;font-size:52px}.photo{height:120px}}
+@media(max-width:560px){.mast{grid-template-columns:42px 1fr;gap:8px}.gov .emblem{font-size:27px}.gov{font-size:10px}.center h1{font-size:21px}.center b{font-size:13px}.center p{font-size:10px}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.hero{min-height:145px}.hero-copy{max-width:70%;padding:17px 4%}.hero-title{font-size:29px}.hero-title:after{height:4px;width:150px;margin:7px 0}.hero-copy p{font-size:12px}.heart{font-size:32px;margin-right:6px}.hero:after{width:47%;opacity:.65}.notice{margin:10px 12px;padding:9px 12px;gap:10px;font-size:13px}.info{width:36px;height:36px;flex-basis:36px;font-size:22px}main{padding:0 12px}.card{padding:15px 14px 78px;min-height:400px;border-radius:17px}.card-top{grid-template-columns:68px 1fr;gap:10px}.bigico{width:66px;height:66px;font-size:36px}.card-title h2{font-size:25px}.card-title p{font-size:12px}.available{font-size:12px;padding:3px 12px;margin-top:5px}.photo{grid-column:1/-1;height:110px}.detail{font-size:13px;gap:6px}.di{font-size:18px;width:25px;flex-basis:25px}.actions{left:12px;right:12px;bottom:14px;gap:8px}.btn{font-size:14px;padding:9px 5px}.card:after{display:none}}
 </style></head><body>
-<div class="topline"></div>
-<header><div class="brand"><div class="brand-icon">✚</div><div><a href="index.html">← मुख्य पृष्ठ</a><h1>ग्राम पंचायत खेड़िया</h1><p>पंचायत समिति मासलपुर • जिला करौली • राजस्थान</p></div></div><strong style="color:#9a7417">स्वास्थ्य एवं पशु चिकित्सा सेवाएँ</strong></header>
-<section class="farmer-banner" aria-label="किसान और खेत"><div class="farmer-scene"><div class="hills"></div><div class="banner-copy"><b>स्वास्थ्य सुविधाएँ</b><span>ग्राम पंचायत खेड़िया की स्वास्थ्य एवं पशु चिकित्सा सेवाएँ</span></div><div class="farmer" aria-hidden="true">👨🏽‍🌾</div></div></section>
-<main><section class="intro"><h2>अस्पताल एवं पशु चिकित्सालय</h2><p>जिस सुविधा की जानकारी देखनी हो, उस पर क्लिक करें। संपर्क, समय और उपलब्ध सेवाओं की जानकारी संबंधित पेज पर देखें।</p></section>
-<div class="grid">
-<a class="choice" href="human-hospital.html"><div class="ico">🏥</div><div class="copy"><b>अस्पताल</b><span>PHC / MO की जानकारी, संपर्क और समय</span><span class="more">विवरण देखें</span></div></a>
-<a class="choice" href="veterinary-hospital.html"><div class="ico">🐄</div><div class="copy"><b>पशु चिकित्सालय</b><span>Veterinary Hospital / LSA की जानकारी, संपर्क और समय</span><span class="more">विवरण देखें</span></div></a>
-</div></main>
-<footer>खेड़िया ग्राम पंचायत • यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
-</body></html>
+<header class="mast"><div class="gov"><span class="emblem">🇮🇳</span>राजस्थान सरकार</div><div class="center"><h1>ग्राम पंचायत खेड़िया</h1><b>Khediya Gram Panchayat</b><p>पंचायत समिति – मासलपुर　|　जिला – करौली (राजस्थान)</p></div><div class="slogan"><span class="tree">🌳 🏡</span>स्वच्छ गाँव • समृद्ध गाँव<br>विकसित खेड़िया</div></header>
+<nav><a href="index.html">⌂　मुख्य पृष्ठ</a><a href="village.html">ग्राम पंचायत⌄</a><a href="janpratinidhi.html">जनप्रतिनिधि</a><a href="notices.html">सूचनाएं / आदेश</a><a href="development.html">विकास कार्य</a><a href="schemes.html">सरकारी योजनाएँ</a><a class="active" href="hospital.html">ग्राम सुविधाएँ</a><a href="online-services.html">ऑनलाइन जनसेवाएँ</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क करें</a></nav>
+<section class="hero"><div class="hero-copy"><div class="hero-title"><span class="heart">♡</span>स्वास्थ्य सुविधाएँ</div><p>ग्राम पंचायत खेड़िया में उपलब्ध स्वास्थ्य एवं पशु चिकित्सा सेवाएँ</p></div></section>
+<div class="notice"><span class="info">i</span><span>यहाँ ग्राम पंचायत क्षेत्र में उपलब्ध स्वास्थ्य एवं पशु चिकित्सा सेवाओं की जानकारी देखें, संपर्क विवरण प्राप्त करें तथा आवश्यक सूचना दर्ज करें।</span></div>
+<main><div class="cards">
+<section class="card"><div class="card-top"><div class="bigico">🏥</div><div class="card-title"><h2>अस्पताल</h2><p>(प्राथमिक स्वास्थ्य सेवाएँ)</p><span class="available">✓ उपलब्ध</span></div><div class="photo hospital-photo">🏥</div></div>
+<div class="details"><div class="detail"><span class="di">📍</span><span><b>स्थान :</b> खेड़िया</span></div><div class="detail"><span class="di">▦</span><span><b>प्रकार :</b> प्राथमिक स्वास्थ्य केन्द्र (PHC)</span></div><div class="detail"><span class="di">⚕</span><span><b>उपलब्ध सेवाएँ :</b> OPD, प्राथमिक उपचार, टीकाकरण, मातृ एवं शिशु स्वास्थ्य, सामान्य जांच आदि</span></div><div class="detail"><span class="di">◷</span><span><b>समय :</b> <span id="human-time">जानकारी लोड हो रही है...</span></span></div><div class="detail"><span class="di">♙</span><span><b>चिकित्सा अधिकारी :</b> <span id="human-person">जानकारी लोड हो रही है...</span></span></div></div>
+<div class="actions"><a class="btn primary" id="human-call" href="human-hospital.html">☎ संपर्क करें</a><a class="btn" href="human-hospital.html">ⓘ विवरण देखें</a></div></section>
+<section class="card vet"><div class="card-top"><div class="bigico">🐄</div><div class="card-title"><h2>पशु चिकित्सालय</h2><p>(पशु स्वास्थ्य एवं उपचार सेवाएँ)</p><span class="available">✓ उपलब्ध</span></div><div class="photo vet-photo">🐄 🐐</div></div>
+<div class="details"><div class="detail"><span class="di">📍</span><span><b>स्थान :</b> खेड़िया</span></div><div class="detail"><span class="di">▦</span><span><b>प्रकार :</b> पशु चिकित्सालय (Veterinary Hospital)</span></div><div class="detail"><span class="di">🐾</span><span><b>उपलब्ध सेवाएँ :</b> पशुओं का उपचार, टीकाकरण, कृमिनाशक, सामान्य जांच एवं परामर्श</span></div><div class="detail"><span class="di">◷</span><span><b>समय :</b> <span id="vet-time">जानकारी लोड हो रही है...</span></span></div><div class="detail"><span class="di">♙</span><span><b>चिकित्साकर्मी :</b> <span id="vet-person">जानकारी लोड हो रही है...</span></span></div></div>
+<div class="actions"><a class="btn primary" id="vet-call" href="veterinary-hospital.html">☎ संपर्क करें</a><a class="btn" href="veterinary-hospital.html">ⓘ विवरण देखें</a></div></section>
+</div></main><footer>खेड़िया ग्राम पंचायत • यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
+<script type="module">
+import {firebaseConfig} from './firebase-config.js';
+import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+try{const app=getApps().length?getApp():initializeApp(firebaseConfig),db=getFirestore(app);
+async function load(id,prefix,callId){const snap=await getDoc(doc(db,'healthFacilities',id));const d=snap.exists()?snap.data():{};document.getElementById(prefix+'-time').textContent=d.timing||'समय की जानकारी उपलब्ध नहीं';document.getElementById(prefix+'-person').textContent=d.person||'अभी अपडेट नहीं';if(d.phone){const a=document.getElementById(callId);a.href='tel:'+d.phone.replace(/[^0-9+]/g,'');a.textContent='☎ '+d.phone}else{document.getElementById(callId).href=prefix==='human'?'human-hospital.html':'veterinary-hospital.html'}}
+await Promise.all([load('human','human','human-call'),load('veterinary','vet','vet-call')]);
+}catch(e){for(const id of ['human-time','vet-time'])document.getElementById(id).textContent='समय की जानकारी उपलब्ध नहीं';for(const id of ['human-person','vet-person'])document.getElementById(id).textContent='विवरण देखने के लिए क्लिक करें'}
+</script></body></html>
