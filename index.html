@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="खेड़िया ग्राम पंचायत सूचना पोर्टल: गांव का परिचय, जनप्रतिनिधि, सरकारी योजनाएं, सेवाएं, विकास कार्य और जनहित सूचनाएं।">
+<meta name="theme-color" content="#092b55">
+<title>ग्राम पंचायत खेड़िया | Khediya Gram Panchayat</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#092b55;--navy2:#061e3e;--red:#941b2b;--gold:#efbd45;--ink:#172b43;--muted:#61738a;--line:#dce5ee;--paper:#f4f7fb;--blue:#2e70c9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}a{color:inherit}
+.gov-strip{min-height:38px;background:var(--red);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px clamp(12px,3vw,42px);gap:10px;font-size:12px}.gov-strip strong{font-weight:750}.gov-tools{display:flex;align-items:center;gap:9px}.gov-tools button{border:1px solid #ffffff55;border-radius:5px;background:#ffffff16;color:#fff;padding:3px 7px;font:inherit;font-weight:700;cursor:pointer}.gov-tools a{color:#fff;text-decoration:none;font-weight:800}
+.masthead{background:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px clamp(14px,3vw,42px);border-bottom:1px solid var(--line)}.identity{display:flex;align-items:center;gap:15px;min-width:0}.village-mark{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e3f5e8,#f7fbff);border:2px solid #5d9c70;font-size:39px}.identity h1{margin:0;color:var(--red);font-size:clamp(24px,3vw,39px);line-height:1.2}.identity .en{margin:2px 0 0;color:var(--navy);font-weight:750;font-size:clamp(13px,1.6vw,19px)}.identity .address{margin:2px 0 0;color:#586b80;font-size:12px}.masthead-side{border:1px solid #ead8ae;background:#fff8e9;border-radius:12px;padding:10px 17px;text-align:center;color:var(--navy);min-width:185px}.masthead-side b{display:block;font-size:17px}.masthead-side span{font-size:12px;color:#6d6045}
+.main-nav{background:linear-gradient(90deg,var(--navy2),var(--navy));display:flex;align-items:center;gap:3px;padding:7px clamp(8px,2.5vw,34px);overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.main-nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:7px;flex:0 0 auto}.main-nav a:hover,.main-nav a.active{background:var(--red)}
+.ticker{height:48px;background:#fff;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 12px;overflow:hidden}.live-pill{background:#d91f2b;color:#fff;border-radius:20px;padding:6px 12px;font-weight:900;font-size:12px;white-space:nowrap;text-decoration:none;display:flex;gap:7px;align-items:center}.live-dot{height:8px;width:8px;border-radius:50%;background:white;animation:blink 1s steps(2,start) infinite}.ticker-window{overflow:hidden;white-space:nowrap;flex:1;min-width:0}.ticker-track{display:inline-flex;gap:42px;min-width:max-content;animation:tickerMove 34s linear infinite}.ticker:hover .ticker-track{animation-play-state:paused}.ticker-item{font-size:13px;font-weight:650;color:#263d57}.ticker-item:before{content:"●";font-size:10px;color:#d91f2b;margin-right:9px}.ticker-controls{display:flex;gap:4px}.ticker-controls button{width:30px;height:30px;border:0;border-radius:50%;background:var(--navy);color:#fff;cursor:pointer}
+@keyframes blink{to{visibility:hidden}}@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hero{position:relative;isolation:isolate;min-height:330px;display:flex;align-items:center;overflow:hidden;background:#123b5e;color:#fff}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,27,50,.91),rgba(4,27,50,.65) 43%,rgba(4,27,50,.12) 100%)}.hero-copy{max-width:650px;padding:42px clamp(20px,6vw,78px)}.hero-copy .eyebrow{font-weight:800;color:#ffdb78;letter-spacing:.04em}.hero-copy h2{font-size:clamp(30px,4.2vw,49px);line-height:1.16;margin:9px 0}.hero-copy p{font-size:15px;color:#edf5fc;max-width:550px;margin:12px 0 18px}.hero-cta{display:inline-block;background:#fff;color:var(--navy);padding:10px 17px;border-radius:8px;text-decoration:none;font-weight:800}.hero-cta:hover{background:#ffe6a8}
+.quick-wrap{max-width:1320px;margin:-1px auto 0;padding:12px 16px 0;position:relative}.quick-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;background:#fff;padding:10px;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #0a2e5016}.quick-card{min-height:100px;border-radius:11px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9px 5px;background:#f0f5ff;border:1px solid #e3ebf5;transition:.18s}.quick-card:nth-child(2n){background:#fff5e8}.quick-card:nth-child(3n){background:#f0f8f2}.quick-card:hover{transform:translateY(-3px);box-shadow:0 5px 12px #0b315222}.quick-icon{font-size:27px;line-height:1.1}.quick-card b{font-size:12px;margin-top:7px;color:#183654}.quick-card small{font-size:10px;color:#687b8f}
+.content{max-width:1320px;margin:auto;padding:0 16px 32px}.lower-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:13px;margin-top:17px}.info-panel{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 3px 10px #153b5b0b}.info-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;background:var(--red);color:#fff;font-weight:850;font-size:16px}.info-head a{color:#fff;text-decoration:none;font-size:11px;white-space:nowrap}.info-body{padding:10px 13px}.info-row{padding:8px 0;border-bottom:1px solid #e9eef3}.info-row:last-child{border:0}.info-row a{text-decoration:none;color:#254661;font-size:13px;font-weight:700}.info-row small{display:block;color:#74869a;font-size:10px}.scheme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.scheme-tile{border:1px solid #edf0f3;border-radius:9px;padding:10px 5px;text-align:center;background:#fbfcfe}.scheme-tile span{font-size:25px;display:block}.scheme-tile b{font-size:11px;color:#29445e}.sarpanch{display:flex;gap:11px;align-items:flex-start}.sarpanch-photo{width:78px;height:88px;object-fit:cover;border-radius:9px;background:#f2f4f7}.sarpanch p{font-size:12px;margin:0;color:#42576c}.sarpanch strong{display:block;margin-top:8px;text-align:right;font-size:12px;color:var(--navy)}
+.stats-strip{margin:16px 0 0;background:#fff0f0;border:1px solid #f1dfe1;border-radius:12px;padding:13px 8px;display:grid;grid-template-columns:repeat(4,1fr)}.stat{text-align:center;border-right:1px solid #ead5d8;padding:2px 6px}.stat:last-child{border:0}.stat b{display:block;color:var(--red);font-size:23px;line-height:1.2}.stat span{font-size:11px;font-weight:700;color:#4f6072}
+.portal-note{margin-top:15px;background:#fff;border-left:4px solid var(--gold);padding:11px 14px;border-radius:8px;color:#586c80;font-size:11px}.portal-note b{color:var(--navy)}
+footer{background:var(--navy2);color:#e6eff8;padding:23px clamp(14px,4vw,48px);display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;font-size:12px}footer h3{margin:0 0 8px;color:#fff;font-size:15px}footer p{margin:4px 0}footer a{color:#d5eaff;text-decoration:none}footer a:hover{text-decoration:underline}.footer-bottom{grid-column:1/-1;border-top:1px solid #ffffff30;padding-top:10px;text-align:center;color:#c4d5e5;font-size:11px}
+@media(max-width:950px){.quick-grid{grid-template-columns:repeat(4,1fr)}.lower-grid{grid-template-columns:1fr 1fr}.lower-grid .info-panel:last-child{grid-column:1/-1}.masthead-side{min-width:150px}}
+@media(max-width:600px){.gov-strip{font-size:10px;padding:6px 9px}.gov-tools{gap:4px}.gov-tools .hide-mobile{display:none}.masthead{padding:10px}.village-mark{width:54px;height:54px;flex-basis:54px;font-size:28px}.identity{gap:9px}.identity h1{font-size:21px}.identity .en{font-size:12px}.identity .address{font-size:10px}.masthead-side{display:none}.main-nav{padding:5px}.main-nav a{font-size:11px;padding:8px}.ticker{height:43px;padding:0 7px;gap:7px}.live-pill{font-size:10px;padding:6px 8px}.ticker-item{font-size:11px}.ticker-controls{display:none}.hero{min-height:370px;align-items:end}.hero-bg{object-position:43% center}.hero:after{background:linear-gradient(0deg,rgba(3,25,47,.96),rgba(3,25,47,.68) 48%,rgba(3,25,47,.08))}.hero-copy{padding:145px 18px 22px;text-align:center}.hero-copy h2{font-size:29px}.hero-copy p{font-size:13px}.quick-wrap{padding:9px 8px 0}.quick-grid{grid-template-columns:repeat(4,1fr);gap:6px;padding:7px}.quick-card{min-height:88px;padding:7px 3px}.quick-icon{font-size:23px}.quick-card b{font-size:10px;margin-top:5px}.quick-card small{font-size:9px}.content{padding:0 9px 24px}.lower-grid{grid-template-columns:1fr;gap:10px;margin-top:12px}.lower-grid .info-panel:last-child{grid-column:auto}.info-head{font-size:14px;padding:10px}.info-body{padding:8px 11px}.stats-strip{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px 5px}.stat:nth-child(2){border-right:0}.stat b{font-size:20px}.stat span{font-size:10px}footer{grid-template-columns:1fr 1fr;gap:14px;padding:19px 13px}footer>div:first-child{grid-column:1/-1}.footer-bottom{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="gov-strip">
+  <strong>📍 ग्राम पंचायत खेड़िया, पंचायत समिति: मासलपुर, जिला: करौली (322242), राजस्थान</strong>
+  <div class="gov-tools">
+    <button type="button" onclick="changeFont(-1)" aria-label="छोटा अक्षर">A−</button>
+    <button type="button" onclick="changeFont(1)" aria-label="बड़ा अक्षर">A+</button>
+    <a href="live-news.html">प्रशासनिक लॉगिन</a>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="identity">
+    <div class="village-mark" aria-hidden="true">🌳</div>
+    <div>
+      <h1>ग्राम पंचायत खेड़िया</h1>
+      <p class="en">Khediya Gram Panchayat</p>
+      <p class="address">पंचायत समिति – मासलपुर | जिला – करौली (322242), राजस्थान</p>
+    </div>
+  </div>
+  <div class="masthead-side">
+    <b>🏛️ अटल सेवा केंद्र खेड़िया</b>
+    <span>पारदर्शिता • विकास • जनभागीदारी</span>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="मुख्य नेविगेशन">
+  <a class="active" href="index.html">⌂ होम</a>
+  <a href="village.html">ग्राम पंचायत परिचय</a>
+  <a href="sarpanch.html">प्रशासन / सरपंच</a>
+  <a href="ward-panch.html">वार्ड पंच</a>
+  <a href="schemes.html">योजनाएं</a>
+  <a href="facilities.html">सेवाएं</a>
+  <a href="hospital.html">अस्पताल</a>
+  <a href="schools.html">विद्यालय</a>
+  <a href="development.html">विकास कार्य</a>
+  <a href="notices.html">समाचार / सूचना</a>
+  <a href="gallery.html">गैलरी</a>
+  <a href="documents.html">दस्तावेज</a>
+  <a href="contact.html">संपर्क</a>
+</nav>
+
+<section class="ticker" aria-label="शीर्ष संक्षिप्त सूचनाएं">
+  <a class="live-pill" href="live-news.html"><span class="live-dot"></span> LIVE NEWS</a>
+  <div class="ticker-window"><div class="ticker-track" id="tickerTrack" aria-live="polite"><span class="ticker-item">सूचनाएं लोड हो रही हैं...</span><span class="ticker-item">सूचनाएं लोड हो रही हैं...</span></div></div>
+  <div class="ticker-controls">
+    <button type="button" onclick="tickerBack()" aria-label="रीस्टार्ट">‹</button>
+    <button type="button" onclick="toggleTicker()" id="tickerPause" aria-label="रोकें">Ⅱ</button>
+  </div>
+</section>
+
+<section class="hero">
+  <img class="hero-bg" src="images/atal-seva-kendra-hero.png" alt="अटल सेवा केंद्र, ग्राम पंचायत खेड़िया का चित्रात्मक दृश्य">
+  <div class="hero-copy">
+    <div class="eyebrow">जन सेवा • पारदर्शिता • ग्राम विकास</div>
+    <h2>ग्राम पंचायत खेड़िया में आपका स्वागत है</h2>
+    <p>हमारा लक्ष्य – स्वच्छ, विकसित और समृद्ध खेड़िया। ग्राम पंचायत की जानकारी, जनहित सूचनाएं, विकास कार्य, सरकारी योजनाएं और जरूरी सेवाएं एक ही स्थान पर।</p>
+    <a class="hero-cta" href="village.html">गांव का परिचय देखें →</a>
+  </div>
+</section>
+
+<section class="quick-wrap" aria-label="त्वरित सेवाएं">
+  <div class="quick-grid">
+    <a class="quick-card" href="village.html"><span class="quick-icon">🏡</span><b>गांव का परिचय</b><small>गांव की जानकारी</small></a>
+    <a class="quick-card" href="ward-panch.html"><span class="quick-icon">👥</span><b>जनप्रतिनिधि</b><small>सरपंच एवं वार्ड पंच</small></a>
+    <a class="quick-card" href="schemes.html"><span class="quick-icon">📋</span><b>योजनाएं</b><small>सरकारी योजनाएं</small></a>
+    <a class="quick-card" href="facilities.html"><span class="quick-icon">🖥️</span><b>ऑनलाइन सेवाएं</b><small>अटल सेवा केंद्र</small></a>
+    <a class="quick-card" href="development.html"><span class="quick-icon">📊</span><b>विकास कार्य</b><small>कार्य एवं प्रगति</small></a>
+    <a class="quick-card" href="gallery.html"><span class="quick-icon">🖼️</span><b>फोटो गैलरी</b><small>गांव की तस्वीरें</small></a>
+    <a class="quick-card" href="notices.html"><span class="quick-icon">📢</span><b>सूचनाएं</b><small>नोटिस एवं आदेश</small></a>
+    <a class="quick-card" href="documents.html"><span class="quick-icon">⬇️</span><b>दस्तावेज</b><small>फॉर्म एवं डाउनलोड</small></a>
+    <a class="quick-card" href="hospital.html"><span class="quick-icon">🏥</span><b>अस्पताल</b><small>स्वास्थ्य एवं चिकित्सा केंद्र</small></a>
+    <a class="quick-card" href="schools.html"><span class="quick-icon">🏫</span><b>विद्यालय</b><small>सरकारी एवं निजी स्कूल</small></a>
+  </div>
+</section>
+
+<main class="content">
+  <div class="lower-grid">
+    <section class="info-panel">
+      <div class="info-head"><span>📣 ताजा सूचना / Live News</span><a href="live-news.html">सभी देखें →</a></div>
+      <div class="info-body">
+        <div class="info-row"><a href="live-news.html">खेल मैदान हेतु भूमि आवंटन से संबंधित नवीनतम जानकारी</a><small>ग्राम पंचायत की ताजा सूचना</small></div>
+        <div class="info-row"><a href="notices.html">अटल सेवा केंद्र एवं पंचायत से संबंधित सूचनाएं</a><small>सूचना एवं आदेश अनुभाग</small></div>
+        <div class="info-row"><a href="development.html">गांव में चल रहे विकास कार्यों की जानकारी</a><small>विकास कार्य अनुभाग</small></div>
+        <div class="info-row"><a href="notices.html">सभी नवीनतम नोटिस और घोषणाएं देखें</a><small>समय-समय पर अपडेट</small></div>
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <div class="info-head"><span>⭐ प्रमुख सरकारी योजनाएं</span><a href="schemes.html">सभी योजनाएं →</a></div>
+      <div class="info-body">
+        <div class="scheme-grid">
+          <a class="scheme-tile" href="schemes.html"><span>🌾</span><b>मनरेगा</b></a>
+          <a class="scheme-tile" href="schemes.html"><span>🏠</span><b>प्रधानमंत्री आवास</b></a>
+          <a class="scheme-tile" href="schemes.html"><span>🧹</span><b>स्वच्छ भारत मिशन</b></a>
+          <a class="scheme-tile" href="schemes.html"><span>🚰</span><b>जल जीवन मिशन</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <div class="info-head"><span>🌟 सरपंच का संदेश</span><a href="sarpanch.html">पूरा परिचय →</a></div>
+      <div class="info-body">
+        <div class="sarpanch">
+          <div class="sarpanch-photo" aria-label="सरपंच का फोटो उपलब्ध होने पर यहां जोड़ें" style="display:grid;place-items:center;font-size:38px">👤</div>
+          <div>
+            <p>ग्राम पंचायत खेड़िया के विकास, पारदर्शिता और जनभागीदारी के माध्यम से गांव को आगे बढ़ाने के लिए हम प्रतिबद्ध हैं।</p>
+            <strong>टिंकू कुमार मीना<br><span style="font-weight:500">सरपंच, ग्राम पंचायत खेड़िया</span></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="stats-strip" aria-label="पंचायत की मुख्य जानकारी">
+    <div class="stat"><b>7</b><span>कुल वार्ड</span></div>
+    <div class="stat"><b>2,047</b><span>पंजीकृत मतदाता*</span></div>
+    <div class="stat"><b>3</b><span>ग्राम (पूर्व दर्ज जानकारी)</span></div>
+    <div class="stat"><b>मासलपुर</b><span>पंचायत समिति</span></div>
+  </section>
+
+  <div class="portal-note"><b>महत्वपूर्ण सूचना:</b> यह स्वतंत्र ग्राम पंचायत सूचना पोर्टल है, किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं। यहां प्रदर्शित मतदाता संख्या उपलब्ध वार्ड 1–7 के दिए गए विवरण का योग है; इसे कुल जनसंख्या न समझें। सरकारी योजनाओं एवं आदेशों की पुष्टि संबंधित विभाग से अवश्य करें।</div>
+</main>
+
+<footer>
+  <div>
+    <h3>ग्राम पंचायत खेड़िया</h3>
+    <p>पंचायत समिति: मासलपुर</p>
+    <p>जिला: करौली, राजस्थान – 322242</p>
+    <p>जनसेवा • पारदर्शिता • ग्राम विकास</p>
+  </div>
+  <div>
+    <h3>महत्वपूर्ण लिंक</h3>
+    <p><a href="village.html">गांव का परिचय</a></p>
+    <p><a href="schemes.html">सरकारी योजनाएं</a></p>
+    <p><a href="development.html">विकास कार्य</a></p>
+    <p><a href="notices.html">सूचना एवं आदेश</a></p>
+  </div>
+  <div>
+    <h3>सहायता एवं संपर्क</h3>
+    <p><a href="contact.html">संपर्क करें</a></p>
+    <p><a href="documents.html">दस्तावेज</a></p>
+    <p><a href="disclaimer.html">अस्वीकरण</a></p>
+    <p><a href="creator.html">वेबसाइट निर्माता</a></p>
+  </div>
+  <div class="footer-bottom">© ग्राम पंचायत खेड़िया सूचना पोर्टल | यह स्वतंत्र सूचना वेबसाइट है; सरकारी आधिकारिक वेबसाइट नहीं।</div>
+</footer>
+
+<script>
+let fontSize=16;
+function changeFont(step){fontSize=Math.max(14,Math.min(20,fontSize+step));document.body.style.fontSize=fontSize+'px'}
+function toggleTicker(){const track=document.getElementById('tickerTrack'),btn=document.getElementById('tickerPause');if(track.style.animationPlayState==='paused'){track.style.animationPlayState='running';btn.textContent='Ⅱ'}else{track.style.animationPlayState='paused';btn.textContent='▶'}}
+function tickerBack(){const track=document.getElementById('tickerTrack');track.style.animation='none';void track.offsetWidth;track.style.animation='tickerMove 34s linear infinite'}
+</script>
+
+<script type="module">
+import { getApps, getApp, initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { getFirestore, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import { firebaseConfig } from './firebase-config.js';
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const tickerTrack = document.getElementById('tickerTrack');
+
+function renderTicker(messages) {
+  tickerTrack.innerHTML = '';
+  const items = messages.length ? messages : ['अभी कोई नई संक्षिप्त सूचना उपलब्ध नहीं है।'];
+  [...items, ...items].forEach((message) => {
+    const span = document.createElement('span');
+    span.className = 'ticker-item';
+    span.textContent = message;
+    tickerTrack.appendChild(span);
+  });
+  tickerTrack.style.animation = 'none';
+  void tickerTrack.offsetWidth;
+  tickerTrack.style.animation = 'tickerMove 34s linear infinite';
+}
+
+onSnapshot(collection(db, 'topTicker'), (snapshot) => {
+  const records = snapshot.docs.map((item) => {
+    const data = item.data();
+    const createdAt = data.createdAt && typeof data.createdAt.toMillis === 'function' ? data.createdAt.toMillis() : 0;
+    return { description: typeof data.description === 'string' ? data.description.trim() : '', createdAt };
+  }).filter((item) => item.description);
+  records.sort((a, b) => a.createdAt - b.createdAt);
+  renderTicker(records.map((item) => item.description));
+}, (error) => {
+  console.error('Top ticker load error:', error);
+  renderTicker(['सूचनाएं अभी लोड नहीं हो पा रही हैं। कृपया बाद में पुनः देखें।']);
+});
+</script>
+</body>
+</html>
