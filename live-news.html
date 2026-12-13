@@ -57,13 +57,17 @@ body{background:#edf4fa;color:#163653;font-family:system-ui,-apple-system,"Segoe
   <section class="panel">
     <h2>प्रशासकीय लॉगिन</h2>
     <p class="muted">लॉगिन के बाद ऊपर की छोटी सूचना और नीचे की विस्तृत खबरें अलग-अलग नियंत्रित की जा सकती हैं।</p>
-    <label for="admin-email">ईमेल</label>
-    <input class="field" id="admin-email" type="email" autocomplete="username" placeholder="Admin email">
-    <label for="admin-password">पासवर्ड</label>
-    <input class="field" id="admin-password" type="password" autocomplete="current-password" placeholder="Password">
-    <button class="btn" id="login-btn" type="button">Login</button>
+    <label for="admin-phone">Admin मोबाइल नंबर</label>
+    <input class="field" id="admin-phone" type="tel" inputmode="tel" autocomplete="tel" value="+91 " placeholder="+91XXXXXXXXXX">
+    <button class="btn" id="send-otp-btn" type="button">OTP भेजें</button>
+    <div id="otp-entry" class="hidden">
+      <label for="admin-otp">SMS से प्राप्त OTP</label>
+      <input class="field" id="admin-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 अंकों का OTP">
+      <button class="btn" id="verify-otp-btn" type="button">OTP Verify करके Login करें</button>
+    </div>
+    <div id="recaptcha-container"></div>
     <button class="btn secondary" id="logout-btn" type="button">Logout</button>
-    <p class="status" id="admin-status" aria-live="polite">Guest mode</p>
+    <p class="status" id="admin-status" aria-live="polite">Guest mode — खबरें देखने के लिए लॉगिन जरूरी नहीं है।</p>
   </section>
 
   <!-- TOP TICKER ADMIN: controls ONLY the red ticker on index.html -->
@@ -94,7 +98,7 @@ body{background:#edf4fa;color:#163653;font-family:system-ui,-apple-system,"Segoe
   </section>
 
   <section class="panel">
-    <p class="muted">सुरक्षा: वेबसाइट में Admin ईमेल की सूची केवल अतिरिक्त UI नियंत्रण है। वास्तविक सुरक्षा Firebase Authentication और Firestore Security Rules से लागू होनी चाहिए। Firebase configuration उपलब्ध न होने पर लॉगिन/खबरें काम नहीं करेंगी।</p>
+    <p class="muted">सुरक्षा: Admin मोबाइल OTP से लॉगिन करता है। वास्तविक अनुमति Firebase Authentication और Firestore Security Rules से लागू होती है। आम visitors बिना लॉगिन खबरें देख सकते हैं।</p>
   </section>
 </main>
 
@@ -107,31 +111,67 @@ try {
   const { firebaseConfig } = await import('./firebase-config.js');
   const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');
   const {
-    getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    getAuth, signInWithPhoneNumber, RecaptchaVerifier, signOut, onAuthStateChanged,
+    setPersistence, browserLocalPersistence
   } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
   const {
     getFirestore, collection, addDoc, getDocs, query, orderBy,
     serverTimestamp, deleteDoc, doc, updateDoc, onSnapshot
   } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
 
-  const ADMIN_EMAILS = ['kakainarahul2004@gmail.com', 'tinkulalmeena05@gmail.com'];
+  // Only this phone is currently authorized in the published Firestore rules.
+  // Add the Sarpanch phone here only after updating the Firestore rules too.
+  const ADMIN_PHONES = ['+918000420862'];
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-  const isAdmin = user => !!user && ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+  await setPersistence(auth, browserLocalPersistence);
+  let recaptchaVerifier = null;
+  let confirmationResult = null;
+  const isAdmin = user => !!user && ADMIN_PHONES.includes(user.phoneNumber || '');
 
-  el('login-btn').addEventListener('click', async () => {
-    const email = el('admin-email').value.trim().toLowerCase();
-    const password = el('admin-password').value;
-    if (!email || !password) {
-      el('admin-status').textContent = 'ईमेल और पासवर्ड दोनों भरें।';
+  el('send-otp-btn').addEventListener('click', async () => {
+    const phone = el('admin-phone').value.replace(/[\\s()-]/g, '');
+    if (!/^\\+91[6-9]\\d{9}$/.test(phone)) {
+      el('admin-status').textContent = 'कृपया सही भारतीय मोबाइल नंबर +91 के साथ भरें।';
+      return;
+    }
+    if (!ADMIN_PHONES.includes(phone)) {
+      el('admin-status').textContent = 'यह मोबाइल नंबर Admin की अनुमति सूची में नहीं है।';
       return;
     }
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      el('admin-password').value = '';
+      el('send-otp-btn').disabled = true;
+      if (recaptchaVerifier) recaptchaVerifier.clear();
+      recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+      confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+      el('otp-entry').classList.remove('hidden');
+      el('admin-status').textContent = 'OTP भेज दिया गया है। SMS में आया 6 अंकों का OTP भरें।';
     } catch (e) {
-      el('admin-status').textContent = 'Login नहीं हुआ: ' + e.message;
+      el('admin-status').textContent = 'OTP नहीं भेजा जा सका: ' + e.message;
+      if (recaptchaVerifier) { recaptchaVerifier.clear(); recaptchaVerifier = null; }
+    } finally {
+      el('send-otp-btn').disabled = false;
+    }
+  });
+
+  el('verify-otp-btn').addEventListener('click', async () => {
+    const code = el('admin-otp').value.trim();
+    if (!confirmationResult || !/^\\d{6}$/.test(code)) {
+      el('admin-status').textContent = 'कृपया SMS वाला 6 अंकों का OTP भरें।';
+      return;
+    }
+    try {
+      const result = await confirmationResult.confirm(code);
+      if (!isAdmin(result.user)) {
+        await signOut(auth);
+        el('admin-status').textContent = 'यह मोबाइल नंबर Admin के लिए अधिकृत नहीं है।';
+        return;
+      }
+      el('admin-status').textContent = 'Admin सफलतापूर्वक Login हो गया।';
+      el('admin-otp').value = '';
+    } catch (e) {
+      el('admin-status').textContent = 'OTP verify नहीं हुआ: ' + e.message;
     }
   });
 
@@ -156,7 +196,7 @@ try {
       await addDoc(collection(db, 'topTicker'), {
         description,
         createdAt: serverTimestamp(),
-        createdBy: user.email
+        createdBy: user.phoneNumber
       });
       el('top-news-description').value = '';
       el('top-news-status').textContent = 'ऊपर की सूचना Publish हो गई।';
@@ -340,8 +380,8 @@ try {
     el('top-news-admin').classList.toggle('hidden', !allowed);
     el('news-form-box').classList.toggle('hidden', !allowed);
     el('admin-status').textContent = allowed
-      ? 'Admin login: ' + user.email
-      : (user ? 'इस ईमेल को Admin permission नहीं है।' : 'Guest mode');
+      ? 'Admin login: ' + user.phoneNumber
+      : (user ? 'इस मोबाइल नंबर को Admin permission नहीं है।' : 'Guest mode — public access');
   });
 
 } catch (e) {
