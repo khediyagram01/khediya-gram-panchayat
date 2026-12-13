@@ -40,6 +40,36 @@ footer{background:var(--navy2);color:#e4eff8;text-align:center;padding:20px 12px
 .admin-compact-shell button:not(.admin-compact-toggle){padding:7px 10px!important;font-size:12px!important;margin:3px 3px 0 0!important}
 .admin-compact-shell .status,.admin-compact-shell p{font-size:12px}
 </style>
+
+<style id="premium-facilities-design">
+:root{--navy:#034728;--navy2:#022f1d;--red:#075a35;--blue:#075a35;--ink:#14291d;--muted:#5f7165;--line:#dce9df;--paper:#f5f8f4;--green:#087a3e;--amber:#d6a51b}
+body{background:#f5f8f4;color:var(--ink)}
+.site-head{background:#fff;color:#06472b;border-bottom:1px solid #dce8dd;padding:15px max(14px,calc((100% - 1200px)/2))}
+.site-head a{color:#075a35}.site-head h1{color:#06472b;font-weight:900}.site-head p{color:#617367}
+.site-nav{background:#034728}.site-nav a:hover,.site-nav a:focus{background:#d6a51b;color:#183322}
+.facilities-page{max-width:1240px!important;margin:0 auto!important;padding:0 14px 34px!important}
+.facilities-hero{height:150px;margin:0 -14px 14px;background:linear-gradient(100deg,#034728,#07643b 52%,#e8f0e3);display:flex;align-items:center;justify-content:space-between;overflow:hidden;color:#fff}
+.facilities-hero-copy{display:flex;align-items:center;gap:20px;padding:14px clamp(20px,5vw,55px);z-index:1}.facilities-hero-icon{font-size:62px;color:#f1d16b}.facilities-hero h2{font-size:clamp(28px,3.5vw,43px);color:#fff;margin:0;font-weight:900}.facilities-hero p{margin:2px 0;color:#f8e6a5;font-weight:700;font-size:16px}
+.facilities-hero img{height:100%;width:48%;object-fit:cover;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+.facilities-intro{display:flex;align-items:center;gap:15px;background:linear-gradient(100deg,#e5f4e5,#f4f9ef);border:1px solid #b9dfbf;border-radius:16px;padding:12px 18px;margin:0 0 14px}
+.facilities-intro span{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#078344;color:#fff;font-size:25px;font-weight:900}.facilities-intro p{margin:0;font-size:14px;font-weight:650;line-height:1.55}
+.facilities-section-heading{text-align:center;margin:12px 0}.facilities-section-heading h2{font-size:23px;color:#06472b;margin:0}.facilities-section-heading p{margin:2px;color:#65766a;font-size:12px}
+.facilities-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.facility-card{display:flex;align-items:center;gap:13px;min-height:130px;padding:13px;border:1px solid #dce9df;border-radius:17px;background:linear-gradient(135deg,#fff,#f6fbf7);box-shadow:0 3px 10px #0b402010;overflow:hidden}
+.facility-icon{width:82px;height:82px;flex:0 0 82px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff5dc,#f5f8e9);font-size:39px}
+.facility-copy{min-width:0}.facility-copy h3{margin:0 0 3px;color:#06472b;font-size:17px;line-height:1.35;font-weight:900}.facility-copy p{margin:0 0 6px;font-size:13px;line-height:1.45;color:#28372d}
+.facility-card .pill{display:inline-block;background:#07823f;color:#fff;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:850}
+.facility-card .pill.partial{background:#c18a09}.facility-card .pill.need{background:#e47a00}.facility-card .pill.area{background:#175b89}
+.facilities-summary{display:grid;grid-template-columns:1.15fr repeat(8,minmax(0,1fr));align-items:stretch;margin:22px 0 14px;padding:10px;border:1px solid #dce5dc;border-radius:15px;background:#fff;box-shadow:0 2px 8px #153b1b0c}
+.summary-label{display:grid;place-items:center;background:#056136;color:#fff;border-radius:10px 28px 28px 10px;font-weight:900;font-size:18px;text-align:center;padding:8px}
+.summary-item{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;border-right:1px solid #dce5dc;padding:4px 5px}.summary-item:last-child{border:0}.summary-item span{font-size:27px}.summary-item b{font-size:11px;color:#173525}.summary-item small{font-size:10px;color:#637367}
+.facilities-note{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff8e5;border:1px solid #e9c96c;border-radius:13px;padding:10px 14px;color:#4b3810}.facilities-note span{font-size:24px;color:#a8790a}.facilities-note p{margin:0;font-size:14px;font-weight:700}.facilities-note b{color:#a32121}
+#facility-admin{margin-top:18px;border:1px dashed #9cbea3;background:#f9fcf8}
+#facility-admin h2{color:#075a35}
+footer{background:#022f1d}
+@media(max-width:900px){.facilities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.facilities-summary{grid-template-columns:repeat(4,1fr);gap:4px}.summary-label{grid-column:span 4;border-radius:9px}.summary-item:nth-child(5){border:0}}
+@media(max-width:600px){.facilities-page{padding:0 9px 24px!important}.facilities-hero{height:120px;margin:0 -9px 10px}.facilities-hero-copy{gap:10px;padding:10px 13px}.facilities-hero-icon{font-size:38px}.facilities-hero h2{font-size:25px}.facilities-hero p{font-size:11px}.facilities-hero img{width:37%}.facilities-intro{padding:10px;gap:9px}.facilities-intro p{font-size:11px}.facilities-grid{grid-template-columns:1fr;gap:8px}.facility-card{min-height:104px;padding:10px;gap:11px}.facility-icon{width:66px;height:66px;flex-basis:66px;font-size:31px}.facility-copy h3{font-size:15px}.facility-copy p{font-size:11px}.facilities-summary{grid-template-columns:repeat(4,1fr);margin:14px 0 10px;padding:7px}.summary-label{grid-column:span 4;font-size:15px}.summary-item{padding:5px 2px}.summary-item span{font-size:22px}.summary-item b{font-size:9px}.summary-item small{font-size:8px}.facilities-note{padding:9px;gap:7px}.facilities-note p{font-size:11px}}
+</style>
 </head><body>
 <header class="site-head"><a href="index.html">← मुख्य पृष्ठ</a><h1>ग्राम पंचायत की सुविधाएं</h1><p>पानी • सड़क • बिजली • बैंक • नेटवर्क • अन्य सुविधाएं</p></header><nav class="site-nav">
 <a href="index.html">मुख्य पृष्ठ</a><a href="village.html">गांव परिचय</a><a href="janpratinidhi.html">जनप्रतिनिधि</a>
@@ -48,8 +78,31 @@ footer{background:var(--navy2);color:#e4eff8;text-align:center;padding:20px 12px
 <a href="development.html">विकास कार्य</a><a href="live-news.html">Live News</a><a href="notices.html">सूचना/आदेश</a>
 <a href="documents.html">दस्तावेज</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क</a>
 </nav>
-<main>
-<section class="panel"><h2>ग्राम पंचायत क्षेत्र की सुविधाएं</h2><p class="muted">उपलब्ध जानकारी नीचे दी गई है। Admin नई सुविधा जोड़ सकता है और किसी सुविधा की स्थिति बदल सकता है।</p><div id="facility-list" class="grid"><article class="item-card"><span class="pill">उपलब्ध</span><h3>पेयजल</h3><p>घरों में नल से पानी और पानी की टंकी उपलब्ध बताई गई है।</p></article><article class="item-card"><span class="pill">उपलब्ध</span><h3>सड़क</h3><p>गांव में पक्की CC सड़क उपलब्ध बताई गई है।</p></article><article class="item-card"><span class="pill">उपलब्ध</span><h3>बिजली</h3><p>दी गई जानकारी के अनुसार घरों में बिजली कनेक्शन हैं।</p></article><article class="item-card"><span class="pill">उपलब्ध</span><h3>स्ट्रीट लाइट</h3><p>गांव में स्ट्रीट लाइट की सुविधा उपलब्ध बताई गई है।</p></article><article class="item-card"><span class="pill">आंशिक</span><h3>मोबाइल नेटवर्क</h3><p>तीनों गांवों में मोबाइल नेटवर्क आता है; कुछ स्थानों पर इंटरनेट धीमा रहता है।</p></article><article class="item-card"><span class="pill">उपलब्ध</span><h3>अटल सेवा केंद्र</h3><p>अटल सेवा केंद्र, खेड़िया।</p></article><article class="item-card"><span class="pill">उपलब्ध</span><h3>डाकघर</h3><p>खेड़िया में पोस्ट ऑफिस उपलब्ध है।</p></article><article class="item-card"><span class="pill">उपलब्ध</span><h3>ई-मित्र</h3><p>ग्राम पंचायत क्षेत्र में ई-मित्र सुविधा उपलब्ध बताई गई है।</p></article><article class="item-card"><span class="pill">क्षेत्र में उपलब्ध</span><h3>पुलिस सुविधा</h3><p>पंचायत क्षेत्र में थाना/चौकी नहीं; पुलिस सुविधा मासलपुर क्षेत्र में उपलब्ध बताई गई है।</p></article><article class="item-card"><span class="pill">उपलब्ध नहीं</span><h3>बैंक और ATM</h3><p>ग्राम पंचायत में बैंक शाखा और ATM उपलब्ध नहीं बताए गए हैं।</p></article><article class="item-card"><span class="pill">जानकारी उपलब्ध नहीं</span><h3>नाली एवं सफाई</h3><p>नाली एवं सफाई की स्थिति की जानकारी Admin द्वारा अपडेट की जा सकती है।</p></article><article class="item-card"><span class="pill">उपलब्ध</span><h3>आंगनवाड़ी</h3><p>खेड़िया में एक आंगनवाड़ी केंद्र उपलब्ध होने की जानकारी दी गई है। अन्य गांवों का विवरण अपडेट होना बाकी है।</p></article></div></section>
+<main class="facilities-page">
+<section class="facilities-hero">
+  <div class="facilities-hero-copy"><span class="facilities-hero-icon">▦</span><div><h2>ग्राम सुविधाएं</h2><p>ग्राम पंचायत खेड़िया में उपलब्ध प्रमुख सुविधाएं</p></div></div>
+  <img src="images/atal-seva-kendra-hero.png" alt="ग्राम पंचायत खेड़िया">
+</section>
+<section class="facilities-intro"><span>i</span><p>यहाँ ग्राम पंचायत खेड़िया क्षेत्र में उपलब्ध सार्वजनिक सुविधाओं की जानकारी दी गई है। यह जानकारी समय-समय पर अपडेट की जाती है।</p></section>
+<section class="facilities-section">
+  <div class="facilities-section-heading"><h2>ग्राम पंचायत क्षेत्र की सुविधाएं</h2><p>उपलब्धता और सेवाओं की जानकारी</p></div>
+  <div id="facility-list" class="facilities-grid">
+    <article class="facility-card"><div class="facility-icon">🏥</div><div class="facility-copy"><h3>प्राथमिक स्वास्थ्य केंद्र (PHC)</h3><p>ग्रामीण क्षेत्र के लिए प्राथमिक स्वास्थ्य सेवाएं उपलब्ध।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">🐄</div><div class="facility-copy"><h3>पशु चिकित्सालय</h3><p>पशुओं के इलाज एवं टीकाकरण की सुविधा।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">🚰</div><div class="facility-copy"><h3>पेयजल एवं जल टंकी</h3><p>घरों तक नल कनेक्शन एवं सार्वजनिक जल टंकी की सुविधा।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">🛣️</div><div class="facility-copy"><h3>सीसी सड़क (CC रोड)</h3><p>ग्राम पंचायत क्षेत्र में सीसी पक्की सड़कों का निर्माण।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">💡</div><div class="facility-copy"><h3>स्ट्रीट लाइट</h3><p>मुख्य मार्गों एवं गलियों में स्ट्रीट लाइट की सुविधा।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">📡</div><div class="facility-copy"><h3>मोबाइल नेटवर्क</h3><p>अधिकांश क्षेत्र में मोबाइल नेटवर्क उपलब्ध (कुछ स्थानों पर धीमा)।</p><span class="pill partial">◐ आंशिक</span></div></article>
+    <article class="facility-card"><div class="facility-icon">🖥️</div><div class="facility-copy"><h3>अटल सेवा केंद्र</h3><p>सरकारी सेवाओं एवं ऑनलाइन कार्यों के लिए सुविधा केंद्र।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">📮</div><div class="facility-copy"><h3>डाकघर (Post Office)</h3><p>डाक एवं पार्सल सेवाएं उपलब्ध।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">💻</div><div class="facility-copy"><h3>ई-मित्र (e-Mitra)</h3><p>विभिन्न सरकारी सेवाओं के ऑनलाइन कार्य हेतु सुविधा।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">🏫</div><div class="facility-copy"><h3>आंगनवाड़ी केंद्र</h3><p>बच्चों के पोषण, टीकाकरण एवं प्रारंभिक शिक्षा की सुविधा।</p><span class="pill">✓ उपलब्ध</span></div></article>
+    <article class="facility-card"><div class="facility-icon">🐄</div><div class="facility-copy"><h3>पशुओं के लिए जल व्यवस्था</h3><p>पशुओं हेतु अलग पेयजल व्यवस्था की आवश्यकता।</p><span class="pill need">⚠ आवश्यकता</span></div></article>
+    <article class="facility-card"><div class="facility-icon">🚓</div><div class="facility-copy"><h3>पुलिस सुविधा</h3><p>ग्राम पंचायत में थाना नहीं है। पुलिस सुविधा मासलपुर (तहसील) में उपलब्ध।</p><span class="pill area">ⓘ तहसील स्तर पर</span></div></article>
+  </div>
+</section>
+<section class="facilities-summary"><div class="summary-label">संक्षिप्त<br>विवरण</div><div class="summary-item"><span>✚</span><b>स्वास्थ्य सेवाएं</b><small>(PHC)</small></div><div class="summary-item"><span>🐄</span><b>पशु सेवाएं</b><small>(पशु चिकित्सालय)</small></div><div class="summary-item"><span>🚰</span><b>पेयजल</b><small>(नल व जल टंकी)</small></div><div class="summary-item"><span>🛣️</span><b>सड़क</b><small>(CC रोड)</small></div><div class="summary-item"><span>💡</span><b>स्ट्रीट लाइट</b><small>(प्रकाश व्यवस्था)</small></div><div class="summary-item"><span>🖥️</span><b>ऑनलाइन सेवा</b><small>(अटल सेवा केंद्र / ई-मित्र)</small></div><div class="summary-item"><span>📮</span><b>डाक सेवा</b><small>(Post Office)</small></div><div class="summary-item"><span>🏫</span><b>आंगनवाड़ी</b><small>(पोषण व देखभाल)</small></div></section>
+<section class="facilities-note"><span>▤</span><p><b>नोट :</b> ग्राम पंचायत क्षेत्र में बैंक शाखा एवं एटीएम (ATM) की सुविधा उपलब्ध नहीं है।</p></section>
 <section id="facility-admin" class="panel admin-box hidden"><h2>🔐 Admin: सुविधा जोड़ें / बदलें</h2>
 <label>सुविधा का नाम</label><input id="f-title" class="field" maxlength="120">
 <label>स्थिति</label><select id="f-status" class="field"><option>उपलब्ध</option><option>उपलब्ध नहीं</option><option>आंशिक</option><option>क्षेत्र में उपलब्ध</option><option>जानकारी उपलब्ध नहीं</option><option>निर्माणाधीन</option></select>
