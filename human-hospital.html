@@ -17,7 +17,6 @@ h2{color:#073765;margin:4px 0 12px}h3{color:#0a477b;margin:4px 0}.muted{color:#6
 .avatar{width:112px;height:112px;flex:0 0 112px;border-radius:50%;object-fit:cover;border:4px solid #d7e8f5;background:#edf4fa}
 footer{text-align:center;background:#062e52;color:#e4f1fa;padding:18px;font-size:13px}
 @media(max-width:520px){.profile{align-items:flex-start}.avatar{width:86px;height:86px;flex-basis:86px}}
-.admin-summary{cursor:pointer;font-weight:750;color:#073765;list-style:none;padding:4px 0;display:flex;justify-content:space-between}.admin-summary::-webkit-details-marker{display:none}.admin-summary:after{content:"＋";font-size:20px;color:#0878bd}details[open]>.admin-summary:after{content:"−"}
 </style></head><body>
 <header><a href="index.html">← मुख्य पृष्ठ</a><h1>खेड़िया ग्राम पंचायत</h1><div>पंचायत समिति मासलपुर • जिला करौली • राजस्थान</div></header>
 <main>
@@ -26,7 +25,7 @@ footer{text-align:center;background:#062e52;color:#e4f1fa;padding:18px;font-size
 <img id="profile-photo" class="avatar hidden" alt="अधिकारी की फोटो">
 <div><h3 id="person-name">जानकारी लोड हो रही है...</h3><div id="designation-view"></div><div id="phone-view"></div><div id="timing-view"></div><div id="address-view"></div></div>
 </div><p id="view-status" class="status"></p></section>
-<section id="admin-box" class="panel hidden"><details id="admin-details"><summary class="admin-summary">🔐 Admin: मानव अस्पताल की जानकारी जोड़ें / बदलें</summary>
+<section id="admin-box" class="panel hidden"><h2>🔐 Admin: विवरण जोड़ें / बदलें</h2>
 <p id="admin-state" class="status">Admin स्थिति जांची जा रही है...</p>
 <form id="profile-form">
 <label>MO (Medical Officer) का नाम</label><input class="field" id="person" required maxlength="100">
@@ -36,7 +35,7 @@ footer{text-align:center;background:#062e52;color:#e4f1fa;padding:18px;font-size
 <label>अस्पताल का पता / गांव</label><input class="field" id="address" maxlength="200">
 <label>अधिकारी की फोटो (Gallery से)</label><input class="field" id="photo-file" type="file" accept="image/*">
 <button class="btn" type="submit">जानकारी Save करें</button><button class="btn secondary" id="clear-photo" type="button">फोटो हटाएं</button>
-<p id="save-status" class="status"></p></form></details></section>
+<p id="save-status" class="status"></p></form></section>
 </main>
 <footer>खेड़िया ग्राम पंचायत • यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
 <script>const DOC_ID='human';</script>
@@ -54,7 +53,7 @@ function safe(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 function render(d){existing=d||{};$('person-name').textContent=d.person||'अधिकारी का नाम अभी जोड़ा नहीं गया';$('designation-view').textContent=d.designation||'';$('phone-view').textContent=d.phone?'मोबाइल: '+d.phone:'मोबाइल नंबर उपलब्ध नहीं';$('timing-view').textContent=d.timing?'समय: '+d.timing:'समय उपलब्ध नहीं';$('address-view').textContent=d.address||'';const img=$('profile-photo');if(d.photo){img.src=d.photo;img.classList.remove('hidden')}else{img.removeAttribute('src');img.classList.add('hidden')}}
 onSnapshot(doc(db,'healthFacilities',DOC_ID),s=>render(s.exists()?s.data():{}),e=>$('view-status').textContent='जानकारी लोड नहीं हुई: '+e.message);
 async function photoData(file){if(!file)return '';const url=URL.createObjectURL(file),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});const scale=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL('image/jpeg',.65)}
-$('profile-form').addEventListener('submit',async e=>{e.preventDefault();if(!allowed){$('save-status').textContent='पहले Admin Login करें।';return}const data={person:$('person').value.trim(),designation:$('designation').value.trim(),phone:$('phone').value.trim(),timing:$('timing').value.trim(),address:$('address').value.trim(),updatedAt:new Date().toISOString()};try{const f=$('photo-file').files[0];if(f)data.photo=await photoData(f);else if(existing.photo)data.photo=existing.photo;await setDoc(doc(db,'healthFacilities',DOC_ID),data,{merge:true});$('save-status').textContent='जानकारी सेव हो गई।';$('admin-details').open=false;}catch(e){$('save-status').textContent='Save नहीं हुआ: '+e.message}});
+$('profile-form').addEventListener('submit',async e=>{e.preventDefault();if(!allowed){$('save-status').textContent='पहले Admin Login करें।';return}const data={person:$('person').value.trim(),designation:$('designation').value.trim(),phone:$('phone').value.trim(),timing:$('timing').value.trim(),address:$('address').value.trim(),updatedAt:new Date().toISOString()};try{const f=$('photo-file').files[0];if(f)data.photo=await photoData(f);else if(existing.photo)data.photo=existing.photo;await setDoc(doc(db,'healthFacilities',DOC_ID),data,{merge:true});$('save-status').textContent='जानकारी सेव हो गई।';}catch(e){$('save-status').textContent='Save नहीं हुआ: '+e.message}});
 $('clear-photo').addEventListener('click',async()=>{if(!allowed)return;try{await setDoc(doc(db,'healthFacilities',DOC_ID),{photo:''},{merge:true});$('save-status').textContent='फोटो हटा दी गई।'}catch(e){$('save-status').textContent=e.message}});
 </script>
 </body></html>

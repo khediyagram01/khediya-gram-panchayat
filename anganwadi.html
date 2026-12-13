@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092b55"><title>आंगनवाड़ी केंद्र</title><link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#092b55;--navy2:#061e3e;--red:#941b2b;--blue:#1769aa;--ink:#18334e;--muted:#667b90;--line:#dce6ef;--paper:#f3f7fb;--green:#176b43;--amber:#946200;--danger:#a3212e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+.site-head{background:linear-gradient(110deg,var(--navy),#15527f);color:#fff;padding:16px max(14px,calc((100% - 1120px)/2))}
+.site-head a{color:#fff;text-decoration:none}.site-head h1{font-size:clamp(22px,4vw,32px);margin:8px 0 2px}.site-head p{margin:0;color:#dceafa;font-size:13px}
+.site-nav{background:#073765;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:7px max(10px,calc((100% - 1120px)/2))}
+.site-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 11px;border-radius:8px}.site-nav a:hover{background:#1678b5}
+main{max-width:1120px;margin:20px auto;padding:0 14px 38px}
+.panel,.card,.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 3px 12px #173d5c0b}
+h2{margin:0 0 8px;color:var(--navy);font-size:22px}h3{margin:5px 0;color:var(--navy);font-size:17px}
+.muted,.hint{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.field{width:100%;border:1px solid #cbd9e5;border-radius:8px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink);margin:4px 0 10px}
+label{display:block;font-weight:750;font-size:13px;margin-top:8px}
+textarea.field{min-height:100px;resize:vertical}
+.btn{display:inline-block;border:0;border-radius:8px;background:var(--red);color:#fff;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer;margin:4px 4px 0 0;text-decoration:none}
+.btn.secondary{background:#e8f1f8;color:var(--navy)}.btn.green{background:var(--green)}.btn.danger{background:var(--danger)}
+.hidden{display:none!important}.status{min-height:22px;font-size:13px;color:var(--green);overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:30px;padding:3px 10px;background:#edf2f7;color:#43576a;font-size:12px;font-weight:800}
+.item-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.item-card img{max-width:100%;height:auto;border-radius:10px}
+.admin-box{border:1px dashed #9bb6cc;background:#f9fcff}
+.back{display:inline-block;margin:2px 0 12px;color:var(--blue);font-weight:750;text-decoration:none}
+footer{background:var(--navy2);color:#e4eff8;text-align:center;padding:20px 12px;font-size:12px}footer a{color:#d6eaff}
+.person-photo{width:116px;height:116px;object-fit:cover;border-radius:50%;border:4px solid #e4edf5;background:#eef3f7}
+.large-work-photo{display:block;width:100%;max-height:520px;object-fit:contain;background:#f3f6f9;border-radius:12px;margin:10px 0}
+@media(max-width:600px){main{padding-left:10px;padding-right:10px}.panel{padding:13px}.grid{grid-template-columns:1fr}.site-nav a{font-size:12px}}
+</style></head><body>
+<header class="site-head"><a href="index.html">← मुख्य पृष्ठ</a><h1>आंगनवाड़ी केंद्र</h1><p>केंद्र • कार्यकर्ता • सहायिका • समय • सेवाएं</p></header><nav class="site-nav">
+<a href="index.html">मुख्य पृष्ठ</a><a href="village.html">गांव परिचय</a><a href="janpratinidhi.html">जनप्रतिनिधि</a>
+<a href="schemes.html">योजनाएं</a><a href="facilities.html">ग्राम सुविधाएं</a><a href="online-services.html">ऑनलाइन सेवाएं</a>
+<a href="anganwadi.html">आंगनवाड़ी</a><a href="hospital.html">अस्पताल</a><a href="schools.html">विद्यालय</a>
+<a href="development.html">विकास कार्य</a><a href="live-news.html">Live News</a><a href="notices.html">सूचना/आदेश</a>
+<a href="documents.html">दस्तावेज</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क</a>
+</nav>
+<main>
+<section class="panel"><h2>आंगनवाड़ी केंद्र</h2><p class="muted">उपलब्ध जानकारी के अनुसार खेड़िया में एक आंगनवाड़ी केंद्र है। केंद्र का नाम, कार्यकर्ता, सहायिका और समय जैसी जानकारी Admin द्वारा सत्यापित करके जोड़ी जा सकती है।</p><div id="anganwadi-list" class="grid"><p class="muted">आंगनवाड़ी केंद्रों की जानकारी लोड हो रही है...</p></div></section>
+<section id="anganwadi-admin" class="panel admin-box hidden"><h2>🔐 Admin: आंगनवाड़ी केंद्र की जानकारी जोड़ें / बदलें</h2>
+<label>केंद्र का नाम / क्रमांक</label><input id="a-name" class="field" maxlength="140" placeholder="जैसे आंगनवाड़ी केंद्र खेड़िया">
+<label>गांव</label><input id="a-village" class="field" maxlength="100" value="खेड़िया">
+<label>आंगनवाड़ी कार्यकर्ता का नाम</label><input id="a-worker" class="field" maxlength="120">
+<label>सहायिका का नाम</label><input id="a-helper" class="field" maxlength="120">
+<label>संपर्क नंबर</label><input id="a-phone" class="field" maxlength="10" inputmode="numeric">
+<label>पता / स्थान</label><input id="a-address" class="field" maxlength="250">
+<label>समय</label><input id="a-time" class="field" maxlength="100" placeholder="समय सत्यापित करके लिखें">
+<label>उपलब्ध सेवाएं</label><textarea id="a-services" class="field" maxlength="1800" placeholder="पोषण, टीकाकरण समन्वय, प्री-स्कूल गतिविधियां आदि—केवल सत्यापित सेवाएं लिखें"></textarea>
+<button id="a-save" class="btn">केंद्र सेव करें</button><button id="a-cancel" class="btn secondary hidden">नया फॉर्म</button><p id="a-status" class="status"></p></section>
+</main><footer><b>ग्राम पंचायत खेड़िया | Khediya Gram Panchayat</b><br>पंचायत समिति मासलपुर • जिला करौली • राजस्थान – 322242<br>यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
+
+<script type="module">
+import{firebaseConfig}from'./firebase-config.js';import{initializeApp,getApps,getApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';import{getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,serverTimestamp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMINS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];const $=id=>document.getElementById(id);let allowed=false,editId=null,records=[];
+const keys=['name','village','worker','helper','phone','address','time','services'];
+function reset(){editId=null;keys.forEach(k=>$('a-'+k).value=k==='village'?'खेड़िया':'');$('a-save').textContent='केंद्र सेव करें';$('a-cancel').classList.add('hidden');}
+function render(){const box=$('anganwadi-list');box.replaceChildren();if(!records.length){const p=document.createElement('p');p.className='muted';p.textContent='खेड़िया में एक आंगनवाड़ी केंद्र उपलब्ध होने की जानकारी है। केंद्र का विस्तृत विवरण Admin द्वारा जोड़ा जाना बाकी है।';box.append(p);return;}records.forEach(r=>{const c=document.createElement('article');c.className='item-card';const h=document.createElement('h3');h.textContent=r.name||'आंगनवाड़ी केंद्र';const p=document.createElement('p');p.textContent='गांव: '+(r.village||'—');const rows=[['कार्यकर्ता',r.worker],['सहायिका',r.helper],['संपर्क',r.phone],['पता',r.address],['समय',r.time],['सेवाएं',r.services]];c.append(h,p);rows.forEach(([k,v])=>{if(v){const q=document.createElement('p');q.textContent=k+': '+v;c.append(q);}});if(allowed){const b=document.createElement('button');b.className='btn secondary';b.textContent='Edit';b.onclick=()=>{editId=r.id;keys.forEach(k=>$('a-'+k).value=r[k]||'');$('a-save').textContent='Update';$('a-cancel').classList.remove('hidden');$('anganwadi-admin').scrollIntoView({behavior:'smooth'});};const x=document.createElement('button');x.className='btn danger';x.textContent='Delete';x.onclick=async()=>{if(confirm('केंद्र की जानकारी हटाएं?'))await deleteDoc(doc(db,'anganwadi',r.id));};c.append(b,x);}box.append(c);});}
+onAuthStateChanged(auth,u=>{allowed=!!u&&ADMINS.includes((u.email||'').toLowerCase());$('anganwadi-admin').classList.toggle('hidden',!allowed);render();});
+onSnapshot(collection(db,'anganwadi'),s=>{records=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>$('anganwadi-list').textContent='जानकारी लोड नहीं हुई: '+e.message);
+$('a-save').onclick=async()=>{if(!allowed)return;const data={};keys.forEach(k=>data[k]=$('a-'+k).value.trim());if(!data.name||!data.village){$('a-status').textContent='केंद्र का नाम और गांव भरें।';return;}data.updatedAt=serverTimestamp();try{if(editId)await updateDoc(doc(db,'anganwadi',editId),data);else await addDoc(collection(db,'anganwadi'),{...data,createdAt:serverTimestamp()});$('a-status').textContent='जानकारी सेव हो गई।';reset();}catch(e){$('a-status').textContent='सेव नहीं हुई: '+e.message;}};
+$('a-cancel').onclick=reset;
+</script>
+</body></html>
