@@ -132,11 +132,11 @@ try {
 
   el('send-otp-btn').addEventListener('click', async () => {
     const rawPhone = el('admin-phone').value.trim();
-    const digits = rawPhone.replace(/\\D/g, '');
+    const digits = rawPhone.replace(/\D/g, '');
     const phone = digits.length === 10
       ? '+91' + digits
       : (digits.length === 12 && digits.startsWith('91') ? '+' + digits : (rawPhone.startsWith('+') ? '+' + digits : ''));
-    if (!/^\\+91[6-9]\\d{9}$/.test(phone)) {
+    if (!/^\+91[6-9]\d{9}$/.test(phone)) {
       el('admin-status').textContent = 'कृपया सही भारतीय मोबाइल नंबर +91 के साथ भरें।';
       return;
     }
@@ -161,7 +161,7 @@ try {
 
   el('verify-otp-btn').addEventListener('click', async () => {
     const code = el('admin-otp').value.trim();
-    if (!confirmationResult || !/^\\d{6}$/.test(code)) {
+    if (!confirmationResult || !/^\d{6}$/.test(code)) {
       el('admin-status').textContent = 'कृपया SMS वाला 6 अंकों का OTP भरें।';
       return;
     }
