@@ -106,6 +106,12 @@ footer{background:#033d24}
 .ticker a.live-pill,.ticker .live-pill{background:#c62828!important;color:#fff!important;border:1px solid #a71919;box-shadow:0 2px 7px #8b171733}
 .ticker .live-dot{background:#fff}
 </style>
+<style id="home-news-admin-delete-style">
+#homeNewsList .info-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#homeNewsList .info-row>a{flex:1;min-width:0}
+.home-news-delete{border:1px solid #b32632;background:#fff1f2;color:#a51f2b;border-radius:7px;padding:5px 10px;font:700 11px system-ui;cursor:pointer}
+.home-news-delete:disabled{opacity:.5;cursor:wait}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएं</a>
@@ -310,17 +316,37 @@ onSnapshot(collection(db, 'topTicker'), (snapshot) => {
 import { firebaseConfig } from './firebase-config.js';
 import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import { getFirestore, collection, onSnapshot, doc, getDoc, setDoc, serverTimestamp, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import { getFirestore, collection, onSnapshot, doc, getDoc, setDoc, serverTimestamp, query, orderBy, limit, deleteDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const ADMIN_EMAILS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];
 const $=id=>document.getElementById(id);
 const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const homeNews=$('homeNewsList');
+let homepageAdmin=false,latestHomeNews=[];
+function renderHomeNews(){
+ if(!homeNews)return;
+ homeNews.replaceChildren();
+ if(!latestHomeNews.length){const d=document.createElement('div');d.className='info-row';d.textContent='अभी कोई नई खबर प्रकाशित नहीं है।';homeNews.append(d);return;}
+ latestHomeNews.forEach(item=>{
+  const d=item.data,row=document.createElement('div');row.className='info-row';
+  const a=document.createElement('a');a.href='live-news.html';a.textContent=d.title||'नई सूचना';
+  const sm=document.createElement('small');sm.textContent=d.category||'Live News';
+  row.append(a,sm);
+  if(homepageAdmin){
+   const del=document.createElement('button');del.type='button';del.className='home-news-delete';del.textContent='हटाएं';
+   del.addEventListener('click',async()=>{
+    if(!confirm('क्या आप यह खबर Homepage की Live News सूची से हटाना चाहते हैं? यह खबर Live News पेज से भी हट जाएगी।'))return;
+    del.disabled=true;
+    try{await deleteDoc(doc(db,'news',item.id));}
+    catch(err){alert('खबर हटाई नहीं जा सकी: '+err.message);del.disabled=false;}
+   });
+   row.append(del);
+  }
+  homeNews.append(row);
+ });
+}
 if(homeNews){
  onSnapshot(query(collection(db,'news'),orderBy('createdAt','desc'),limit(4)),snap=>{
-  homeNews.replaceChildren();
-  if(snap.empty){const d=document.createElement('div');d.className='info-row';d.textContent='अभी कोई नई खबर प्रकाशित नहीं है।';homeNews.append(d);return;}
-  snap.forEach(docSnap=>{const d=docSnap.data(),row=document.createElement('div');row.className='info-row';const a=document.createElement('a');a.href='live-news.html';a.textContent=d.title||'नई सूचना';const sm=document.createElement('small');sm.textContent=d.category||'Live News';row.append(a,sm);homeNews.append(row);});
+  latestHomeNews=snap.docs.map(docSnap=>({id:docSnap.id,data:docSnap.data()}));renderHomeNews();
  },err=>{homeNews.textContent='ताजा खबरें अभी लोड नहीं हो पा रहीं।';});
 }
 const schemeBox=$('homeSchemes');
@@ -344,6 +370,7 @@ const msgRef=doc(db,'siteContent','sarpanchMessage');
 getDoc(msgRef).then(s=>{if(s.exists()){const d=s.data();if(d.message)$('sarpanch-home-message').textContent=d.message;if(d.photoData)$('sarpanch-home-photo').src=d.photoData;}}).catch(()=>{});
 onAuthStateChanged(auth,user=>{
  const allowed=!!user&&ADMIN_EMAILS.includes((user.email||'').toLowerCase());
+ homepageAdmin=allowed;renderHomeNews();
  $('sarpanch-admin-box')?.classList.toggle('hidden',!allowed);
  if(allowed){$('sarpanch-message-input').value=$('sarpanch-home-message').textContent;}
 });
