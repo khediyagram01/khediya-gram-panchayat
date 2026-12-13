@@ -112,6 +112,15 @@ footer{background:#033d24}
 .home-news-delete{border:1px solid #b32632;background:#fff1f2;color:#a51f2b;border-radius:7px;padding:5px 10px;font:700 11px system-ui;cursor:pointer}
 .home-news-delete:disabled{opacity:.5;cursor:wait}
 </style>
+<style id="homepage-creator-card-style">
+.creator-home-card{max-width:1180px;margin:28px auto 34px;padding:22px;display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,#f7fbff,#fff);border:1px solid #d9e5ef;border-radius:18px;box-shadow:0 8px 24px rgba(15,48,75,.08)}
+.creator-home-photo{width:138px;height:138px;flex:0 0 138px;border-radius:50%;overflow:hidden;border:4px solid #e8c65c;background:#eef3f7}
+.creator-home-photo img{width:100%;height:100%;object-fit:cover}
+.creator-home-copy{min-width:0}.creator-kicker{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#a27a18}
+.creator-home-copy h2{margin:3px 0 5px;color:#123b65;font-size:22px}.creator-home-copy h3{margin:0 0 5px;color:#163653;font-size:19px}
+.creator-home-copy p{margin:4px 0;color:#526579}.creator-home-link{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:8px;background:#073765;color:#fff!important;text-decoration:none;font-weight:700}
+@media(max-width:600px){.creator-home-card{margin:20px 14px;padding:16px;gap:14px;align-items:flex-start}.creator-home-photo{width:88px;height:88px;flex-basis:88px}.creator-home-copy h2{font-size:19px}.creator-home-copy h3{font-size:16px}.creator-home-copy p{font-size:13px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएं</a>
@@ -242,6 +251,18 @@ footer{background:#033d24}
   </section>
 
   <div class="portal-note"><b>महत्वपूर्ण सूचना:</b> यह स्वतंत्र ग्राम पंचायत सूचना पोर्टल है, किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं। यहां प्रदर्शित मतदाता संख्या उपलब्ध वार्ड 1–7 के दिए गए विवरण का योग है; इसे कुल जनसंख्या न समझें। सरकारी योजनाओं एवं आदेशों की पुष्टि संबंधित विभाग से अवश्य करें।</div>
+
+  <section class="creator-home-card" aria-labelledby="creator-home-title">
+    <div class="creator-home-photo"><img src="creator-rahul-meena.jpg" alt="राहुल मीना — वेबसाइट निर्माता" loading="lazy"></div>
+    <div class="creator-home-copy">
+      <span class="creator-kicker">ABOUT THE CREATOR</span>
+      <h2 id="creator-home-title">वेबसाइट निर्माता</h2>
+      <h3>राहुल मीना (Rahul Meena)</h3>
+      <p>खेड़िया गांव के निवासी · MBBS विद्यार्थी</p>
+      <p>ग्राम पंचायत खेड़िया को डिजिटल पहचान देने और गांव की उपयोगी जानकारी एक स्थान पर उपलब्ध कराने का प्रयास।</p>
+      <a class="creator-home-link" href="creator.html">मेरा परिचय देखें →</a>
+    </div>
+  </section>
 </main>
 
 <footer>
