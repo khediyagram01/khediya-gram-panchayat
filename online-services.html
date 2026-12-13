@@ -69,9 +69,38 @@ button,.button-link{background:#064b2d;border:1px solid #d4ad2b;color:#fff;borde
 footer{background:#022e1d}
 @media(max-width:760px){.portal-head{min-height:85px;gap:8px}.state-emblem,.motto{display:none}.brand-mark{width:52px;height:52px;font-size:25px}.brand-title h1{font-size:22px}.brand-title strong{font-size:13px}.brand-title p{font-size:10px}.top-contact{font-size:9px}.portal-nav{justify-content:flex-start}.portal-nav a{font-size:11px;padding:8px}.service-hero{height:125px}.service-hero-copy{gap:10px;padding:10px 14px}.hero-icon{font-size:38px}.service-hero h2{font-size:25px}.service-hero p{font-size:14px}.service-hero img{width:35%}main{padding:10px 9px 25px;gap:10px}.intro{padding:11px 12px}.intro p{font-size:11px}.cards{grid-template-columns:1fr;gap:8px}.service-card{min-height:76px;padding:10px 12px}.service-card .icon{font-size:28px;flex-basis:38px}.service-card h3{font-size:15px}.service-card p{font-size:11px}#track-panel{grid-template-columns:1fr;padding:12px;gap:8px}#track-panel h2{font-size:17px}#track-form{grid-template-columns:1fr auto}#track-btn{padding:9px 10px;font-size:12px}.panel{padding:13px}.panel h2{margin:-13px -13px 11px;padding:9px 12px;font-size:16px}input,select,textarea{font-size:13px}footer{padding:16px 10px}}
 </style>
+
+<style id="form-field-emphasis">
+/* Remove incorrect contact strip completely */
+.top-contact{display:none!important}
+/* Make the three key identity fields stand out clearly */
+label[for="personName"],label[for="mobile"],label[for="ward"]{
+  display:flex;align-items:center;gap:7px;
+  color:#06472b;font-size:14px;font-weight:900;
+  background:linear-gradient(90deg,#e6f4e4,#f8fbf4);
+  border-left:4px solid #d6a51b;border-radius:7px;
+  padding:7px 10px;margin-top:13px;margin-bottom:6px;
+}
+label[for="personName"]:before{content:"👤";font-size:16px}
+label[for="mobile"]:before{content:"📱";font-size:16px}
+label[for="ward"]:before{content:"📍";font-size:16px}
+#personName,#mobile,#ward{
+  border:2px solid #83b58d;background:#fbfff9;
+  min-height:46px;font-weight:650;
+  box-shadow:0 2px 7px #06472b0d;
+}
+#personName:focus,#mobile:focus,#ward:focus{
+  border-color:#d1a51e;outline:3px solid #f5e8b8;
+  background:#fff;
+}
+@media(max-width:760px){
+ label[for="personName"],label[for="mobile"],label[for="ward"]{font-size:13px;padding:7px 9px}
+ #personName,#mobile,#ward{min-height:44px}
+}
+</style>
+
 </head>
 <body>
-<div class="top-contact"><span>☎ संपर्क करें : 01434-260123　 ✉ khediyagrampanchayat@gmail.com</span><span>A−　 A　 A+　 🌐 हिन्दी | English</span></div>
 <header class="portal-head">
   <div class="state-emblem"><span>🇮🇳</span><b>राजस्थान सरकार</b></div>
   <div class="brand-mark">🌳🏡</div>
