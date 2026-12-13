@@ -31,14 +31,60 @@ footer{background:#061e3e;color:#e4eff8;text-align:center;padding:18px;font-size
 @media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}main{padding-left:10px;padding-right:10px}.panel{padding:14px}}
 @media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.service-card{padding:12px}.service-card h3{font-size:14px}}
 </style>
+
+<style id="premium-forest-theme">
+:root{--navy:#063d26;--navy2:#022e1d;--red:#075a35;--ink:#17251d;--muted:#5f7165;--line:#d8e5da;--paper:#f3f7f2;--blue:#075a35;--green:#075a35;--amber:#d6a51b;--danger:#a3212e}
+body{background:linear-gradient(135deg,#e8f2e8,#f7f8f3 55%,#e8f1e8);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",system-ui,sans-serif}
+.top-contact{min-height:32px;background:#022f1d;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:5px clamp(12px,3vw,42px);font-size:12px;font-weight:700}
+.portal-head{background:#fff;color:#073d26;display:flex;align-items:center;justify-content:space-around;gap:14px;padding:10px clamp(12px,4vw,48px);min-height:118px;border-bottom:1px solid #e0e9e1}
+.state-emblem{display:flex;flex-direction:column;align-items:center;font-size:11px}.state-emblem span{font-size:38px}.brand-mark{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#f3f8ed;border:2px solid #d8b64e;font-size:34px}.brand-title{text-align:center;flex:1}.brand-title h1{font-size:clamp(25px,3.3vw,40px);line-height:1.1;margin:0;color:#06472b;font-weight:900}.brand-title strong{font-size:clamp(15px,1.8vw,22px)}.brand-title p{margin:3px 0 0;font-size:12px}.motto{text-align:center;color:#075a35;font-weight:800}.motto b,.motto span{display:block}.motto span{font-size:13px;color:#b17b00}
+.portal-nav{display:flex;gap:4px;align-items:center;justify-content:space-around;overflow-x:auto;white-space:nowrap;background:#023b24;padding:7px 12px;scrollbar-width:thin}
+.portal-nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:9px 10px;border-radius:5px;flex:0 0 auto}.portal-nav a:hover,.portal-nav a.active{background:#d6a51b;color:#17251d}
+.service-hero{height:135px;background:linear-gradient(100deg,#03472b,#00613a 52%,#f4f8ef);display:flex;align-items:center;justify-content:space-between;overflow:hidden;color:#fff}
+.service-hero-copy{display:flex;align-items:center;gap:20px;padding:12px clamp(20px,5vw,60px);z-index:1}.hero-icon{font-size:58px;color:#e9c54f}.service-hero h2{font-size:clamp(25px,3.5vw,42px);margin:0;font-weight:900}.service-hero p{margin:0;font-size:19px;color:#ffe08a;font-weight:700}.service-hero img{height:100%;width:43%;object-fit:cover;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);opacity:.95}
+main{max-width:1250px;margin:0 auto;padding:14px 18px 35px;display:flex;flex-direction:column;gap:14px}
+.intro{order:1;background:linear-gradient(100deg,#e3f4df,#f4faef);border:1px solid #b9dcb5;border-radius:12px;padding:13px 18px;box-shadow:none;position:relative}
+.intro:before{content:"ⓘ";font-size:30px;color:#08723d;font-weight:900;float:left;margin:0 15px 0 2px}
+.intro h2{font-size:17px;color:#073d26;margin:0}.intro p{font-size:13px;line-height:1.55;margin:2px 0;color:#24392b}
+.cards{order:2;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
+.service-card{padding:13px 16px;display:flex;align-items:center;gap:13px;border-radius:13px;box-shadow:0 3px 10px #062c1712;min-height:100px}
+.service-card:nth-child(1){background:linear-gradient(120deg,#063e26,#075b35);border:1px solid #d5b84c;color:#fff}
+.service-card:nth-child(1) h3,.service-card:nth-child(1) p{color:#fff}.service-card:nth-child(1) h3{color:#f6dc7c}
+.service-card:nth-child(2){background:#f1f8ee;border-color:#cfe3ce}.service-card:nth-child(3){background:#f1f6f1;border-color:#cdddcf}
+.service-card .icon{font-size:35px;flex:0 0 48px;text-align:center}.service-card h3{font-size:17px;margin:0 0 3px;color:#06472b}.service-card p{font-size:12px;line-height:1.45}
+#track-panel{order:3;background:linear-gradient(100deg,#034329,#075b35);color:#fff;border:1px solid #b9d39b;border-radius:14px;padding:13px 18px;display:grid;grid-template-columns:1fr minmax(280px,1fr);align-items:center;gap:12px}
+#track-panel h2{color:#f4d86e;font-size:20px;margin:0}#track-panel .muted{color:#e1f0e2;margin:2px 0;font-size:12px}
+#track-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}#track-form label{display:none}#track-form input{min-width:0}#track-btn{background:#e3b82f;color:#14251a;margin:0;padding:10px 17px}
+.panel{border-radius:14px;box-shadow:0 3px 14px #0b321916;border-color:#dce6dc;padding:18px}
+main>.panel:not(#track-panel){order:4}
+.panel h2{color:#fff;background:linear-gradient(100deg,#03472a,#087143);padding:10px 14px;margin:-18px -18px 13px;border-radius:13px 13px 0 0;font-size:20px;border-bottom:3px solid #d9ae2b}
+label{color:#26392d;font-size:13px;margin:8px 0 4px}
+input,select,textarea{border:1px solid #bfcdbf;border-radius:8px;padding:10px 12px;background:#fff;color:#18281e}
+input:focus,select:focus,textarea:focus{outline:2px solid #a6cda8;border-color:#087143}
+button,.button-link{background:#064b2d;border:1px solid #d4ad2b;color:#fff;border-radius:8px;font-weight:800}
+.secondary{background:#eaf3e8;color:#064b2d}.approve,.resolve{background:#176b43}.decline{background:#a3212e}
+.status{color:#176b43}
+.notice{order:6;background:#fff5d9;border-left:5px solid #d6a51b;color:#6c5318;border-radius:11px;font-size:12px}
+#admin-panel{order:5}
+footer{background:#022e1d}
+@media(max-width:760px){.portal-head{min-height:85px;gap:8px}.state-emblem,.motto{display:none}.brand-mark{width:52px;height:52px;font-size:25px}.brand-title h1{font-size:22px}.brand-title strong{font-size:13px}.brand-title p{font-size:10px}.top-contact{font-size:9px}.portal-nav{justify-content:flex-start}.portal-nav a{font-size:11px;padding:8px}.service-hero{height:125px}.service-hero-copy{gap:10px;padding:10px 14px}.hero-icon{font-size:38px}.service-hero h2{font-size:25px}.service-hero p{font-size:14px}.service-hero img{width:35%}main{padding:10px 9px 25px;gap:10px}.intro{padding:11px 12px}.intro p{font-size:11px}.cards{grid-template-columns:1fr;gap:8px}.service-card{min-height:76px;padding:10px 12px}.service-card .icon{font-size:28px;flex-basis:38px}.service-card h3{font-size:15px}.service-card p{font-size:11px}#track-panel{grid-template-columns:1fr;padding:12px;gap:8px}#track-panel h2{font-size:17px}#track-form{grid-template-columns:1fr auto}#track-btn{padding:9px 10px;font-size:12px}.panel{padding:13px}.panel h2{margin:-13px -13px 11px;padding:9px 12px;font-size:16px}input,select,textarea{font-size:13px}footer{padding:16px 10px}}
+</style>
 </head>
 <body>
-<header>
-  <a href="index.html">← मुख्य पृष्ठ</a>
-  <a href="live-news.html" style="float:right">🔐 Admin Login</a>
-  <h1>💻 ऑनलाइन जनसेवाएं</h1>
-  <p>ग्राम पंचायत खेड़िया • पंचायत समिति मासलपुर • जिला करौली, राजस्थान</p>
+<div class="top-contact"><span>☎ संपर्क करें : 01434-260123　 ✉ khediyagrampanchayat@gmail.com</span><span>A−　 A　 A+　 🌐 हिन्दी | English</span></div>
+<header class="portal-head">
+  <div class="state-emblem"><span>🇮🇳</span><b>राजस्थान सरकार</b></div>
+  <div class="brand-mark">🌳🏡</div>
+  <div class="brand-title"><h1>ग्राम पंचायत खेड़िया</h1><strong>Khediya Gram Panchayat</strong><p>पंचायत समिति – मासलपुर　|　जिला – करौली (राजस्थान)</p></div>
+  <div class="motto"><b>🌳 स्वच्छ गांव • समृद्ध गांव</b><span>विकसित खेड़िया</span></div>
 </header>
+<nav class="portal-nav" aria-label="मुख्य नेविगेशन">
+  <a href="index.html">⌂ मुख्य पृष्ठ</a><a href="village.html">ग्राम पंचायत</a><a href="janpratinidhi.html">जनप्रतिनिधि</a><a href="notices.html">सूचनाएं / आदेश</a><a href="development.html">विकास कार्य</a><a href="schemes.html">सरकारी योजनाएं</a><a href="facilities.html">सुविधाएं</a><a class="active" href="online-services.html">ऑनलाइन जनसेवाएं</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क करें</a>
+</nav>
+<section class="service-hero">
+  <div class="service-hero-copy"><span class="hero-icon">☑</span><div><h2>ऑनलाइन जनसेवाएं</h2><p>आपकी बात, पंचायत तक</p></div></div>
+  <img src="images/atal-seva-kendra-hero.png" alt="ग्राम पंचायत खेड़िया का दृश्य">
+</section>
 <main>
   <section class="intro">
     <h2>आपकी बात, पंचायत तक</h2>
