@@ -38,8 +38,34 @@ footer{background:var(--navy2);color:#e6eff8;padding:23px clamp(14px,4vw,48px);d
 .admin-compact-shell button:not(.admin-compact-toggle){padding:7px 10px!important;font-size:12px!important;margin:3px 3px 0 0!important}
 .admin-compact-shell .status,.admin-compact-shell p{font-size:12px}
 </style>
+
+<style id="homepage-refresh">
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#092b55;padding:10px 14px;border-radius:8px;font-weight:800}.skip-link:focus{top:8px}
+.gov-strip{background:linear-gradient(90deg,#7d1726,#a92335 58%,#7d1726)}
+.masthead{box-shadow:0 4px 16px #092b5510;position:relative;z-index:2}
+.village-mark{box-shadow:inset 0 0 0 5px #ffffff80,0 4px 12px #1a58301a}
+.main-nav{position:sticky;top:0;z-index:20;box-shadow:0 5px 14px #061e3e20}
+.main-nav a{transition:background .18s,transform .18s}.main-nav a:focus-visible,.quick-card:focus-visible,.hero-cta:focus-visible{outline:3px solid #efbd45;outline-offset:2px}
+.ticker{box-shadow:0 3px 10px #0b31520a}
+.hero{min-height:365px;background:#123b5e}
+.hero:after{background:linear-gradient(90deg,rgba(4,27,50,.94),rgba(4,27,50,.73) 48%,rgba(4,27,50,.18) 100%)}
+.hero-copy{max-width:720px}.hero-copy h2{text-shadow:0 2px 10px #00172b55}.hero-copy p{font-size:16px;line-height:1.75}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-cta{box-shadow:0 5px 16px #00172b35}.hero-cta-outline{background:#ffffff16;color:#fff;border:1px solid #ffffffa6;box-shadow:none}.hero-cta-outline:hover{background:#ffffff2b}
+.quick-wrap{padding-top:14px}.quick-grid{padding:12px;gap:10px;box-shadow:0 9px 25px #0a2e5015}
+.quick-card{min-height:108px;border-radius:13px}.quick-card b{font-size:13px}.quick-card small{font-size:11px}
+.content{padding-top:8px}.welcome-line{display:flex;align-items:center;gap:12px;margin:19px 0 12px;padding:13px 16px;background:linear-gradient(100deg,#eaf3fb,#fff);border:1px solid #d8e5f0;border-radius:12px}.welcome-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#fff0d0;color:#8b5d00;font-size:22px}.welcome-line b,.welcome-line small{display:block}.welcome-line b{color:#123f70;font-size:14px}.welcome-line small{color:#65798d;font-size:11px}.welcome-line>a{margin-left:auto;color:#8f1e2d;text-decoration:none;font-size:12px;font-weight:850;white-space:nowrap}
+.section-intro{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:18px 2px 9px}.section-intro span{font-size:17px;font-weight:900;color:#123f70}.section-intro small{font-size:11px;color:#6b7d90}
+.info-panel{transition:transform .18s,box-shadow .18s}.info-panel:hover{transform:translateY(-2px);box-shadow:0 8px 22px #153b5b13}
+.info-head{background:linear-gradient(100deg,#8d1c2c,#ad293a)}
+.stats-strip{box-shadow:0 4px 15px #8b1d2b0b}.stat b{font-variant-numeric:tabular-nums}
+footer{background:linear-gradient(115deg,#061e3e,#103e6c)}
+@media(max-width:700px){.main-nav{position:relative}.hero{min-height:390px}.hero-copy p{font-size:13px}.hero-actions{justify-content:center}.welcome-line{align-items:flex-start;padding:11px}.welcome-line>a{font-size:10px}.section-intro{display:block}.section-intro small{display:block;margin-top:2px}}
+@media(prefers-reduced-motion:reduce){.info-panel:hover,.quick-card:hover{transform:none}}
+</style>
+
 </head>
 <body>
+<a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएं</a>
 <div class="gov-strip">
   <strong>📍 ग्राम पंचायत खेड़िया, पंचायत समिति: मासलपुर, जिला: करौली (322242), राजस्थान</strong>
   <div class="gov-tools">
@@ -96,7 +122,7 @@ footer{background:var(--navy2);color:#e6eff8;padding:23px clamp(14px,4vw,48px);d
     <div class="eyebrow">जन सेवा • पारदर्शिता • ग्राम विकास</div>
     <h2>ग्राम पंचायत खेड़िया में आपका स्वागत है</h2>
     <p>हमारा लक्ष्य – स्वच्छ, विकसित और समृद्ध खेड़िया। ग्राम पंचायत की जानकारी, जनहित सूचनाएं, विकास कार्य, सरकारी योजनाएं और जरूरी सेवाएं एक ही स्थान पर।</p>
-    <a class="hero-cta" href="village.html">गांव का परिचय देखें →</a>
+    <div class="hero-actions"><a class="hero-cta" href="village.html">गांव का परिचय देखें <span aria-hidden="true">→</span></a><a class="hero-cta hero-cta-outline" href="contact.html">संपर्क / सुझाव दें</a></div>
   </div>
 </section>
 
@@ -117,7 +143,9 @@ footer{background:var(--navy2);color:#e6eff8;padding:23px clamp(14px,4vw,48px);d
   </div>
 </section>
 
-<main class="content">
+<main class="content" id="main-content">
+  <div class="welcome-line"><span class="welcome-icon">✦</span><div><b>खेड़िया ग्राम पंचायत सूचना पोर्टल</b><small>गांव की जानकारी और जनहित सूचनाएं — एक ही स्थान पर</small></div><a href="live-news.html">ताजा अपडेट देखें →</a></div>
+  <div class="section-intro"><span>ग्राम पंचायत की प्रमुख जानकारी</span><small>जरूरी अपडेट, योजनाएं और जनप्रतिनिधियों की जानकारी</small></div>
   <div class="lower-grid">
     <section class="info-panel">
       <div class="info-head"><span>📣 ताजा सूचना / Live News</span><a href="live-news.html">सभी देखें →</a></div>
