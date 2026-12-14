@@ -381,11 +381,15 @@ if(schemeBox){
 let sarpanchPhotoData='';
 async function toImageData(file){
  if(!file)return '';
+ if(!file.type.startsWith('image/'))throw new Error('कृपया JPG या PNG फोटो चुनें।');
  const img=new Image(),url=URL.createObjectURL(file);
- await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});
- const scale=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');
- c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
- return c.toDataURL('image/jpeg',0.78);
+ try{
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error('फोटो खुल नहीं पाई।'));img.src=url;});
+  const scale=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',0.62);
+ }finally{URL.revokeObjectURL(url);}
 }
 const msgRef=doc(db,'siteContent','sarpanchMessage');
 getDoc(msgRef).then(s=>{if(s.exists()){const d=s.data();if(d.message)$('sarpanch-home-message').textContent=d.message;if(d.photoData)$('sarpanch-home-photo').src=d.photoData;}}).catch(()=>{});
@@ -395,12 +399,28 @@ onAuthStateChanged(auth,user=>{
  $('sarpanch-admin-box')?.classList.toggle('hidden',!allowed);
  if(allowed){$('sarpanch-message-input').value=$('sarpanch-home-message').textContent;}
 });
-$('sarpanch-photo-input')?.addEventListener('change',async e=>{try{sarpanchPhotoData=await toImageData(e.target.files[0]);if(sarpanchPhotoData)$('sarpanch-home-photo').src=sarpanchPhotoData;}catch(err){$('sarpanch-save-status').textContent='फोटो पढ़ी नहीं जा सकी।';}});
+$('sarpanch-photo-input')?.addEventListener('change',async e=>{
+ const status=$('sarpanch-save-status');status.textContent='फोटो तैयार की जा रही है…';
+ try{sarpanchPhotoData=await toImageData(e.target.files[0]);if(sarpanchPhotoData){$('sarpanch-home-photo').src=sarpanchPhotoData;status.textContent='फोटो चुनी गई है। अब “संदेश सेव करें” दबाएं।';}}
+ catch(err){sarpanchPhotoData='';status.textContent=err.message||'फोटो पढ़ी नहीं जा सकी।';}
+});
 $('save-sarpanch-message')?.addEventListener('click',async()=>{
- const user=auth.currentUser;if(!user||!ADMIN_EMAILS.includes((user.email||'').toLowerCase()))return;
- const message=$('sarpanch-message-input').value.trim();if(!message){$('sarpanch-save-status').textContent='पहले संदेश लिखें।';return;}
- try{const data={message,updatedAt:serverTimestamp(),updatedBy:user.email};if(sarpanchPhotoData)data.photoData=sarpanchPhotoData;await setDoc(msgRef,data,{merge:true});$('sarpanch-home-message').textContent=message;$('sarpanch-save-status').textContent='संदेश सफलतापूर्वक अपडेट हो गया।';sarpanchPhotoData='';}
- catch(err){$('sarpanch-save-status').textContent='सेव नहीं हुआ: '+err.message;}
+ const status=$('sarpanch-save-status'),user=auth.currentUser;
+ if(!user||!ADMIN_EMAILS.includes((user.email||'').toLowerCase())){status.textContent='Admin Login समाप्त है। live-news.html पर दोबारा Login करें।';return;}
+ const message=$('sarpanch-message-input').value.trim();
+ if(!message&&!sarpanchPhotoData){status.textContent='पहले संदेश लिखें या नई फोटो चुनें।';return;}
+ const button=$('save-sarpanch-message');button.disabled=true;status.textContent='सेव किया जा रहा है…';
+ try{
+  const data={updatedAt:serverTimestamp(),updatedBy:user.email};
+  if(message)data.message=message;
+  if(sarpanchPhotoData)data.photoData=sarpanchPhotoData;
+  await setDoc(msgRef,data,{merge:true});
+  if(message)$('sarpanch-home-message').textContent=message;
+  if(sarpanchPhotoData)$('sarpanch-home-photo').src=sarpanchPhotoData;
+  status.textContent='सफलतापूर्वक सेव हो गया। पेज Refresh करके जांचें।';
+  sarpanchPhotoData='';
+ }catch(err){console.error('Sarpanch update failed:',err);status.textContent='सेव नहीं हुआ: '+(err.code||'')+' '+err.message;}
+ finally{button.disabled=false;}
 });
 </script>
 
