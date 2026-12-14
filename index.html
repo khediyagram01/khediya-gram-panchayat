@@ -226,7 +226,7 @@ footer{background:#033d24}
       <div class="info-head"><span>🌟 सरपंच का संदेश</span><a href="sarpanch.html">पूरा परिचय →</a></div>
       <div class="info-body">
         <div class="sarpanch" style="align-items:center">
-          <img id="sarpanch-home-photo" class="sarpanch-photo person-photo" src="images/sarpanch-tinku-lal-meena.jpg" alt="सरपंच टिंकू कुमार मीना">
+          <img id="sarpanch-home-photo" class="sarpanch-photo" style="width:112px;height:112px;min-width:112px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:4px solid #e4edf5;display:block" src="images/sarpanch-tinku-lal-meena.jpg" alt="सरपंच टिंकू कुमार मीना">
           <div style="flex:1">
             <p id="sarpanch-home-message">ग्राम पंचायत खेड़िया के विकास, पारदर्शिता और जनभागीदारी के माध्यम से गांव को आगे बढ़ाने के लिए हम प्रतिबद्ध हैं।</p>
             <strong>टिंकू कुमार मीना<br><span style="font-weight:500">सरपंच, ग्राम पंचायत खेड़िया</span></strong>
@@ -235,7 +235,8 @@ footer{background:#033d24}
         <div id="sarpanch-admin-box" class="admin-box hidden" style="margin-top:12px;padding:12px;border-radius:10px">
           <b>Admin: सरपंच का संदेश अपडेट करें</b>
           <textarea id="sarpanch-message-input" class="field" rows="3" maxlength="900" placeholder="सरपंच का संदेश लिखें"></textarea>
-          <label>सरपंच की फोटो बदलें (वैकल्पिक)</label><input id="sarpanch-photo-input" class="field" type="file" accept="image/*">
+          <label>सरपंच की गोल फोटो बदलें</label><input id="sarpanch-photo-input" class="field" type="file" accept="image/jpeg,image/png,image/webp">
+          <button id="save-sarpanch-photo" class="btn light" type="button">फोटो अपडेट करें</button>
           <button id="save-sarpanch-message" class="btn" type="button">संदेश सेव करें</button><p id="sarpanch-save-status" class="status"></p>
           <small class="muted">Admin Login के बाद ही यह विकल्प दिखाई देगा।</small>
         </div>
@@ -403,6 +404,17 @@ $('sarpanch-photo-input')?.addEventListener('change',async e=>{
  const status=$('sarpanch-save-status');status.textContent='फोटो तैयार की जा रही है…';
  try{sarpanchPhotoData=await toImageData(e.target.files[0]);if(sarpanchPhotoData){$('sarpanch-home-photo').src=sarpanchPhotoData;status.textContent='फोटो चुनी गई है। अब “संदेश सेव करें” दबाएं।';}}
  catch(err){sarpanchPhotoData='';status.textContent=err.message||'फोटो पढ़ी नहीं जा सकी।';}
+});
+$('save-sarpanch-photo')?.addEventListener('click',async()=>{
+ const status=$('sarpanch-save-status'),user=auth.currentUser,button=$('save-sarpanch-photo');
+ if(!user||!ADMIN_EMAILS.includes((user.email||'').toLowerCase())){status.textContent='Admin Login समाप्त है। पहले Admin Login करें।';return;}
+ if(!sarpanchPhotoData){status.textContent='पहले नई फोटो चुनें।';return;}
+ button.disabled=true;status.textContent='फोटो सेव हो रही है…';
+ try{
+  await setDoc(msgRef,{photoData:sarpanchPhotoData,updatedAt:serverTimestamp(),updatedBy:user.email},{merge:true});
+  $('sarpanch-home-photo').src=sarpanchPhotoData;status.textContent='सरपंच की फोटो सफलतापूर्वक अपडेट हो गई। पेज Refresh करके जांचें।';sarpanchPhotoData='';
+ }catch(err){console.error(err);status.textContent='फोटो सेव नहीं हुई: '+(err.code||'')+' '+err.message;}
+ finally{button.disabled=false;}
 });
 $('save-sarpanch-message')?.addEventListener('click',async()=>{
  const status=$('sarpanch-save-status'),user=auth.currentUser;
