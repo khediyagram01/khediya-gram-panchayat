@@ -1,1 +1,204 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>फोटो गैलरी | ग्राम पंचायत खेड़िया</title><link rel="stylesheet" href="style.css"></head><body><header class="topbar"><div class="brand"><div class="seal">🌿</div><div><h1>खेड़िया</h1><p>GRAM PANCHAYAT DIGITAL PORTAL</p><p>मासलपुर, करौली, राजस्थान</p></div></div><nav class="nav"><a href="index.html">मुख्य पृष्ठ</a><a href="village.html">गांव परिचय</a><a href="sarpanch.html">सरपंच</a><a href="ward-panch.html">वार्ड पंच</a><a href="facilities.html">सुविधाएं</a><a href="schools.html">विद्यालय</a><a href="gallery.html">गैलरी</a><a href="development.html">विकास कार्य</a><a href="notices.html">सूचना/आदेश</a><a href="schemes.html">योजनाएं</a><a href="documents.html">दस्तावेज</a><a href="contact.html">संपर्क</a></nav></header><main class="page"><a class="back" href="index.html">← मुख्य पृष्ठ पर वापस जाएं</a><section class="panel"><h2>फोटो गैलरी</h2><p>ग्राम पंचायत और जनप्रतिनिधियों से संबंधित तस्वीरें यहां दिखाई जाएंगी। अपनी फोटो images फ़ोल्डर में नीचे दिए नामों से रखें।</p><div class="gallery"><img src="images/gallery-01.jpg" alt="ग्राम पंचायत कार्यक्रम 1"><img src="images/gallery-02.jpg" alt="ग्राम पंचायत कार्यक्रम 2"><img src="images/gallery-03.jpg" alt="ग्राम पंचायत कार्यक्रम 3"></div><p class="small">अभी ZIP में वास्तविक फोटो शामिल नहीं हैं; अपनी मूल फोटो इन नामों से जोड़ें या HTML में नाम बदलें।</p></section></main><footer><p><b>ग्राम पंचायत खेड़िया | Khediya Gram Panchayat</b></p><p>पंचायत समिति मासलपुर • जिला करौली • राजस्थान – 322242</p><p>यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</p></footer></body></html>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082d5c"><title>फोटो गैलरी | खेड़िया ग्राम पंचायत</title><link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#082d5c;--blue:#0756a5;--ink:#102e5d;--muted:#60758e;--line:#d5e5f4;--paper:#edf6ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf4ff,#f8fbff 55%,#edf5ff);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+.topbar{background:linear-gradient(105deg,#06264e,#07548a);color:#fff;padding:13px max(14px,calc((100% - 1200px)/2));border-bottom:1px solid #ffffff30}
+.brand{display:flex;align-items:center;gap:14px}.seal{width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-items:center;background:#ffffff17;border:1px solid #ffffff45;font-size:34px}
+.brand h1{font-size:clamp(23px,4vw,36px);margin:0;line-height:1.25}.brand p{margin:2px 0;color:#e0efff;font-size:14px}
+.nav{display:flex;gap:3px;overflow-x:auto;white-space:nowrap;background:#073765;padding:7px max(10px,calc((100% - 1200px)/2));scrollbar-width:thin}
+.nav a{color:#fff;text-decoration:none;font-weight:750;font-size:13px;padding:10px 12px;border-radius:8px}.nav a:hover{background:#14598f}.nav a.active{background:#0e5592;border-bottom:3px solid #ffd84a;color:#ffe36a}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 36px}
+.gallery-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px;margin:8px 0 20px;border:1px solid #cde4fb;border-radius:23px;background:linear-gradient(110deg,#073c8b 0%,#0877c4 58%,#8ed1fa 100%);color:#fff;box-shadow:0 10px 26px #164c821a}
+.hero-copy{display:flex;align-items:center;gap:20px;position:relative;z-index:1}.hero-icon{width:92px;height:92px;display:grid;place-items:center;flex:none;border-radius:50%;background:#ffffff1c;border:1px solid #ffffff45;font-size:48px;box-shadow:0 7px 18px #052c6840}
+.gallery-hero h2{font-size:clamp(29px,4vw,45px);line-height:1.2;margin:0 0 7px;color:#fff}.gallery-hero p{font-size:clamp(14px,2vw,20px);margin:0;color:#eff8ff;max-width:600px}.hero-art{font-size:80px;filter:drop-shadow(0 7px 7px #063b7c66)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.stat{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #d5e5f5;border-radius:18px;background:linear-gradient(110deg,#fff,#f1f8ff);box-shadow:0 5px 12px #163f6810;min-width:0}
+.stat-icon{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:#edf5ff;color:#0758a9;font-size:24px}.stat small{display:block;color:#263f60;font-size:12px;font-weight:700}.stat strong{display:block;font-size:20px;line-height:1.25;color:#0b2e61;overflow-wrap:anywhere}
+.upload-shortcut{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;background:linear-gradient(130deg,#087bd2,#063d88);color:white;border:1px solid #0b4f9e;border-radius:18px;box-shadow:0 6px 15px #164b841f;padding:10px;text-align:center;font-weight:850;cursor:pointer;font:inherit}.upload-shortcut strong{font-size:16px}.upload-shortcut small{font-size:11px;color:#e2f2ff}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 13px;scrollbar-width:thin}
+.filter{flex:none;border:1px solid #bfd5ec;background:#f9fcff;color:#102e5d;border-radius:14px;padding:10px 14px;font:inherit;font-size:13px;font-weight:800;box-shadow:0 4px 9px #123d6410;cursor:pointer}
+.filter.active{background:linear-gradient(135deg,#084e9b,#092d69);border-color:#084e9b;color:white}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.search{flex:1;min-width:0;border:1.5px solid #b8cde2;border-radius:13px;padding:12px 15px;font:inherit;background:white;color:var(--ink);box-shadow:0 3px 8px #173d5c0b}
+.view-toggle{display:flex;border:1px solid #b7cde4;border-radius:13px;overflow:hidden;background:white}
+.view-toggle button{border:0;background:white;color:#173b68;padding:10px 14px;font-size:19px;cursor:pointer}.view-toggle button.active{background:#0756a5;color:#fff}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photo-card{position:relative;overflow:hidden;min-width:0;min-height:235px;border-radius:20px;background:#dbe9f5;border:1px solid #c9dced;box-shadow:0 7px 18px #173d5c18}
+.photo-card>a{display:block;height:100%;min-height:235px}.photo-card img{display:block;width:100%;height:100%;min-height:235px;max-height:340px;object-fit:cover;transition:transform .25s}.photo-card:hover img{transform:scale(1.035)}
+.photo-overlay{position:absolute;inset:auto 0 0;padding:42px 15px 13px;color:white;background:linear-gradient(transparent,#06182be8);pointer-events:none}
+.photo-overlay h3{font-size:18px;line-height:1.25;margin:0 0 7px;color:white}.photo-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;color:#f3f8ff}
+.photo-delete{position:absolute;top:10px;right:10px;z-index:2;border:0;border-radius:9px;background:#a51e2dcc;color:white;padding:7px 10px;font-weight:800;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;padding:32px 15px;border:1px dashed #bdd3e8;border-radius:16px;background:#f8fbff;color:var(--muted)}
+.load-more{display:flex;justify-content:center;margin:20px auto 0}.load-more button{border:1px solid #a9c8e7;border-radius:14px;padding:11px 24px;background:linear-gradient(110deg,#fff,#eaf4ff);color:#0a3266;font:inherit;font-weight:850;cursor:pointer}
+.admin-wrap{max-width:760px;margin:28px auto 0}.admin-line{display:flex;align-items:center;gap:12px}.admin-line:before,.admin-line:after{content:"";height:1px;background:#b9d0e7;flex:1}
+.admin-toggle{border:1.5px solid #a9c9e9;border-radius:14px;background:linear-gradient(110deg,#fff,#e8f4ff);color:#12375f;padding:9px 19px;font:inherit;font-size:14px;font-weight:850;cursor:pointer;box-shadow:0 4px 12px #164e7d12}
+.admin-content{margin-top:12px;padding:17px;background:#fff;border:1px dashed #a8c8e6;border-radius:16px;box-shadow:0 8px 20px #174d7810}.admin-content[hidden]{display:none!important}.admin-content h2{font-size:19px;margin:0 0 12px;color:#0a3265}
+.field{width:100%;border:1px solid #c5d7e8;border-radius:10px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink);margin:4px 0 8px}
+label{display:block;font-weight:800;font-size:13px;margin-top:8px}.admin-submit{border:0;border-radius:10px;background:linear-gradient(110deg,#087fcb,#06489b);color:white;padding:10px 17px;font:inherit;font-weight:800;cursor:pointer}
+.status{min-height:20px;font-size:13px;color:#08783a;overflow-wrap:anywhere}.muted{font-size:12px;color:var(--muted)}
+footer{background:#061e3e;color:#e4eff8;text-align:center;padding:20px 12px;font-size:13px}
+.list-mode{grid-template-columns:1fr}.list-mode .photo-card{display:grid;grid-template-columns:220px 1fr;min-height:150px}.list-mode .photo-card>a{min-height:150px}.list-mode .photo-card img{min-height:150px;height:150px}.list-mode .photo-overlay{position:static;background:#fff;color:#173b60;display:flex;flex-direction:column;justify-content:center;padding:15px;pointer-events:auto}.list-mode .photo-overlay h3{color:#0b3265}.list-mode .photo-meta{color:#526b84}
+@media(max-width:720px){main{padding:14px 10px 28px}.gallery-hero{padding:16px;border-radius:18px}.hero-copy{gap:12px}.hero-icon{width:66px;height:66px;font-size:34px}.hero-art{font-size:42px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:9px;gap:8px;border-radius:14px}.stat-icon{width:38px;height:38px;font-size:19px}.stat strong{font-size:17px}.upload-shortcut{min-height:58px}.upload-shortcut strong{font-size:14px}.filter{font-size:12px;padding:9px 12px}.tools{gap:7px}.search{padding:10px;font-size:13px}.view-toggle button{padding:8px 10px}.photo-grid{gap:10px}.photo-card,.photo-card>a,.photo-card img{min-height:170px}.photo-card img{height:190px}.photo-overlay{padding:35px 10px 10px}.photo-overlay h3{font-size:14px}.photo-meta{font-size:10px}.list-mode .photo-card{grid-template-columns:120px 1fr}.list-mode .photo-card,.list-mode .photo-card>a,.list-mode .photo-card img{min-height:120px;height:120px}}
+@media(max-width:390px){.photo-grid{gap:8px}.photo-card,.photo-card>a,.photo-card img{min-height:145px}.photo-card img{height:160px}.photo-overlay h3{font-size:12px}}
+</style></head><body>
+<header class="topbar"><div class="brand"><div class="seal">🏛️</div><div><h1>खेड़िया ग्राम पंचायत</h1><p>GRAM PANCHAYAT DIGITAL PORTAL</p><p>मासलपुर, करौली, राजस्थान</p></div></div></header>
+<nav class="nav" aria-label="मुख्य नेविगेशन"><a href="index.html">⌂ मुख्य पृष्ठ</a><a href="village.html">♟ गांव परिचय</a><a href="sarpanch.html">सरपंच</a><a href="ward-panch.html">वार्ड पंच</a><a href="facilities.html">⚙ सुविधाएं</a><a href="schools.html">विद्यालय</a><a class="active" href="gallery.html">▧ गैलरी</a><a href="development.html">विकास कार्य</a><a href="notices.html">सूचना/आदेश</a><a href="schemes.html">योजनाएं</a><a href="documents.html">दस्तावेज</a><a href="contact.html">संपर्क</a></nav>
+<main>
+<section class="gallery-hero"><div class="hero-copy"><div class="hero-icon">▧</div><div><h2>फोटो गैलरी</h2><p>ग्राम पंचायत की गतिविधियों, कार्यक्रमों और विकास कार्यों की तस्वीरें</p></div></div><div class="hero-art" aria-hidden="true">🖼️</div></section>
+<section class="stats" aria-label="गैलरी आंकड़े">
+<div class="stat"><div class="stat-icon">📷</div><div><small>कुल तस्वीरें</small><strong id="total-count">0</strong></div></div>
+<div class="stat"><div class="stat-icon">▧</div><div><small>कुल एल्बम</small><strong id="album-count">0</strong></div></div>
+<div class="stat"><div class="stat-icon">▣</div><div><small>अंतिम अपडेट</small><strong id="last-updated" style="font-size:14px">—</strong></div></div>
+<button id="upload-shortcut" class="upload-shortcut hidden" type="button"><strong>☁ फोटो अपलोड करें</strong><small>(केवल अधिकृत उपयोगकर्ता)</small></button>
+</section>
+<div class="filters" id="filters"><button class="filter active" data-cat="सभी">▦ सभी</button><button class="filter" data-cat="ग्राम सभा">🏛 ग्राम सभा</button><button class="filter" data-cat="विकास कार्य">⚙ विकास कार्य</button><button class="filter" data-cat="कार्यक्रम">♟ कार्यक्रम</button><button class="filter" data-cat="योजनाएं">🌿 योजनाएं</button><button class="filter" data-cat="अन्य">▣ अन्य</button></div>
+<div class="tools"><input id="photo-search" class="search" type="search" placeholder="⌕ तस्वीरें खोजें... (जैसे – ग्राम सभा, सड़क, योजना)"><div class="view-toggle"><button id="grid-view" class="active" type="button" aria-label="Grid view">▦</button><button id="list-view" type="button" aria-label="List view">☷</button></div></div>
+<section id="photo-grid" class="photo-grid" aria-live="polite"><div class="empty">तस्वीरें लोड हो रही हैं...</div></section>
+<div class="load-more hidden" id="load-more"><button type="button">और तस्वीरें देखें　⌄</button></div>
+<section class="admin-wrap hidden" id="admin-wrap"><div class="admin-line"><button class="admin-toggle" id="admin-toggle" type="button" aria-expanded="false">⚙️ Admin Control　⌄</button></div>
+<div class="admin-content" id="admin-content" hidden><h2>🔐 फोटो गैलरी प्रबंधन</h2>
+<label for="photo-title">फोटो का शीर्षक *</label><input id="photo-title" class="field" maxlength="120" placeholder="जैसे – विशेष ग्राम सभा बैठक">
+<label for="photo-description">संक्षिप्त विवरण</label><textarea id="photo-description" class="field" maxlength="400" rows="2" placeholder="फोटो के बारे में जानकारी..."></textarea>
+<label for="photo-category">फोटो श्रेणी *</label><select id="photo-category" class="field"><option>ग्राम सभा</option><option>विकास कार्य</option><option>कार्यक्रम</option><option>योजनाएं</option><option>अन्य</option></select>
+<label for="photo-file">फोटो चुनें *</label><input id="photo-file" class="field" type="file" accept="image/*">
+<button id="photo-upload" class="admin-submit" type="button">⬆ फोटो अपलोड और प्रकाशित करें</button><p id="upload-status" class="status"></p>
+<p class="muted">फोटो अपने-आप JPEG में compress होगी ताकि Firebase में सुरक्षित रूप से अपलोड हो सके। अपलोड केवल अधिकृत Admin कर सकते हैं।</p>
+</div></section>
+</main>
+<footer><b>ग्राम पंचायत खेड़िया | Khediya Gram Panchayat</b><br>पंचायत समिति मासलपुर • जिला करौली • राजस्थान – 322242<br>यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
+<script>
+const $=id=>document.getElementById(id);let selectedCategory='सभी',listMode=false,adminOpen=false,allPhotos=[],visibleLimit=24;
+const staticPhotos=[
+ {id:'static-1',src:'images/gallery-01.jpg',title:'ग्राम पंचायत कार्यक्रम',category:'कार्यक्रम',description:'ग्राम पंचायत से जुड़ी गतिविधि'},
+ {id:'static-2',src:'images/gallery-02.jpg',title:'ग्राम पंचायत की गतिविधि',category:'ग्राम सभा',description:'ग्राम पंचायत की तस्वीर'},
+ {id:'static-3',src:'images/gallery-03.jpg',title:'ग्राम पंचायत कार्यक्रम',category:'अन्य',description:'ग्राम पंचायत की तस्वीर'}
+];
+function renderPhotos(){
+ const box=$('photo-grid'),q=$('photo-search').value.trim().toLocaleLowerCase('hi');box.replaceChildren();
+ const combined=[...staticPhotos.filter(p=>p.available!==false),...allPhotos];
+ const filtered=combined.filter(p=>(selectedCategory==='सभी'||p.category===selectedCategory)&&(!q||(p.title||'').toLocaleLowerCase('hi').includes(q)||(p.description||'').toLocaleLowerCase('hi').includes(q)||(p.category||'').toLocaleLowerCase('hi').includes(q)));
+ $('total-count').textContent=combined.length;
+ $('album-count').textContent=new Set(combined.map(p=>p.category)).size;
+ const newest=allPhotos.map(p=>p.createdAt?.toDate?.()).filter(Boolean).sort((a,b)=>b-a)[0];
+ $('last-updated').textContent=newest?newest.toLocaleDateString('hi-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';
+ if(!filtered.length){const e=document.createElement('div');e.className='empty';e.textContent='इस श्रेणी में अभी कोई तस्वीर उपलब्ध नहीं है।';box.append(e);return;}
+ filtered.slice(0,visibleLimit).forEach(p=>{
+  const card=document.createElement('article');card.className='photo-card';
+  const a=document.createElement('a');a.href=p.src;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',(p.title||'फोटो')+' को खोलें');
+  const img=document.createElement('img');img.src=p.src;img.alt=p.title||'ग्राम पंचायत फोटो';img.loading='lazy';img.onerror=()=>{card.remove();if(p.id.startsWith('static-')){p.available=false;renderPhotos();}};
+  a.append(img);
+  const overlay=document.createElement('div');overlay.className='photo-overlay';const h=document.createElement('h3');h.textContent=p.title||'ग्राम पंचायत गतिविधि';const meta=document.createElement('div');meta.className='photo-meta';const date=document.createElement('span');date.textContent=p.createdAt?.toDate?.()?('▣ '+p.createdAt.toDate().toLocaleDateString('hi-IN')):'▣ ग्राम पंचायत खेड़िया';const cat=document.createElement('span');cat.textContent='▧ '+(p.category||'अन्य');meta.append(date,cat);overlay.append(h,meta);card.append(a,overlay);
+  if(p.id&&!p.id.startsWith('static-')&&window.galleryAdmin){const del=document.createElement('button');del.type='button';del.className='photo-delete';del.textContent='Delete';del.onclick=()=>window.deleteGalleryPhoto?.(p.id);card.append(del);}
+  box.append(card);
+ });
+ $('load-more').classList.toggle('hidden',filtered.length<=visibleLimit);
+ box.classList.toggle('list-mode',listMode);
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{selectedCategory=b.dataset.cat;visibleLimit=24;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderPhotos();}));
+$('photo-search').addEventListener('input',()=>{visibleLimit=24;renderPhotos();});
+$('grid-view').onclick=()=>{listMode=false;$('grid-view').classList.add('active');$('list-view').classList.remove('active');renderPhotos();};
+$('list-view').onclick=()=>{listMode=true;$('list-view').classList.add('active');$('grid-view').classList.remove('active');renderPhotos();};
+$('load-more').querySelector('button').onclick=()=>{visibleLimit+=24;renderPhotos();};
+$('admin-toggle').onclick=()=>{adminOpen=!adminOpen;$('admin-content').hidden=!adminOpen;$('admin-toggle').setAttribute('aria-expanded',String(adminOpen));$('admin-toggle').textContent=adminOpen?'⚙️ Admin Control　⌃':'⚙️ Admin Control　⌄';};
+$('upload-shortcut').onclick=()=>{$('admin-content').hidden=false;adminOpen=true;$('admin-toggle').setAttribute('aria-expanded','true');$('admin-toggle').textContent='⚙️ Admin Control　⌃';$('admin-content').scrollIntoView({behavior:'smooth',block:'center'});};
+</script>
+<script type="module">
+import{firebaseConfig}from'./firebase-config.js';
+import{initializeApp,getApps,getApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import{getFirestore,collection,addDoc,doc,deleteDoc,onSnapshot,serverTimestamp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMINS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];
+const $=id=>document.getElementById(id);let isAdmin=false,galleryRecords=[];
+window.galleryAdmin=false;
+function render(){window.galleryPhotos=galleryRecords;window.dispatchEvent(new Event('gallery-updated'));}
+const originalRender=window.renderPhotos;
+window.addEventListener('gallery-updated',()=>window.renderPhotos?.());
+window.renderPhotos=()=>{};
+onAuthStateChanged(auth,user=>{
+ isAdmin=!!user&&ADMINS.includes((user.email||'').toLowerCase());window.galleryAdmin=isAdmin;
+ $('admin-wrap').classList.toggle('hidden',!isAdmin);$('upload-shortcut').classList.toggle('hidden',!isAdmin);
+ document.getElementById('photo-grid').querySelectorAll('.photo-delete').forEach(x=>x.remove());
+ window.renderPhotos?.();
+});
+onSnapshot(collection(db,'documents'),snap=>{
+ galleryRecords=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.category==='गैलरी फोटो').map(r=>({id:r.id,src:r.fileData,title:r.title,description:r.description||'',category:r.galleryCategory||'अन्य',fileSize:r.fileSize,createdAt:r.createdAt}));
+ window.galleryData=galleryRecords;
+ const staticList=window.galleryStaticPhotos||[];
+ window.renderGalleryDynamic?.();
+ document.dispatchEvent(new CustomEvent('gallery-data-ready',{detail:galleryRecords}));
+});
+window.deleteGalleryPhoto=async id=>{
+ if(!isAdmin)return;
+ if(!confirm('क्या आप यह फोटो गैलरी से हटाना चाहते हैं?'))return;
+ try{await deleteDoc(doc(db,'documents',id));}catch(e){alert('फोटो हटाई नहीं जा सकी: '+e.message);}
+};
+async function compressPhoto(file){
+ const image=await new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('फोटो पढ़ी नहीं जा सकी।'));};img.src=url;});
+ let width=image.width,height=image.height;const maxSide=1600;if(Math.max(width,height)>maxSide){const scale=maxSide/Math.max(width,height);width=Math.round(width*scale);height=Math.round(height*scale);}
+ const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.drawImage(image,0,0,width,height);
+ let quality=.82,data=canvas.toDataURL('image/jpeg',quality);
+ while(data.length*0.75>620*1024&&quality>.48){quality-=.07;data=canvas.toDataURL('image/jpeg',quality);}
+ while(data.length*0.75>620*1024&&width>600){width=Math.round(width*.85);height=Math.round(height*.85);canvas.width=width;canvas.height=height;ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.drawImage(image,0,0,width,height);data=canvas.toDataURL('image/jpeg',.55);}
+ if(data.length*0.75>650*1024)throw new Error('फोटो compress करने के बाद भी बड़ी है। छोटी फोटो चुनें।');
+ return data;
+}
+$('photo-upload').onclick=async()=>{
+ if(!isAdmin)return;
+ const file=$('photo-file').files[0],title=$('photo-title').value.trim(),btn=$('photo-upload');
+ if(!file||!title){$('upload-status').textContent='फोटो और उसका शीर्षक चुनें।';return;}
+ if(!file.type.startsWith('image/')){$('upload-status').textContent='कृपया image फाइल चुनें।';return;}
+ btn.disabled=true;btn.textContent='फोटो compress और upload हो रही है...';$('upload-status').textContent='कृपया प्रतीक्षा करें...';
+ try{
+  const data=await compressPhoto(file);
+  await addDoc(collection(db,'documents'),{title,description:$('photo-description').value.trim(),category:'गैलरी फोटो',galleryCategory:$('photo-category').value,fileName:file.name.replace(/\.[^.]+$/,'')+'.jpg',fileSize:Math.round(data.length*.75),mimeType:'image/jpeg',fileData:data,createdAt:serverTimestamp(),createdBy:auth.currentUser.email});
+  $('upload-status').textContent='फोटो सफलतापूर्वक गैलरी में प्रकाशित हो गई।';$('photo-title').value='';$('photo-description').value='';$('photo-file').value='';
+ }catch(e){$('upload-status').textContent='अपलोड नहीं हुआ: '+e.message;}
+ finally{btn.disabled=false;btn.textContent='⬆ फोटो अपलोड और प्रकाशित करें';}
+};
+</script>
+<script>
+/* Connect gallery records to the visual grid after Firebase loads */
+window.galleryData=[];
+window.galleryStaticPhotos=undefined;
+const staticData=[
+ {id:'static-1',src:'images/gallery-01.jpg',title:'ग्राम पंचायत कार्यक्रम',category:'कार्यक्रम',description:'ग्राम पंचायत से जुड़ी गतिविधि'},
+ {id:'static-2',src:'images/gallery-02.jpg',title:'ग्राम पंचायत की गतिविधि',category:'ग्राम सभा',description:'ग्राम पंचायत की तस्वीर'},
+ {id:'static-3',src:'images/gallery-03.jpg',title:'ग्राम पंचायत कार्यक्रम',category:'अन्य',description:'ग्राम पंचायत की तस्वीर'}
+];
+const staticPhotoItems=staticData;
+function paintGallery(){
+ const box=document.getElementById('photo-grid'),q=document.getElementById('photo-search').value.trim().toLocaleLowerCase('hi');
+ const all=[...staticPhotoItems.filter(p=>p.available!==false),...(window.galleryData||[])];
+ document.getElementById('total-count').textContent=all.length;
+ document.getElementById('album-count').textContent=new Set(all.map(p=>p.category)).size;
+ const latest=(window.galleryData||[]).map(p=>p.createdAt?.toDate?.()).filter(Boolean).sort((a,b)=>b-a)[0];
+ document.getElementById('last-updated').textContent=latest?latest.toLocaleDateString('hi-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';
+ const matching=all.filter(p=>(window.galleryCategory==='सभी'||p.category===window.galleryCategory)&&(!q||(p.title||'').toLocaleLowerCase('hi').includes(q)||(p.description||'').toLocaleLowerCase('hi').includes(q)||(p.category||'').toLocaleLowerCase('hi').includes(q)));
+ box.replaceChildren();
+ if(!matching.length){const e=document.createElement('div');e.className='empty';e.textContent='इस श्रेणी में अभी कोई तस्वीर उपलब्ध नहीं है।';box.append(e);return;}
+ matching.slice(0,window.galleryLimit||24).forEach(p=>{
+  const card=document.createElement('article');card.className='photo-card';
+  const a=document.createElement('a');a.href=p.src;a.target='_blank';a.rel='noopener';
+  const img=document.createElement('img');img.src=p.src;img.alt=p.title||'ग्राम पंचायत फोटो';img.loading='lazy';
+  img.onerror=()=>{if(p.id.startsWith('static-')){p.available=false;paintGallery();}else{card.remove();}};
+  a.append(img);
+  const overlay=document.createElement('div');overlay.className='photo-overlay';const h=document.createElement('h3');h.textContent=p.title||'ग्राम पंचायत गतिविधि';
+  const meta=document.createElement('div');meta.className='photo-meta';const date=document.createElement('span');date.textContent=p.createdAt?.toDate?.()?('▣ '+p.createdAt.toDate().toLocaleDateString('hi-IN')):'▣ खेड़िया ग्राम पंचायत';
+  const cat=document.createElement('span');cat.textContent='▧ '+(p.category||'अन्य');meta.append(date,cat);overlay.append(h,meta);card.append(a,overlay);
+  if(!p.id.startsWith('static-')&&window.galleryAdmin){const del=document.createElement('button');del.className='photo-delete';del.textContent='Delete';del.onclick=()=>window.deleteGalleryPhoto(p.id);card.append(del);}
+  box.append(card);
+ });
+ document.getElementById('load-more').classList.toggle('hidden',matching.length<=(window.galleryLimit||24));
+}
+window.galleryCategory='सभी';window.galleryLimit=24;
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{window.galleryCategory=b.dataset.cat;window.galleryLimit=24;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));paintGallery();}));
+document.getElementById('photo-search').addEventListener('input',paintGallery);
+document.getElementById('grid-view').onclick=()=>{document.getElementById('photo-grid').classList.remove('list-mode');document.getElementById('grid-view').classList.add('active');document.getElementById('list-view').classList.remove('active');};
+document.getElementById('list-view').onclick=()=>{document.getElementById('photo-grid').classList.add('list-mode');document.getElementById('list-view').classList.add('active');document.getElementById('grid-view').classList.remove('active');};
+document.getElementById('load-more').querySelector('button').onclick=()=>{window.galleryLimit+=24;paintGallery();};
+document.addEventListener('gallery-data-ready',paintGallery);
+const oldAdminObserver=new MutationObserver(paintGallery);oldAdminObserver.observe(document.getElementById('photo-grid'),{childList:true});
+</script>
+</body></html>
