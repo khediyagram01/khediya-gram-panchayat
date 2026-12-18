@@ -1,101 +1,64 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#092b55"><title>आंगनवाड़ी केंद्र</title><link rel="stylesheet" href="style.css">
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082d5c"><title>आंगनवाड़ी केंद्र | खेड़िया ग्राम पंचायत</title><link rel="stylesheet" href="style.css">
 <style>
-:root{--navy:#092b55;--navy2:#061e3e;--red:#941b2b;--blue:#1769aa;--ink:#18334e;--muted:#667b90;--line:#dce6ef;--paper:#f3f7fb;--green:#176b43;--amber:#946200;--danger:#a3212e}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
-.site-head{background:linear-gradient(110deg,var(--navy),#15527f);color:#fff;padding:16px max(14px,calc((100% - 1120px)/2))}
-.site-head a{color:#fff;text-decoration:none}.site-head h1{font-size:clamp(22px,4vw,32px);margin:8px 0 2px}.site-head p{margin:0;color:#dceafa;font-size:13px}
-.site-nav{background:#073765;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:7px max(10px,calc((100% - 1120px)/2))}
-.site-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 11px;border-radius:8px}.site-nav a:hover{background:#1678b5}
-main{max-width:1120px;margin:20px auto;padding:0 14px 38px}
-.panel,.card,.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 3px 12px #173d5c0b}
-h2{margin:0 0 8px;color:var(--navy);font-size:22px}h3{margin:5px 0;color:var(--navy);font-size:17px}
-.muted,.hint{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
-.field{width:100%;border:1px solid #cbd9e5;border-radius:8px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink);margin:4px 0 10px}
-label{display:block;font-weight:750;font-size:13px;margin-top:8px}
-textarea.field{min-height:100px;resize:vertical}
-.btn{display:inline-block;border:0;border-radius:8px;background:var(--red);color:#fff;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer;margin:4px 4px 0 0;text-decoration:none}
-.btn.secondary{background:#e8f1f8;color:var(--navy)}.btn.green{background:var(--green)}.btn.danger{background:var(--danger)}
-.hidden{display:none!important}.status{min-height:22px;font-size:13px;color:var(--green);overflow-wrap:anywhere}
-.pill{display:inline-block;border-radius:30px;padding:3px 10px;background:#edf2f7;color:#43576a;font-size:12px;font-weight:800}
-.item-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-wrap:anywhere}
-.item-card img{max-width:100%;height:auto;border-radius:10px}
-.admin-box{border:1px dashed #9bb6cc;background:#f9fcff}
-.back{display:inline-block;margin:2px 0 12px;color:var(--blue);font-weight:750;text-decoration:none}
-footer{background:var(--navy2);color:#e4eff8;text-align:center;padding:20px 12px;font-size:12px}footer a{color:#d6eaff}
-.person-photo{width:116px;height:116px;object-fit:cover;border-radius:50%;border:4px solid #e4edf5;background:#eef3f7}
-.large-work-photo{display:block;width:100%;max-height:520px;object-fit:contain;background:#f3f6f9;border-radius:12px;margin:10px 0}
-@media(max-width:600px){main{padding-left:10px;padding-right:10px}.panel{padding:13px}.grid{grid-template-columns:1fr}.site-nav a{font-size:12px}}
-</style>
-<style id="compact-admin-controls-style">
-.admin-compact-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:260px;padding:7px 11px;margin:0 0 8px;border:1px solid #c8d6e3;border-radius:9px;background:#edf3f8;color:#163c60;font-size:12px;font-weight:800;box-shadow:none}
-.admin-compact-toggle:after{content:'＋';font-size:15px}.admin-compact-toggle[aria-expanded="true"]:after{content:'−'}
-.admin-compact-content[hidden]{display:none!important}
-.admin-compact-shell{padding:9px!important;margin-top:8px!important;border-radius:11px!important}
-.admin-compact-shell h2{font-size:16px!important;margin-bottom:7px!important}
-.admin-compact-shell label{font-size:12px!important;margin:7px 0 3px!important}
-.admin-compact-shell input,.admin-compact-shell select,.admin-compact-shell textarea{padding:8px 9px!important;font-size:13px!important}
-.admin-compact-shell textarea{min-height:76px}
-.admin-compact-shell button:not(.admin-compact-toggle){padding:7px 10px!important;font-size:12px!important;margin:3px 3px 0 0!important}
-.admin-compact-shell .status,.admin-compact-shell p{font-size:12px}
-</style>
-</head><body>
-<header class="site-head"><a href="index.html">← मुख्य पृष्ठ</a><h1>आंगनवाड़ी केंद्र</h1><p>केंद्र • कार्यकर्ता • सहायिका • समय • सेवाएं</p></header><nav class="site-nav">
-<a href="index.html">मुख्य पृष्ठ</a><a href="village.html">गांव परिचय</a><a href="janpratinidhi.html">जनप्रतिनिधि</a>
-<a href="schemes.html">योजनाएं</a><a href="facilities.html">ग्राम सुविधाएं</a><a href="online-services.html">ऑनलाइन सेवाएं</a>
-<a href="anganwadi.html">आंगनवाड़ी</a><a href="hospital.html">अस्पताल</a><a href="schools.html">विद्यालय</a>
-<a href="development.html">विकास कार्य</a><a href="live-news.html">Live News</a><a href="notices.html">सूचना/आदेश</a>
-<a href="documents.html">दस्तावेज</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क</a>
-</nav>
+:root{--navy:#082d5c;--blue:#0878c8;--ink:#102e5d;--muted:#627991;--line:#d6e6f5;--green:#16803b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf5ff,#f8fbff 55%,#edf6ff);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+.site-head{background:linear-gradient(105deg,#06264e,#07548a);color:#fff;padding:14px max(14px,calc((100% - 1200px)/2))}
+.brand{display:flex;align-items:center;gap:14px}.seal{width:62px;height:62px;border-radius:50%;background:#ffffff18;display:grid;place-items:center;font-size:32px;flex:none}.brand h1{font-size:clamp(23px,4vw,34px);margin:0}.brand p{margin:0;color:#e0efff;font-size:13px}
+.site-nav{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;background:#073765;padding:7px max(10px,calc((100% - 1200px)/2))}
+.site-nav a{color:#fff;text-decoration:none;font-weight:750;font-size:13px;padding:9px 12px;border-radius:9px}.site-nav a:hover{background:#14598f}.site-nav a.active{background:#0e5592;color:#ffe36a;border-bottom:3px solid #ffd84a}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 36px}.back{display:inline-block;margin:0 0 13px;color:#0756a5;text-decoration:none;font-weight:800}
+.hero{display:grid;grid-template-columns:1fr 42%;overflow:hidden;border-radius:23px;background:linear-gradient(105deg,#073c82,#0877bf);color:#fff;box-shadow:0 12px 28px #164c821c;border:1px solid #b8dcf7;min-height:205px}
+.hero-copy{display:flex;align-items:center;gap:18px;padding:24px}.hero-icon{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;flex:none;background:#ffffff20;border:1px solid #ffffff55;font-size:48px}.hero h2{color:#fff;font-size:clamp(28px,4vw,43px);line-height:1.15;margin:0 0 9px}.hero p{margin:0;color:#eaf6ff;font-size:clamp(14px,2vw,19px)}.hero-image{position:relative;min-height:205px}.hero-image:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0877bf 0%,#0877bf12 30%,transparent 70%);z-index:1}.hero-image img{width:100%;height:100%;min-height:205px;object-fit:cover;display:block}
+.card{background:linear-gradient(115deg,#fff,#f7fbff);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 7px 18px #173d5c10}
+.intro{display:grid;grid-template-columns:1fr 180px;gap:15px;align-items:center;margin:17px 0}.intro h3{font-size:24px;margin:0 0 8px;color:#092e65}.intro p{font-size:16px;margin:0;color:#29445f}.intro-mark{font-size:90px;text-align:center;filter:drop-shadow(0 5px 8px #164b8420)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:0 0 16px}.fact{display:flex;align-items:center;gap:11px;padding:13px;border-radius:17px;border:1px solid #cfe1f2;background:linear-gradient(110deg,#fff,#f0f7ff);box-shadow:0 4px 12px #163f6810}.fact-icon{width:45px;height:45px;display:grid;place-items:center;flex:none;border-radius:50%;background:#e5f2ff;color:#0871bd;font-size:23px}.fact small{display:block;color:#536d87;font-size:12px;font-weight:750}.fact strong{display:block;color:#0c2f62;font-size:15px;line-height:1.3}
+.content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.section-title{display:flex;align-items:center;gap:10px;margin:0 0 13px;font-size:21px;color:#0a3266}.section-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#e8f3ff;color:#0871bd;font-size:21px}
+.service-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}.service-list li{display:flex;gap:9px;align-items:flex-start;font-size:15px;color:#233e5b}.tick{color:#16803b;font-weight:900}
+.staff-list{display:grid;gap:10px}.staff{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid #e0ebf5;border-radius:14px;background:#fff}.staff-avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#e8f3ff;font-size:24px;flex:none}.staff-info{min-width:0;flex:1}.staff-info strong{display:block;color:#123665;font-size:14px}.staff-info small{color:#6a7f95}.phone-link{width:40px;height:40px;border:1px solid #b9d9f4;border-radius:12px;display:grid;place-items:center;color:#0871bd;text-decoration:none;font-size:20px}
+.notice{margin-top:15px;padding:13px 15px;border-radius:13px;background:#fff8e7;border:1px solid #f1dfb5;color:#6c531d;font-size:13px}
+.admin-wrap{margin:27px auto 0;max-width:760px}.admin-line{display:flex;align-items:center;gap:12px}.admin-line:before,.admin-line:after{content:"";height:1px;background:#b9d0e7;flex:1}.admin-toggle{border:1.5px solid #a9c9e9;border-radius:15px;background:linear-gradient(110deg,#fff,#e8f4ff);color:#12375f;padding:10px 21px;font:inherit;font-size:14px;font-weight:850;cursor:pointer;box-shadow:0 4px 12px #164e7d12}.admin-content{margin-top:12px;padding:18px;background:#fff;border:1px dashed #a8c8e6;border-radius:17px;box-shadow:0 8px 20px #174d7810}.admin-content[hidden]{display:none!important}.admin-content h2{font-size:19px;color:#0a3265}
+.field{width:100%;border:1px solid #c5d7e8;border-radius:10px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink);margin:4px 0 8px}label{display:block;font-weight:800;font-size:13px;margin-top:8px}.btn{border:0;border-radius:10px;background:linear-gradient(110deg,#087fcb,#06489b);color:white;padding:10px 17px;font:inherit;font-weight:800;cursor:pointer}.btn.secondary{background:#e8f1f8;color:#12375f}.btn.danger{background:#a3212e}.status{min-height:20px;font-size:13px;color:var(--green);overflow-wrap:anywhere}.hidden{display:none!important}.muted{font-size:12px;color:var(--muted)}
+footer{background:#061e3e;color:#e4eff8;text-align:center;padding:20px 12px;font-size:13px}
+@media(max-width:760px){main{padding:13px 10px 28px}.hero{grid-template-columns:1fr 38%;min-height:165px;border-radius:18px}.hero-copy{padding:15px;gap:11px}.hero-icon{width:58px;height:58px;font-size:30px}.hero-image,.hero-image img{min-height:165px}.hero h2{font-size:27px}.hero p{font-size:13px}.intro{grid-template-columns:1fr 80px;padding:14px;gap:6px}.intro h3{font-size:19px}.intro p{font-size:14px}.intro-mark{font-size:52px}.facts{grid-template-columns:repeat(2,1fr);gap:8px}.fact{padding:10px;gap:8px}.fact-icon{width:37px;height:37px;font-size:19px}.fact strong{font-size:13px}.content-grid{grid-template-columns:1fr;gap:12px}.card{padding:14px;border-radius:17px}.section-title{font-size:18px}.service-list li{font-size:14px}}
+@media(max-width:380px){.hero{grid-template-columns:1fr 32%}.hero h2{font-size:23px}.hero-copy{padding:12px}.hero-icon{width:48px;height:48px;font-size:25px}}
+</style></head><body>
+<header class="site-head"><div class="brand"><div class="seal">🏛️</div><div><h1>खेड़िया ग्राम पंचायत</h1><p>GRAM PANCHAYAT DIGITAL PORTAL</p><p>मासलपुर, करौली, राजस्थान</p></div></div></header>
+<nav class="site-nav"><a href="index.html">⌂ मुख्य पृष्ठ</a><a href="village.html">गांव परिचय</a><a href="janpratinidhi.html">जनप्रतिनिधि</a><a href="schemes.html">योजनाएं</a><a href="facilities.html">ग्राम सुविधाएं</a><a href="online-services.html">ऑनलाइन सेवाएं</a><a class="active" href="anganwadi.html">आंगनवाड़ी</a><a href="hospital.html">अस्पताल</a><a href="schools.html">विद्यालय</a><a href="development.html">विकास कार्य</a><a href="notices.html">सूचना/आदेश</a><a href="documents.html">दस्तावेज</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क</a></nav>
 <main>
-<section class="panel"><h2>आंगनवाड़ी केंद्र</h2><p class="muted">उपलब्ध जानकारी के अनुसार खेड़िया में एक आंगनवाड़ी केंद्र है। केंद्र का नाम, कार्यकर्ता, सहायिका और समय जैसी जानकारी Admin द्वारा सत्यापित करके जोड़ी जा सकती है।</p><div id="anganwadi-list" class="grid"><p class="muted">आंगनवाड़ी केंद्रों की जानकारी लोड हो रही है...</p></div></section>
-<section id="anganwadi-admin" class="panel admin-box hidden"><h2>🔐 Admin: आंगनवाड़ी केंद्र की जानकारी जोड़ें / बदलें</h2>
-<label>केंद्र का नाम / क्रमांक</label><input id="a-name" class="field" maxlength="140" placeholder="जैसे आंगनवाड़ी केंद्र खेड़िया">
-<label>गांव</label><input id="a-village" class="field" maxlength="100" value="खेड़िया">
-<label>आंगनवाड़ी कार्यकर्ता का नाम</label><input id="a-worker" class="field" maxlength="120">
-<label>सहायिका का नाम</label><input id="a-helper" class="field" maxlength="120">
-<label>संपर्क नंबर</label><input id="a-phone" class="field" maxlength="10" inputmode="numeric">
-<label>पता / स्थान</label><input id="a-address" class="field" maxlength="250">
-<label>समय</label><input id="a-time" class="field" maxlength="100" placeholder="समय सत्यापित करके लिखें">
-<label>उपलब्ध सेवाएं</label><textarea id="a-services" class="field" maxlength="1800" placeholder="पोषण, टीकाकरण समन्वय, प्री-स्कूल गतिविधियां आदि—केवल सत्यापित सेवाएं लिखें"></textarea>
-<button id="a-save" class="btn">केंद्र सेव करें</button><button id="a-cancel" class="btn secondary hidden">नया फॉर्म</button><p id="a-status" class="status"></p></section>
+<a class="back" href="index.html">← मुख्य पृष्ठ पर वापस जाएँ</a>
+<section class="hero"><div class="hero-copy"><div class="hero-icon">🏠</div><div><h2>आंगनवाड़ी केंद्र</h2><p>केंद्र • कार्यकर्ता • सहायिका • समय • सेवाएं</p></div></div><div class="hero-image"><img src="images/anganwadi-centre-hero.jpg" alt="आंगनवाड़ी केंद्र का चित्र"></div></section>
+<section class="card intro"><div><h3>▤ आंगनवाड़ी केंद्र – खेड़िया</h3><p>उपलब्ध जानकारी के अनुसार खेड़िया ग्राम पंचायत में एक आंगनवाड़ी केंद्र है। यह पृष्ठ केंद्र से जुड़ी सत्यापित जानकारी, बच्चों के पोषण, स्वास्थ्य एवं प्रारंभिक शिक्षा संबंधी सेवाओं का विवरण उपलब्ध कराने के लिए बनाया गया है।</p></div><div class="intro-mark" aria-hidden="true">👩‍👧</div></section>
+<section class="facts">
+<div class="fact"><div class="fact-icon">📍</div><div><small>स्थान</small><strong>खेड़िया गांव</strong></div></div>
+<div class="fact"><div class="fact-icon">▱</div><div><small>केंद्र की स्थिति</small><strong>उपलब्ध</strong></div></div>
+<div class="fact"><div class="fact-icon">👨‍👩‍👧</div><div><small>लाभार्थी</small><strong>0–6 वर्ष के बच्चे</strong></div></div>
+<div class="fact"><div class="fact-icon">◷</div><div><small>संचालन समय</small><strong id="fact-time">Admin पुष्टि बाकी</strong></div></div>
+</section>
+<section class="content-grid">
+<div class="card"><h3 class="section-title"><span class="section-icon">▤</span> केंद्र पर उपलब्ध मुख्य सेवाएं</h3><ul class="service-list" id="service-list"><li><span class="tick">●</span> 0 से 6 वर्ष के बच्चों के पोषण एवं देखभाल से संबंधित सेवाएं</li><li><span class="tick">●</span> गर्भवती एवं धात्री महिलाओं के लिए पोषण संबंधी सहायता</li><li><span class="tick">●</span> बच्चों के स्वास्थ्य परीक्षण एवं टीकाकरण में समन्वय</li><li><span class="tick">●</span> प्रारंभिक शिक्षा एवं स्कूल पूर्व तैयारी</li><li><span class="tick">●</span> पोषण एवं स्वास्थ्य जागरूकता</li></ul></div>
+<div class="card"><h3 class="section-title"><span class="section-icon">👥</span> केंद्र से जुड़ा स्टाफ</h3><div class="staff-list" id="staff-list"><div class="staff"><div class="staff-avatar">👩</div><div class="staff-info"><strong>आंगनवाड़ी कार्यकर्ता</strong><small>नाम Admin द्वारा जोड़ा जाएगा</small></div></div><div class="staff"><div class="staff-avatar">👩</div><div class="staff-info"><strong>आंगनवाड़ी सहायिका</strong><small>नाम Admin द्वारा जोड़ा जाएगा</small></div></div></div><div class="notice">कार्यकर्ता, सहायिका और फोन नंबर की जानकारी सत्यापन के बाद ही प्रकाशित की जाएगी।</div></div>
+</section>
+<section class="admin-wrap hidden" id="anganwadi-admin"><div class="admin-line"><button class="admin-toggle" id="admin-toggle" type="button" aria-expanded="false">⚙️ Admin Control　＋</button></div><div class="admin-content" id="admin-content" hidden><h2>🔐 आंगनवाड़ी केंद्र प्रबंधन</h2>
+<label for="a-name">केंद्र का नाम / क्रमांक</label><input id="a-name" class="field" maxlength="140" placeholder="आंगनवाड़ी केंद्र खेड़िया">
+<label for="a-village">गांव</label><input id="a-village" class="field" maxlength="100" value="खेड़िया">
+<label for="a-worker">आंगनवाड़ी कार्यकर्ता का नाम</label><input id="a-worker" class="field" maxlength="120">
+<label for="a-helper">सहायिका का नाम</label><input id="a-helper" class="field" maxlength="120">
+<label for="a-phone">संपर्क नंबर</label><input id="a-phone" class="field" maxlength="10" inputmode="numeric">
+<label for="a-address">पता / स्थान</label><input id="a-address" class="field" maxlength="250">
+<label for="a-time">संचालन समय</label><input id="a-time" class="field" maxlength="100" placeholder="सत्यापित समय लिखें">
+<label for="a-services">उपलब्ध सेवाएं (हर सेवा नई लाइन में)</label><textarea id="a-services" class="field" maxlength="1800" rows="4" placeholder="केवल केंद्र पर सत्यापित सेवाएं लिखें"></textarea>
+<button id="a-save" class="btn" type="button">जानकारी सेव करें</button><button id="a-cancel" class="btn secondary hidden" type="button">रद्द करें</button><p id="a-status" class="status"></p><p class="muted">केवल सत्यापित सार्वजनिक जानकारी ही प्रकाशित करें।</p></div></section>
 </main><footer><b>ग्राम पंचायत खेड़िया | Khediya Gram Panchayat</b><br>पंचायत समिति मासलपुर • जिला करौली • राजस्थान – 322242<br>यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
-
 <script type="module">
 import{firebaseConfig}from'./firebase-config.js';import{initializeApp,getApps,getApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';import{getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,serverTimestamp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMINS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];const $=id=>document.getElementById(id);let allowed=false,editId=null,records=[];
 const keys=['name','village','worker','helper','phone','address','time','services'];
-function reset(){editId=null;keys.forEach(k=>$('a-'+k).value=k==='village'?'खेड़िया':'');$('a-save').textContent='केंद्र सेव करें';$('a-cancel').classList.add('hidden');}
-function render(){const box=$('anganwadi-list');box.replaceChildren();if(!records.length){const p=document.createElement('p');p.className='muted';p.textContent='खेड़िया में एक आंगनवाड़ी केंद्र उपलब्ध होने की जानकारी है। केंद्र का विस्तृत विवरण Admin द्वारा जोड़ा जाना बाकी है।';box.append(p);return;}records.forEach(r=>{const c=document.createElement('article');c.className='item-card';const h=document.createElement('h3');h.textContent=r.name||'आंगनवाड़ी केंद्र';const p=document.createElement('p');p.textContent='गांव: '+(r.village||'—');const rows=[['कार्यकर्ता',r.worker],['सहायिका',r.helper],['संपर्क',r.phone],['पता',r.address],['समय',r.time],['सेवाएं',r.services]];c.append(h,p);rows.forEach(([k,v])=>{if(v){const q=document.createElement('p');q.textContent=k+': '+v;c.append(q);}});if(allowed){const b=document.createElement('button');b.className='btn secondary';b.textContent='Edit';b.onclick=()=>{editId=r.id;keys.forEach(k=>$('a-'+k).value=r[k]||'');$('a-save').textContent='Update';$('a-cancel').classList.remove('hidden');$('anganwadi-admin').scrollIntoView({behavior:'smooth'});};const x=document.createElement('button');x.className='btn danger';x.textContent='Delete';x.onclick=async()=>{if(confirm('केंद्र की जानकारी हटाएं?'))await deleteDoc(doc(db,'anganwadi',r.id));};c.append(b,x);}box.append(c);});}
-onAuthStateChanged(auth,u=>{allowed=!!u&&ADMINS.includes((u.email||'').toLowerCase());$('anganwadi-admin').classList.toggle('hidden',!allowed);render();});
-onSnapshot(collection(db,'anganwadi'),s=>{records=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>$('anganwadi-list').textContent='जानकारी लोड नहीं हुई: '+e.message);
+function reset(){editId=null;keys.forEach(k=>$('a-'+k).value=k==='village'?'खेड़िया':'');$('a-save').textContent='जानकारी सेव करें';$('a-cancel').classList.add('hidden');}
+function render(){const r=records[0];$('fact-time').textContent=r?.time||'Admin पुष्टि बाकी';const staff=$('staff-list');staff.replaceChildren();[['कार्यकर्ता',r?.worker],['सहायिका',r?.helper]].forEach(([role,name])=>{const row=document.createElement('div');row.className='staff';const av=document.createElement('div');av.className='staff-avatar';av.textContent='👩';const info=document.createElement('div');info.className='staff-info';const strong=document.createElement('strong');strong.textContent='आंगनवाड़ी '+role;const small=document.createElement('small');small.textContent=name||'नाम Admin द्वारा जोड़ा जाएगा';info.append(strong,small);row.append(av,info);if(r?.phone){const a=document.createElement('a');a.className='phone-link';a.href='tel:'+r.phone;a.textContent='☎';a.setAttribute('aria-label','फोन करें');row.append(a);}staff.append(row);});if(r?.services){const list=$('service-list');list.replaceChildren();r.services.split(/\n|,/).map(x=>x.trim()).filter(Boolean).forEach(s=>{const li=document.createElement('li');const tick=document.createElement('span');tick.className='tick';tick.textContent='✓';li.append(tick,document.createTextNode(s));list.append(li);});}}
+onAuthStateChanged(auth,u=>{$('anganwadi-admin').classList.toggle('hidden',!(allowed=!!u&&ADMINS.includes((u.email||'').toLowerCase())));});
+onSnapshot(collection(db,'anganwadi'),s=>{records=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>{$('a-status').textContent='जानकारी लोड नहीं हुई: '+e.message;});
+$('admin-toggle').onclick=()=>{const opening=$('admin-content').hidden;$('admin-content').hidden=!opening;$('admin-toggle').setAttribute('aria-expanded',String(opening));$('admin-toggle').textContent=opening?'⚙️ Admin Control　−':'⚙️ Admin Control　＋';};
 $('a-save').onclick=async()=>{if(!allowed)return;const data={};keys.forEach(k=>data[k]=$('a-'+k).value.trim());if(!data.name||!data.village){$('a-status').textContent='केंद्र का नाम और गांव भरें।';return;}data.updatedAt=serverTimestamp();try{if(editId)await updateDoc(doc(db,'anganwadi',editId),data);else await addDoc(collection(db,'anganwadi'),{...data,createdAt:serverTimestamp()});$('a-status').textContent='जानकारी सेव हो गई।';reset();}catch(e){$('a-status').textContent='सेव नहीं हुई: '+e.message;}};
 $('a-cancel').onclick=reset;
-</script>
-
-<script id="compact-admin-controls-script">
-(()=>{
- const ids=['anganwadi-admin'];
- function compact(id){
-  const box=document.getElementById(id);
-  if(!box||box.dataset.compactReady==='1')return;
-  box.dataset.compactReady='1';
-  box.classList.add('admin-compact-shell');
-  const toggle=document.createElement('button');
-  toggle.type='button';toggle.className='admin-compact-toggle';
-  toggle.textContent='⚙️ Admin Control';toggle.setAttribute('aria-expanded','false');
-  const content=document.createElement('div');content.className='admin-compact-content';content.hidden=true;
-  while(box.firstChild)content.appendChild(box.firstChild);
-  toggle.addEventListener('click',()=>{const opening=content.hidden;content.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));toggle.textContent=opening?'⚙️ Admin Control बंद करें':'⚙️ Admin Control';});
-  box.append(toggle,content);
-  const nativeScroll=box.scrollIntoView.bind(box);
-  box.scrollIntoView=(...args)=>{content.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='⚙️ Admin Control बंद करें';nativeScroll(...args);};
- }
- function init(){ids.forEach(compact);}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- const observer=new MutationObserver(init);observer.observe(document.documentElement,{childList:true,subtree:true});
- setTimeout(()=>observer.disconnect(),12000);
-})();
-</script>
-</body></html>
+</script></body></html>
