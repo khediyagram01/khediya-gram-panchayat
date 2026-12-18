@@ -6,118 +6,67 @@
 <meta name="theme-color" content="#073765">
 <title>सूचना एवं आदेश | खेड़िया ग्राम पंचायत</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edf4fa;color:#163653;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
-header{background:#073765;color:#fff;padding:17px max(4%,calc((100% - 1100px)/2))}header a{color:#fff;text-decoration:none}header h1{margin:5px 0;font-size:25px}
-main{max-width:1050px;margin:22px auto;padding:0 14px 40px}.panel,.card{background:#fff;border:1px solid #d8e5ef;border-radius:14px;padding:17px;margin:14px 0;box-shadow:0 3px 10px #173d5c0b}
-h2{color:#073765;margin:5px 0 12px}h3{color:#0a477b;margin:5px 0}.muted{color:#687d90;font-size:13px}
-.field{width:100%;padding:11px;border:1px solid #cbd9e5;border-radius:8px;font:inherit;margin:5px 0 12px;background:white}
-.btn{border:0;border-radius:8px;background:#073765;color:white;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;margin:3px}.secondary{background:#e8f1f8;color:#073765}.danger{background:#ad2930}
-.hidden{display:none!important}.status{font-size:13px;color:#205a3d;min-height:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
-.person{display:flex;align-items:center;gap:14px}.avatar{width:92px;height:92px;flex:0 0 92px;border-radius:50%;object-fit:cover;border:3px solid #d7e8f5;background:#edf4fa}.work-photo{width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-top:8px}
-footer{text-align:center;background:#062e52;color:#e4f1fa;padding:18px;font-size:13px}
-@media(max-width:520px){.person{align-items:flex-start}.avatar{width:76px;height:76px;flex-basis:76px}}
-</style>
-
-<style id="compact-admin-controls-style">
-.admin-compact-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:260px;padding:7px 11px;margin:0 0 8px;border:1px solid #c8d6e3;border-radius:9px;background:#edf3f8;color:#163c60;font-size:12px;font-weight:800;box-shadow:none}
-.admin-compact-toggle:after{content:'＋';font-size:15px}.admin-compact-toggle[aria-expanded="true"]:after{content:'−'}
-.admin-compact-content[hidden]{display:none!important}
-.admin-compact-shell{padding:9px!important;margin-top:8px!important;border-radius:11px!important}
-.admin-compact-shell h2{font-size:16px!important;margin-bottom:7px!important}
-.admin-compact-shell label{font-size:12px!important;margin:7px 0 3px!important}
-.admin-compact-shell input,.admin-compact-shell select,.admin-compact-shell textarea{padding:8px 9px!important;font-size:13px!important}
-.admin-compact-shell textarea{min-height:76px}
-.admin-compact-shell button:not(.admin-compact-toggle){padding:7px 10px!important;font-size:12px!important;margin:3px 3px 0 0!important}
-.admin-compact-shell .status,.admin-compact-shell p{font-size:12px}
+:root{--navy:#073765;--blue:#075aa0;--ink:#102f56;--muted:#607993;--line:#d6e6f5;--pale:#eef7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e7f4ff,#f5f9fd 60%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:inherit}header{background:linear-gradient(110deg,#062d5b,#075a9b);color:#fff;padding:16px max(4%,calc((100% - 1280px)/2));box-shadow:0 5px 18px #062e5225}
+.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:58px;height:58px;border:2px solid #ffffff70;border-radius:50%;display:grid;place-items:center;font-size:31px;background:#ffffff18}.brand h1{font-size:clamp(21px,3vw,30px);margin:0}.brand p{margin:0;color:#d6eaff;font-size:14px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px max(3%,calc((100% - 1280px)/2));background:#052f60;color:white;white-space:nowrap}nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px}nav a.active{background:#ffcf20;color:#12345b}
+main{max-width:1280px;margin:20px auto;padding:0 16px 38px}
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:165px;padding:25px 34px;border-radius:25px;color:#fff;background:radial-gradient(ellipse at 88% 20%,#2488c8 0,transparent 34%),linear-gradient(115deg,#06336e,#0874b8);box-shadow:0 12px 28px #063d7924}
+.hero:after{content:"📋";position:absolute;right:5%;font-size:clamp(65px,10vw,112px);filter:drop-shadow(0 8px 5px #00264a55);opacity:.96}.hero-copy{position:relative;z-index:1;max-width:75%}.hero h2{font-size:clamp(30px,4vw,46px);margin:0 0 5px;color:white}.hero p{margin:0;color:#e9f6ff;font-size:16px}
+.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(270px,.95fr);gap:18px;margin-top:18px;align-items:start}
+.panel{background:linear-gradient(150deg,#fff,#f7fbff);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 6px 20px #163f650c;margin-bottom:14px}
+.intro{display:flex;gap:14px;align-items:center}.round-icon{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:#dff0ff;color:#075aa0;font-size:27px}.intro h2{font-size:23px;margin:0 0 3px;color:var(--navy)}.intro p{margin:0;color:#4f6b88;font-size:14px}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:2px 0 12px;margin-top:2px}.filter{white-space:nowrap;border:1px solid #bfd6ef;background:#f7fbff;color:#173b66;border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}.filter.active{background:#07529a;color:white;border-color:#07529a}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}.section-title h2{margin:0;color:var(--navy);font-size:23px}.count{font-size:13px;color:#5c7590}
+.record{display:grid;grid-template-columns:55px minmax(0,1fr) auto;gap:13px;align-items:center;background:#fff;border:1px solid #d9e8f7;border-radius:15px;padding:13px;margin:10px 0;box-shadow:0 3px 12px #153f6609}
+.pdf-icon{width:48px;height:55px;border-radius:10px;background:linear-gradient(150deg,#fff0ec,#ffe1d8);display:grid;place-items:center;color:#cf2c24;font-size:28px;border:1px solid #f2c6bd}
+.record h3{margin:0 0 5px;color:#102f56;font-size:17px;line-height:1.4}.record p{margin:4px 0;color:#5c728a;font-size:13px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:#5b718a}.tag{display:inline-block;border-radius:99px;padding:3px 10px;color:#fff;background:#075aa0;font-weight:750}.tag.आदेश{background:#e99010}.tag.बैठक{background:#7a43c7}.tag.निविदा{background:#19834c}.record-actions{display:flex;flex-direction:column;gap:6px}.small-btn{border:1px solid #a9c9ed;border-radius:99px;background:#f3f9ff;color:#073765;padding:7px 12px;font:inherit;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap}.empty{padding:26px;text-align:center;color:#607993;border:1px dashed #b8d2ec;border-radius:14px;background:#f8fbff}
+.side-panel h3{margin:0 0 12px;font-size:19px;color:#102f56}.admin-panel{border-color:#c8def2}.admin-panel .btn-primary{display:block;width:100%;text-align:center;background:linear-gradient(100deg,#06458a,#0875b8);color:#fff;padding:12px;border-radius:11px;text-decoration:none;font-weight:800;margin:10px 0 6px}.admin-panel p{font-size:13px;color:#607993;margin:6px 0}.link-list{padding:0;margin:0;list-style:none}.link-list li+li{border-top:1px solid #e3edf7}.link-list a{display:block;padding:10px 4px;text-decoration:none;font-weight:700;color:#163b68;font-size:14px}.link-list a:hover{color:#0874b8}.help-panel{background:linear-gradient(145deg,#fff,#f1f8ff)}.help-panel p{font-size:14px;color:#5b718a}.help-btn{display:block;text-align:center;text-decoration:none;padding:11px;border-radius:999px;border:1px solid #4bbd76;background:#edfff3;color:#08783c;font-weight:800}
+.admin-form[hidden]{display:none!important}.admin-form label{display:block;font-size:13px;font-weight:750;margin:8px 0 4px}.field{width:100%;padding:10px 12px;border:1px solid #c8d9e8;border-radius:9px;font:inherit;background:white}.btn{border:0;border-radius:9px;padding:9px 14px;background:#075aa0;color:#fff;font-weight:750;cursor:pointer}.btn.secondary{background:#e7f1fa;color:#123b66}.status{font-size:13px;color:#276244;min-height:18px}
+.modal{position:fixed;inset:0;background:#061e38a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal.open{display:flex}.modal-card{width:min(620px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 60px #001a3555}.modal-card h2{margin-top:0;color:var(--navy)}.modal-card p{white-space:pre-wrap}.modal-close{float:right;border:0;background:#eaf3fb;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+footer{position:relative;text-align:center;background:#052f5e;color:#e8f4ff;padding:26px 14px 22px;font-size:14px;margin-top:10px}footer:before{content:"";display:block;height:24px;max-width:1100px;margin:0 auto 12px;border-bottom:2px solid #6ca9d7;border-radius:50%}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-column .panel{margin-bottom:0}}
+@media(max-width:560px){header{padding:13px 16px}.brand-mark{width:48px;height:48px;font-size:26px}nav{padding:8px 10px}.hero{min-height:145px;padding:22px 20px;border-radius:19px}.hero-copy{max-width:78%}.hero p{font-size:13px}.hero:after{right:2%;font-size:64px}.layout{gap:10px}.panel{padding:13px;border-radius:15px}.intro h2,.section-title h2{font-size:19px}.record{grid-template-columns:43px minmax(0,1fr);gap:10px;padding:11px}.pdf-icon{width:40px;height:47px;font-size:23px}.record-actions{grid-column:2;flex-direction:row}.side-column{grid-template-columns:1fr}.filters{gap:7px}.filter{padding:8px 12px;font-size:13px}}
 </style>
 </head>
 <body>
-<header><a href="index.html">← मुख्य पृष्ठ</a><h1>📢 सूचना एवं आदेश</h1><div>खेड़िया ग्राम पंचायत • पंचायत समिति मासलपुर • जिला करौली</div></header>
+<header><div class="brand"><div class="brand-mark">🌿</div><div><h1>खेड़िया ग्राम पंचायत</h1><p>GRAM PANCHAYAT DIGITAL PORTAL</p><p>मासलपुर, करौली, राजस्थान</p></div></div></header>
+<nav aria-label="मुख्य नेविगेशन">
+<a href="index.html">⌂ मुख्य पृष्ठ</a><a href="village.html">♟ गांव परिचय</a><a href="janpratinidhi.html">♙ जनप्रतिनिधि</a><a href="schemes.html">♧ योजनाएं</a><a href="facilities.html">⚙ ग्राम सुविधाएं</a><a href="gallery.html">▧ गैलरी</a><a href="documents.html">▤ दस्तावेज</a><a class="active" href="notices.html">📢 सूचना एवं आदेश</a><a href="contact.html">☎ संपर्क करें</a>
+</nav>
 <main>
-
-<section class="panel"><h2>📢 सूचना एवं आदेश</h2><p class="muted">यहां Admin नई सूचना/आदेश लिखकर तुरंत प्रकाशित कर सकता है।</p><p id="admin-state" class="status">Admin स्थिति जांची जा रही है...</p></section>
-<section id="admin-box" class="panel hidden">
-<h2>🔐 Admin: जानकारी जोड़ें / बदलें</h2>
-<form id="entry-form">
-<label>सूचना / आदेश का शीर्षक</label><input class="field" id="title" required maxlength="140"><label>पूरी सूचना</label><textarea class="field" id="description" rows="5" required maxlength="4000"></textarea><label>तारीख (वैकल्पिक)</label><input class="field" id="dateText" type="date">
-<button class="btn" id="save-btn" type="submit">Publish / Save</button>
-<button class="btn secondary hidden" id="cancel-btn" type="button">Cancel</button>
-<p id="form-status" class="status"></p>
-</form></section>
-<section class="panel"><h2>प्रकाशित जानकारी</h2><div id="records" class="grid">लोड हो रहा है...</div></section>
-</main><footer>खेड़िया ग्राम पंचायत • यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
-<script>const COLLECTION='notices';
-function collectForm(){return {title:$('title').value.trim(),description:$('description').value.trim(),dateText:$('dateText').value};}
-function fillForm(r){$('title').value=r.title||'';$('description').value=r.description||'';$('dateText').value=r.dateText||'';}
-function cardHtml(r){return `<h3>${safeText(r.title)}</h3><p>${safeText(r.description).replace(/\n/g,'<br>')}</p><small class='muted'>${safeText(r.dateText||showDate(r.createdAt))}</small>`;}
-</script>
-
+<section class="hero"><div class="hero-copy"><h2>📢 सूचना एवं आदेश</h2><p>खेड़िया ग्राम पंचायत　•　पंचायत समिति मासलपुर　•　जिला करौली</p></div></section>
+<div class="layout">
+<div class="main-column">
+<section class="panel intro"><div class="round-icon">ℹ️</div><div><h2>सूचना एवं आदेश</h2><p>यहां ग्राम पंचायत से संबंधित नवीनतम सूचना, आदेश, बैठक, निविदा एवं महत्वपूर्ण जानकारी प्रकाशित की जाती है।</p></div></section>
+<section class="panel"><div class="section-title"><h2>प्रकाशित जानकारी</h2><span id="count" class="count">कुल: 0</span></div>
+<div class="filters" role="group" aria-label="सूचना श्रेणी">
+<button class="filter active" data-filter="सभी">☷ सभी (0)</button><button class="filter" data-filter="सूचना">⚑ सूचना (0)</button><button class="filter" data-filter="आदेश">▤ आदेश (0)</button><button class="filter" data-filter="बैठक">♟ बैठक (0)</button><button class="filter" data-filter="निविदा">⚒ निविदा (0)</button>
+</div><div id="records"><div class="empty">सूचनाएं लोड हो रही हैं...</div></div>
+</section>
+</div>
+<aside class="side-column">
+<section class="panel side-panel admin-panel"><h3>⚙️ Admin Control</h3><p>सूचना/आदेश प्रकाशित करने के लिए अधिकृत Admin Login करें।</p><a class="btn-primary" href="live-news.html">🔒 Admin Login　 →</a><p>केवल अधिकृत उपयोगकर्ताओं के लिए</p><section id="admin-box" class="admin-form" hidden><hr><h3>नई जानकारी प्रकाशित करें</h3><form id="entry-form"><label for="title">शीर्षक</label><input class="field" id="title" required maxlength="140"><label for="category">श्रेणी</label><select class="field" id="category"><option>सूचना</option><option>आदेश</option><option>बैठक</option><option>निविदा</option></select><label for="description">पूरी जानकारी</label><textarea class="field" id="description" rows="4" required maxlength="4000"></textarea><label for="dateText">तारीख</label><input class="field" id="dateText" type="date"><button class="btn" id="save-btn" type="submit">Publish / Save</button><button class="btn secondary" id="cancel-btn" type="button" hidden>Cancel</button><p id="form-status" class="status"></p></form></section><p id="admin-state" class="status">Admin स्थिति जांची जा रही है...</p></section>
+<section class="panel side-panel"><h3>🔗 महत्वपूर्ण लिंक</h3><ul class="link-list"><li><a href="documents.html">📄 महत्वपूर्ण दस्तावेज</a></li><li><a href="schemes.html">⬇️ सरकारी योजनाएं</a></li><li><a href="development.html">↗️ विकास कार्यों की जानकारी</a></li><li><a href="https://rajasthan.gov.in/" target="_blank" rel="noopener">🌐 राजस्थान सरकार पोर्टल</a></li></ul></section>
+<section class="panel side-panel help-panel"><h3>🎧 सहायता / संपर्क</h3><p>किसी भी सूचना/आदेश से संबंधित जानकारी के लिए ग्राम पंचायत कार्यालय से संपर्क करें।</p><a class="help-btn" href="contact.html">☎ कार्यालय से संपर्क करें</a></section>
+</aside>
+</div>
+</main>
+<footer><strong>ग्राम पंचायत खेड़िया　|　पंचायत समिति मासलपुर　|　जिला करौली, राजस्थान – 322242</strong><br>यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
+<div id="detail-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-card"><button class="modal-close" id="modal-close" aria-label="बंद करें">×</button><h2 id="modal-title"></h2><div id="modal-meta" class="meta"></div><p id="modal-description"></p></div></div>
+<script>const $=id=>document.getElementById(id);let records=[],activeFilter='सभी';function safeText(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function showDate(r){if(r.dateText){const d=new Date(r.dateText+'T00:00:00');return isNaN(d)?r.dateText:d.toLocaleDateString('hi-IN');}return r.createdAt?.toDate?r.createdAt.toDate().toLocaleDateString('hi-IN'):'तारीख उपलब्ध नहीं';}function render(){const box=$('records'),filtered=records.filter(r=>activeFilter==='सभी'||(r.category||'सूचना')===activeFilter);$('count').textContent='कुल: '+filtered.length;document.querySelectorAll('.filter').forEach(b=>{const n=records.filter(r=>activeFilter==='सभी'?true:(r.category||'सूचना')===b.dataset.filter).length;b.textContent=b.dataset.filter==='सभी'?'☷ सभी ('+records.length+')':b.textContent.replace(/\(\d+\)/,'('+records.filter(r=>(r.category||'सूचना')===b.dataset.filter).length+')');b.classList.toggle('active',b.dataset.filter===activeFilter);});box.replaceChildren();if(!filtered.length){box.innerHTML='<div class="empty">इस श्रेणी में अभी कोई जानकारी प्रकाशित नहीं है।</div>';return;}filtered.forEach(r=>{const card=document.createElement('article');card.className='record';const cat=r.category||'सूचना';card.innerHTML='<div class="pdf-icon">▤</div><div><h3>'+safeText(r.title)+'</h3><div class="meta"><span class="tag">'+safeText(cat)+'</span><span>▦ '+safeText(showDate(r))+'</span></div><p>'+safeText(r.description)+'</p></div><div class="record-actions"><button class="small-btn" type="button">◉ देखें</button><button class="small-btn" type="button">↓ डाउनलोड</button></div>';card.querySelectorAll('button')[0].onclick=()=>openDetail(r);card.querySelectorAll('button')[1].onclick=()=>downloadText(r);box.append(card);});}function openDetail(r){$('modal-title').textContent=r.title||'सूचना';$('modal-meta').textContent=(r.category||'सूचना')+'　•　'+showDate(r);$('modal-description').textContent=r.description||'';$('detail-modal').classList.add('open');}function downloadText(r){const body='खेड़िया ग्राम पंचायत\n'+(r.title||'')+'\nश्रेणी: '+(r.category||'सूचना')+'\nतारीख: '+showDate(r)+'\n\n'+(r.description||'');const blob=new Blob([body],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(r.title||'सूचना').replace(/[^\p{L}\p{N}-]/gu,'_')+'.txt';a.click();URL.revokeObjectURL(url);}document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;render();}));$('modal-close').onclick=()=>$('detail-modal').classList.remove('open');$('detail-modal').addEventListener('click',e=>{if(e.target===$('detail-modal'))$('detail-modal').classList.remove('open');});</script>
 <script type="module">
 import {firebaseConfig} from './firebase-config.js';
 import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const ADMIN_EMAILS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];
-const isAdmin=u=>!!u&&ADMIN_EMAILS.includes((u.email||'').toLowerCase());
-const $=id=>document.getElementById(id);
-let allowed=false,editId=null,records=[];
-onAuthStateChanged(auth,u=>{allowed=isAdmin(u);$('admin-box')?.classList.toggle('hidden',!allowed);$('admin-state').textContent=allowed?'Admin login: '+u.email:'Admin सुविधा के लिए live-news.html पर पहले Login करें।';render(records);});
-async function photoData(file){
- if(!file)return '';
- const im=new Image(),url=URL.createObjectURL(file);
- await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=url});
- const scale=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');
- c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
- c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
- return c.toDataURL('image/jpeg',0.65);
-}
-function safeText(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showDate(v){return v?.toDate?v.toDate().toLocaleDateString('hi-IN'):'तारीख उपलब्ध नहीं';}
-function reset(){editId=null;$('entry-form').reset();$('save-btn').textContent='Publish / Save';$('cancel-btn').classList.add('hidden');}
-$('cancel-btn').addEventListener('click',reset);
-$('entry-form').addEventListener('submit',async e=>{
- e.preventDefault();if(!allowed){$('form-status').textContent='पहले Admin Login करें।';return;}
- const data=collectForm();
- if(!data.title){$('form-status').textContent='नाम/शीर्षक भरें।';return;}
- try{
-  const file=$('photo')?.files?.[0];if(file)data.photo=await photoData(file);
-  if(editId){data.updatedAt=serverTimestamp();await updateDoc(doc(db,COLLECTION,editId),data);}
-  else{data.createdAt=serverTimestamp();data.createdBy=auth.currentUser.email;await addDoc(collection(db,COLLECTION),data);}
-  $('form-status').textContent='जानकारी सफलतापूर्वक सेव हो गई।';reset();
- }catch(err){$('form-status').textContent='Save नहीं हुआ: '+err.message;}
-});
-function render(list){const box=$('records');if(!box)return;box.replaceChildren();
- if(!list.length){box.textContent='अभी कोई जानकारी प्रकाशित नहीं है।';return;}
- list.forEach(r=>{const card=document.createElement('article');card.className='card';card.innerHTML=cardHtml(r);if(allowed){const controls=document.createElement('div');controls.innerHTML='<button class="btn secondary">Edit</button><button class="btn danger">Delete</button>';controls.children[0].onclick=()=>beginEdit(r);controls.children[1].onclick=async()=>{if(confirm('क्या इसे हटाना चाहते हैं?'))try{await deleteDoc(doc(db,COLLECTION,r.id));}catch(e){alert(e.message)}};card.append(controls);}box.append(card);});
-}
-function beginEdit(r){editId=r.id;fillForm(r);$('save-btn').textContent='Update';$('cancel-btn').classList.remove('hidden');$('admin-box').scrollIntoView({behavior:'smooth'});}
-onSnapshot(collection(db,COLLECTION),s=>{records=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));render(records);},e=>{$('records').textContent='जानकारी लोड नहीं हुई: '+e.message;});
-</script>
-
-
-<script id="compact-admin-controls-script">
-(()=>{
- const ids=['admin-box'];
- function compact(id){
-  const box=document.getElementById(id);
-  if(!box||box.dataset.compactReady==='1')return;
-  box.dataset.compactReady='1';
-  box.classList.add('admin-compact-shell');
-  const toggle=document.createElement('button');
-  toggle.type='button';toggle.className='admin-compact-toggle';
-  toggle.textContent='⚙️ Admin Control';toggle.setAttribute('aria-expanded','false');
-  const content=document.createElement('div');content.className='admin-compact-content';content.hidden=true;
-  while(box.firstChild)content.appendChild(box.firstChild);
-  toggle.addEventListener('click',()=>{const opening=content.hidden;content.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));toggle.textContent=opening?'⚙️ Admin Control बंद करें':'⚙️ Admin Control';});
-  box.append(toggle,content);
-  const nativeScroll=box.scrollIntoView.bind(box);
-  box.scrollIntoView=(...args)=>{content.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='⚙️ Admin Control बंद करें';nativeScroll(...args);};
- }
- function init(){ids.forEach(compact);}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- const observer=new MutationObserver(init);observer.observe(document.documentElement,{childList:true,subtree:true});
- setTimeout(()=>observer.disconnect(),12000);
-})();
+const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),COLLECTION='notices',ADMIN_EMAILS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];const $=id=>document.getElementById(id);let allowed=false,editId=null;
+onAuthStateChanged(auth,u=>{allowed=!!u&&ADMIN_EMAILS.includes((u.email||'').toLowerCase());$('admin-box').hidden=!allowed;$('admin-state').textContent=allowed?'Admin access सक्रिय है।':'Admin सुविधा के लिए Admin Login करें।';renderAdminControls();});
+function renderAdminControls(){document.querySelectorAll('.record').forEach((card,i)=>{if(!allowed||card.querySelector('.admin-record-controls'))return;const r=window.__noticeRecords?.[i];if(!r)return;const d=document.createElement('div');d.className='admin-record-controls';d.innerHTML='<button class="small-btn" type="button">Edit</button> <button class="small-btn" type="button">Delete</button>';d.children[0].onclick=()=>{editId=r.id;$('title').value=r.title||'';$('category').value=r.category||'सूचना';$('description').value=r.description||'';$('dateText').value=r.dateText||'';$('save-btn').textContent='Update';$('cancel-btn').hidden=false;$('admin-box').scrollIntoView({behavior:'smooth'});};d.children[1].onclick=async()=>{if(confirm('क्या इस सूचना को हटाना चाहते हैं?'))try{await deleteDoc(doc(db,COLLECTION,r.id));}catch(e){alert(e.message)}};card.append(d);});}
+$('cancel-btn').onclick=()=>{editId=null;$('entry-form').reset();$('save-btn').textContent='Publish / Save';$('cancel-btn').hidden=true;};
+$('entry-form').addEventListener('submit',async e=>{e.preventDefault();if(!allowed){$('form-status').textContent='पहले Admin Login करें।';return;}const data={title:$('title').value.trim(),category:$('category').value,description:$('description').value.trim(),dateText:$('dateText').value};try{if(editId){data.updatedAt=serverTimestamp();await updateDoc(doc(db,COLLECTION,editId),data);}else{data.createdAt=serverTimestamp();data.createdBy=auth.currentUser.email;await addDoc(collection(db,COLLECTION),data);}$('form-status').textContent='जानकारी सफलतापूर्वक सेव हो गई।';$('entry-form').reset();editId=null;$('save-btn').textContent='Publish / Save';$('cancel-btn').hidden=true;}catch(err){$('form-status').textContent='Save नहीं हुआ: '+err.message;}});
+onSnapshot(collection(db,COLLECTION),s=>{records=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));window.__noticeRecords=records;render();renderAdminControls();},e=>{$('records').textContent='जानकारी लोड नहीं हुई: '+e.message;});
 </script>
 </body></html>
