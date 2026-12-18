@@ -27,6 +27,42 @@ footer{background:var(--navy2);color:#e4eff8;text-align:center;padding:20px 12px
 .person-photo{width:116px;height:116px;object-fit:cover;border-radius:50%;border:4px solid #e4edf5;background:#eef3f7}
 .large-work-photo{display:block;width:100%;max-height:520px;object-fit:contain;background:#f3f6f9;border-radius:12px;margin:10px 0}
 @media(max-width:600px){main{padding-left:10px;padding-right:10px}.panel{padding:13px}.grid{grid-template-columns:1fr}.site-nav a{font-size:12px}}
+
+/* Premium public document centre */
+body{background:linear-gradient(180deg,#edf7ff,#f7fbff 55%,#edf6fd);color:#102e5d}
+.site-head{background:linear-gradient(110deg,#062a53,#07558a);padding-top:18px;padding-bottom:18px}
+.site-head h1{font-size:clamp(25px,4vw,38px);font-weight:850}
+.site-nav a{padding:10px 13px}.site-nav a[href="documents.html"]{background:#0d5d9c;border-bottom:3px solid #ffd54a}
+main{max-width:1180px;margin:22px auto;padding:0 16px 36px}
+.doc-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;margin:16px 0 22px;border:1px solid #d5eaff;border-radius:24px;background:linear-gradient(105deg,#fff,#eef7ff 65%,#d7edff);box-shadow:0 12px 28px #1b5b8d16}
+.doc-hero h2{font-size:clamp(27px,4vw,43px);margin:0 0 6px;color:#092d60}.doc-hero p{font-size:clamp(14px,2vw,19px);margin:0;color:#203b5d}
+.doc-hero-icon{width:92px;height:92px;display:grid;place-items:center;flex:none;border-radius:20px;background:linear-gradient(145deg,#16a0ee,#073b9b);color:#fff;font-size:48px}
+.doc-filters{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 14px}
+.doc-filter{flex:none;border:1px solid #b9d3ed;background:#f8fbff;color:#102e5d;border-radius:13px;padding:10px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.doc-filter.active{background:linear-gradient(135deg,#0a4d9c,#092d69);border-color:#0a4d9c;color:#fff}
+.doc-public-panel{background:#fff;border:1px solid #d8e8f7;border-radius:24px;padding:20px;box-shadow:0 10px 28px #1b5b8d12}
+.doc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.doc-toolbar h2{margin:0;color:#0a2e62;font-size:clamp(20px,3vw,28px)}
+.doc-search{width:min(100%,380px);border:1.5px solid #aebfd3;border-radius:12px;padding:10px 14px;font:inherit}
+#document-list{display:grid;grid-template-columns:1fr;gap:14px}
+.doc-premium-card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(115deg,#fff,#f9fcff);border:1px solid #d7e7f6;border-radius:22px;padding:18px;box-shadow:0 5px 14px #153e6510}
+.doc-pdf-icon{min-height:145px;border-radius:20px;background:linear-gradient(145deg,#fff0f1,#fce3e7);display:grid;place-items:center;color:#d71920;font-size:76px}
+.doc-premium-card h3{font-size:clamp(22px,3vw,34px);line-height:1.25;margin:0 0 6px;color:#092e65}
+.doc-premium-card p{font-size:clamp(14px,1.8vw,18px);color:#203b5d;margin:0 0 13px}
+.doc-meta{display:flex;align-items:center;gap:9px 20px;flex-wrap:wrap;color:#263f60;font-size:13px;font-weight:650;padding-bottom:13px;border-bottom:1px solid #dce8f4}
+.doc-tag{display:inline-block;background:#d9efff;color:#07518b;border-radius:30px;padding:4px 11px;font-weight:800}
+.doc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.doc-action{display:flex;justify-content:center;align-items:center;gap:8px;min-height:51px;padding:9px;border-radius:14px;font:inherit;font-weight:850;font-size:15px;cursor:pointer;text-align:center}
+.doc-view{border:2px solid #064ba3;color:#082e68;background:linear-gradient(110deg,#fff,#eaf4ff)}
+.doc-download{border:1px solid #087c32;color:#fff;background:linear-gradient(110deg,#0b9d38,#006c2c);text-decoration:none}
+.doc-empty{padding:30px 14px;text-align:center;color:#61758e;background:#f7fbff;border:1px dashed #c7dced;border-radius:15px}
+#document-admin{max-width:760px;margin:28px auto 0;padding:10px!important;border:1px dashed #a8c8e6!important;border-radius:15px!important;background:#fff!important}
+.admin-compact-toggle{display:flex!important;align-items:center;justify-content:center!important;gap:10px;width:auto!important;min-width:210px;max-width:260px!important;padding:9px 18px!important;margin:0 auto!important;border:1.5px solid #a9c9e9!important;border-radius:15px!important;background:linear-gradient(110deg,#fff,#e8f4ff)!important;color:#12375f!important;font-size:14px!important;font-weight:850!important;box-shadow:0 4px 12px #164e7d12!important}
+.admin-compact-toggle:after{content:'⌄'!important;font-size:18px!important}.admin-compact-toggle[aria-expanded="true"]:after{content:'⌃'!important}
+.admin-compact-content[hidden]{display:none!important}
+.admin-compact-shell h2{font-size:17px!important}.admin-compact-shell label{font-size:12px!important}
+@media(max-width:650px){main{padding:0 10px 28px}.doc-hero{padding:16px;border-radius:18px}.doc-hero-icon{width:65px;height:65px;font-size:34px}.doc-public-panel{padding:12px;border-radius:18px}.doc-premium-card{grid-template-columns:1fr;gap:12px;padding:13px;border-radius:18px}.doc-pdf-icon{min-height:95px;font-size:58px}.doc-actions{gap:7px}.doc-action{font-size:12px;min-height:47px;padding:7px 4px}.doc-meta{font-size:11px;gap:7px 12px}.doc-toolbar{align-items:stretch}.doc-search{width:100%}}
+
 </style>
 <style id="compact-admin-controls-style">
 .admin-compact-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:260px;padding:7px 11px;margin:0 0 8px;border:1px solid #c8d6e3;border-radius:9px;background:#edf3f8;color:#163c60;font-size:12px;font-weight:800;box-shadow:none}
@@ -49,22 +85,26 @@ footer{background:var(--navy2);color:#e4eff8;text-align:center;padding:20px 12px
 <a href="documents.html">दस्तावेज</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क</a>
 </nav>
 <main>
-<section class="panel"><h2>महत्वपूर्ण दस्तावेज</h2><p class="muted">Admin द्वारा प्रकाशित PDF और चित्र यहां से सार्वजनिक रूप से डाउनलोड किए जा सकते हैं। कृपया केवल सार्वजनिक रूप से साझा किए जा सकने वाले दस्तावेज अपलोड करें।</p><div id="document-list" class="grid">दस्तावेज लोड हो रहे हैं...</div></section>
-<section id="document-admin" class="panel admin-box hidden"><h2>🔐 Admin: दस्तावेज अपलोड करें</h2>
-<label>दस्तावेज का नाम</label><input id="d-title" class="field" maxlength="140">
-<label>विवरण</label><textarea id="d-description" class="field" maxlength="1000"></textarea>
+<section class="doc-hero"><div style="display:flex;align-items:center;gap:18px"><div class="doc-hero-icon">▤</div><div><h2>महत्वपूर्ण दस्तावेज</h2><p>ग्राम पंचायत से संबंधित सभी आधिकारिक दस्तावेज, सूचना, आदेश और सूची यहां देखें व डाउनलोड करें।</p></div></div><div style="font-size:72px" aria-hidden="true">📁</div></section>
+<div class="doc-filters" id="doc-filters"><button class="doc-filter active" data-cat="सभी दस्तावेज">▦ सभी दस्तावेज</button><button class="doc-filter" data-cat="ग्राम सभा सूचना">🔊 ग्राम सभा सूचना</button><button class="doc-filter" data-cat="सरकारी योजनाएं">▱ सरकारी योजनाएं</button><button class="doc-filter" data-cat="पंचायत आदेश">▤ पंचायत आदेश</button><button class="doc-filter" data-cat="विकास कार्य">⚙ विकास कार्य</button><button class="doc-filter" data-cat="अन्य">••• अन्य</button></div>
+<section class="doc-public-panel"><div class="doc-toolbar"><h2>▤ उपलब्ध दस्तावेज <span id="doc-count" style="font-size:15px;font-weight:600">(कुल: 0)</span></h2><input id="doc-search" class="doc-search" type="search" placeholder="⌕ दस्तावेज खोजें (शीर्षक से)..."></div><div id="document-list"><div class="doc-empty">दस्तावेज लोड हो रहे हैं...</div></div></section>
+<section id="document-admin" class="hidden"><h2>🔐 Admin: दस्तावेज अपलोड करें</h2>
+<label>दस्तावेज का नाम</label><input id="d-title" class="field" maxlength="140" placeholder="जैसे – विशेष ग्राम सभा सूचना">
+<label>विवरण</label><textarea id="d-description" class="field" maxlength="1000" placeholder="दस्तावेज के बारे में संक्षिप्त जानकारी लिखें..."></textarea>
+<label>श्रेणी / प्रकार</label><select id="d-category" class="field"><option>ग्राम सभा सूचना</option><option>सरकारी योजनाएं</option><option>पंचायत आदेश</option><option>विकास कार्य</option><option>अन्य</option></select>
 <label>PDF / Image फाइल (अधिकतम 650 KB)</label><input id="d-file" class="field" type="file" accept=".pdf,image/*">
-<button id="d-upload" class="btn">अपलोड और प्रकाशित करें</button><p id="d-status" class="status"></p>
-<p class="muted">फिलहाल Firestore document-size सीमा के कारण 650 KB तक की फाइल ही स्वीकार होगी। बड़े दस्तावेजों के लिए बाद में Firebase Storage जोड़ा जा सकता है।</p></section>
+<button id="d-upload" class="btn">⬆ दस्तावेज अपलोड करें</button><p id="d-status" class="status"></p>
+<p class="muted">Firestore document-size सीमा के कारण 650 KB तक की फाइल ही स्वीकार होगी।</p></section>
 </main><footer><b>ग्राम पंचायत खेड़िया | Khediya Gram Panchayat</b><br>पंचायत समिति मासलपुर • जिला करौली • राजस्थान – 322242<br>यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
 
 <script type="module">
 import{firebaseConfig}from'./firebase-config.js';import{initializeApp,getApps,getApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';import{getFirestore,collection,addDoc,doc,deleteDoc,onSnapshot,serverTimestamp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMINS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];const $=id=>document.getElementById(id);let allowed=false,records=[];
-function render(){const box=$('document-list');box.replaceChildren();if(!records.length){box.textContent='अभी कोई दस्तावेज प्रकाशित नहीं है।';return;}records.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));records.forEach(r=>{const c=document.createElement('article');c.className='item-card';const h=document.createElement('h3');h.textContent=r.title||'दस्तावेज';const p=document.createElement('p');p.textContent=r.description||'';const a=document.createElement('a');a.className='btn';a.href=r.fileData;a.download=r.fileName||'document';a.textContent='⬇ डाउनलोड करें';c.append(h,p,a);if(allowed){const x=document.createElement('button');x.className='btn danger';x.textContent='Delete';x.onclick=async()=>{if(confirm('यह दस्तावेज हटाएं?'))await deleteDoc(doc(db,'documents',r.id));};c.append(x);}box.append(c);});}
-onAuthStateChanged(auth,u=>{allowed=!!u&&ADMINS.includes((u.email||'').toLowerCase());$('document-admin').classList.toggle('hidden',!allowed);render();});
+let activeCat='सभी दस्तावेज';function render(){const box=$('document-list');box.replaceChildren();const q=($('doc-search')?.value||'').trim().toLocaleLowerCase('hi');const list=records.filter(r=>(activeCat==='सभी दस्तावेज'||(r.category||'अन्य')===activeCat)&&(!q||(r.title||'').toLocaleLowerCase('hi').includes(q)||(r.description||'').toLocaleLowerCase('hi').includes(q)));$('doc-count').textContent='(कुल: '+list.length+')';if(!list.length){const e=document.createElement('div');e.className='doc-empty';e.textContent=records.length?'इस श्रेणी में कोई दस्तावेज नहीं मिला।':'अभी कोई दस्तावेज प्रकाशित नहीं है।';box.append(e);return;}list.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));list.forEach(r=>{const c=document.createElement('article');c.className='doc-premium-card';const art=document.createElement('div');art.className='doc-pdf-icon';art.textContent=(r.mimeType||'').includes('pdf')||/\\.pdf$/i.test(r.fileName||'')?'📕':'🖼️';const body=document.createElement('div');const h=document.createElement('h3');h.textContent=r.title||'दस्तावेज';const p=document.createElement('p');p.textContent=r.description||'ग्राम पंचायत खेड़िया द्वारा प्रकाशित सार्वजनिक दस्तावेज।';const meta=document.createElement('div');meta.className='doc-meta';const date=document.createElement('span');date.textContent='▦ अपलोड: '+(r.createdAt?.toDate?.().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'})||'तिथि उपलब्ध नहीं');const size=document.createElement('span');size.textContent='▣ '+(r.fileSize?Math.round(r.fileSize/1024)+' KB':'PDF / चित्र');const tag=document.createElement('span');tag.className='doc-tag';tag.textContent='◉ '+(r.category||'अन्य');meta.append(date,size,tag);const actions=document.createElement('div');actions.className='doc-actions';const view=document.createElement('button');view.className='doc-action doc-view';view.textContent='◉ देखें (View)';view.onclick=()=>{const w=window.open();if(w){w.document.write('<iframe style="border:0;width:100%;height:100vh" src="'+r.fileData+'"></iframe>');w.document.close();}};const a=document.createElement('a');a.className='doc-action doc-download';a.href=r.fileData;a.download=r.fileName||'document';a.textContent='⬇ डाउनलोड करें (PDF)';actions.append(view,a);body.append(h,p,meta,actions);if(allowed){const x=document.createElement('button');x.className='btn danger';x.textContent='Delete';x.onclick=async()=>{if(confirm('यह दस्तावेज हटाएं?'))await deleteDoc(doc(db,'documents',r.id));};body.append(x);}c.append(art,body);box.append(c);});}
+onAuthStateChanged(auth,u=>{allowed=!!u&&ADMINS.includes((u.email||'').toLowerCase());$('document-admin').classList.toggle('hidden',!allowed);if(!allowed){$('admin-content')?.setAttribute('hidden','');}render();});
 onSnapshot(collection(db,'documents'),s=>{records=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>$('document-list').textContent='दस्तावेज लोड नहीं हुए: '+e.message);
-$('d-upload').onclick=async()=>{if(!allowed)return;const file=$('d-file').files[0],title=$('d-title').value.trim();if(!title||!file){$('d-status').textContent='नाम और फाइल चुनें।';return;}if(file.size>650*1024){$('d-status').textContent='फाइल 650 KB से बड़ी है। कृपया PDF compress करें।';return;}const btn=$('d-upload');btn.disabled=true;try{const dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});await addDoc(collection(db,'documents'),{title,description:$('d-description').value.trim(),fileName:file.name,mimeType:file.type||'application/octet-stream',fileData:dataUrl,createdAt:serverTimestamp(),createdBy:auth.currentUser.email});$('d-status').textContent='दस्तावेज प्रकाशित हो गया।';$('d-title').value='';$('d-description').value='';$('d-file').value='';}catch(e){$('d-status').textContent='अपलोड नहीं हुआ: '+e.message;}finally{btn.disabled=false;}};
+document.querySelectorAll('.doc-filter').forEach(b=>b.addEventListener('click',()=>{activeCat=b.dataset.cat;document.querySelectorAll('.doc-filter').forEach(x=>x.classList.toggle('active',x===b));render();}));$('doc-search').addEventListener('input',render);
+$('d-upload').onclick=async()=>{if(!allowed)return;const file=$('d-file').files[0],title=$('d-title').value.trim();if(!title||!file){$('d-status').textContent='नाम और फाइल चुनें।';return;}if(file.size>650*1024){$('d-status').textContent='फाइल 650 KB से बड़ी है। कृपया PDF compress करें।';return;}const btn=$('d-upload');btn.disabled=true;try{const dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});await addDoc(collection(db,'documents'),{title,description:$('d-description').value.trim(),fileName:file.name,fileSize:file.size,category:$('d-category').value,mimeType:file.type||'application/octet-stream',fileData:dataUrl,createdAt:serverTimestamp(),createdBy:auth.currentUser.email});$('d-status').textContent='दस्तावेज प्रकाशित हो गया।';$('d-title').value='';$('d-description').value='';$('d-file').value='';}catch(e){$('d-status').textContent='अपलोड नहीं हुआ: '+e.message;}finally{btn.disabled=false;}};
 </script>
 
 <script id="compact-admin-controls-script">
@@ -90,5 +130,9 @@ $('d-upload').onclick=async()=>{if(!allowed)return;const file=$('d-file').files[
  const observer=new MutationObserver(init);observer.observe(document.documentElement,{childList:true,subtree:true});
  setTimeout(()=>observer.disconnect(),12000);
 })();
+</script>
+
+<script id="compact-admin-controls-script">
+(()=>{const box=document.getElementById('document-admin');if(!box)return;const toggle=document.createElement('button');toggle.type='button';toggle.className='admin-compact-toggle';toggle.textContent='⚙️ Admin Control';toggle.setAttribute('aria-expanded','false');const content=document.createElement('div');content.className='admin-compact-content';content.hidden=true;while(box.firstChild)content.appendChild(box.firstChild);toggle.addEventListener('click',()=>{const open=content.hidden;content.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'⚙️ Admin Control बंद करें':'⚙️ Admin Control';});box.append(toggle,content);})();
 </script>
 </body></html>
