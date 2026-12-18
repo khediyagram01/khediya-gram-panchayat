@@ -310,6 +310,8 @@ footer{background:linear-gradient(110deg,#033d26,#075b35);margin-top:5px}
 .project-visual:nth-child(2) img{object-fit:cover}
 .project-image-label{position:absolute;left:9px;bottom:9px;padding:6px 9px;border-radius:8px;background:#033d24d9;color:white;font-size:11px;font-weight:800}
 .project-placeholder{height:100%;min-height:220px;display:grid;place-items:center;padding:20px;text-align:center;color:#54705c;font-weight:750}
+/* Ensure hidden image/placeholder elements stay hidden despite component display rules. */
+.project-placeholder[hidden],.project-visual img[hidden]{display:none!important}
 .project-admin{max-width:1460px;margin:10px auto 0;padding:0 20px}
 .project-admin details{border:1px dashed #a9c7b0;background:#f8fcf8;border-radius:12px;padding:10px 13px}
 .project-admin summary{cursor:pointer;color:#07552f;font-weight:850;font-size:13px}
