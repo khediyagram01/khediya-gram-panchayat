@@ -295,6 +295,34 @@ footer{background:linear-gradient(110deg,#033d26,#075b35);margin-top:5px}
 @media(max-width:650px){.masthead{padding:10px}.identity h1{font-size:22px}.identity .en{font-size:13px}.identity .address{font-size:10px}.hero{min-height:390px}.hero:after{background:linear-gradient(0deg,rgba(3,35,25,.97),rgba(3,35,25,.72) 58%,rgba(3,35,25,.12))}.hero-copy{padding:155px 18px 23px;text-align:left}.hero-copy h2{font-size:30px}.hero-copy p{font-size:13px}.quick-wrap{padding:9px 8px 0}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:7px}.quick-card,.quick-card:nth-child(2n),.quick-card:nth-child(3n){min-height:84px;flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:6px 3px}.quick-icon{font-size:23px}.quick-card b{font-size:10px}.quick-card small{font-size:9px}.content{padding:0 9px 24px}.stats-strip{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px 5px}.stat:nth-child(2){border-right:0}.stat b{font-size:21px}.stat span{font-size:10px}.lower-grid{grid-template-columns:1fr}.lower-grid>section:first-child{grid-column:auto}footer{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.quick-card:hover,.info-panel:hover{transform:none}}
 </style>
+
+<style id="homepage-project-showcase">
+.project-showcase{max-width:1460px;margin:22px auto 0;padding:0 20px}
+.project-showcase-inner{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:18px;padding:18px;background:linear-gradient(120deg,#fff,#f2f8f3);border:1px solid #dce9df;border-radius:18px;box-shadow:0 8px 24px #173d2510}
+.project-copy{display:flex;flex-direction:column;justify-content:center;padding:10px 12px}
+.project-kicker{display:inline-flex;align-self:flex-start;padding:6px 10px;border-radius:20px;background:#fff2db;color:#9a5b00;font-size:11px;font-weight:900;letter-spacing:.04em}
+.project-copy h2{margin:12px 0 8px;color:#07552f;font-size:clamp(23px,2.5vw,34px);line-height:1.2}
+.project-copy p{margin:0;color:#526458;font-size:14px;line-height:1.75;white-space:pre-line}
+.project-location{margin-top:12px;color:#08713c;font-size:12px;font-weight:800}
+.project-visuals{display:grid;grid-template-columns:1.25fr .9fr;gap:10px;min-width:0}
+.project-visual{position:relative;overflow:hidden;border:1px solid #d7e5da;border-radius:13px;background:#e8f0e9;min-height:220px}
+.project-visual img{width:100%;height:100%;min-height:220px;max-height:340px;display:block;object-fit:cover}
+.project-visual:nth-child(2) img{object-fit:cover}
+.project-image-label{position:absolute;left:9px;bottom:9px;padding:6px 9px;border-radius:8px;background:#033d24d9;color:white;font-size:11px;font-weight:800}
+.project-placeholder{height:100%;min-height:220px;display:grid;place-items:center;padding:20px;text-align:center;color:#54705c;font-weight:750}
+.project-admin{max-width:1460px;margin:10px auto 0;padding:0 20px}
+.project-admin details{border:1px dashed #a9c7b0;background:#f8fcf8;border-radius:12px;padding:10px 13px}
+.project-admin summary{cursor:pointer;color:#07552f;font-weight:850;font-size:13px}
+.project-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.project-admin label{display:block;font-size:12px;font-weight:800;color:#284b35;margin:7px 0 3px}
+.project-admin input,.project-admin textarea{width:100%;padding:9px 10px;border:1px solid #cbdccf;border-radius:8px;background:#fff;font:inherit;font-size:13px}
+.project-admin textarea{min-height:86px;resize:vertical}
+.project-admin button{border:0;border-radius:8px;background:#08713c;color:#fff;padding:9px 13px;font-weight:800;cursor:pointer;margin-top:8px}
+.project-admin button:disabled{opacity:.55;cursor:wait}
+.project-admin .project-status{font-size:12px;color:#17613b;min-height:18px;margin:5px 0}
+@media(max-width:760px){.project-showcase{padding:0 9px;margin-top:14px}.project-showcase-inner{grid-template-columns:1fr;padding:12px;gap:12px}.project-copy{padding:5px}.project-copy h2{font-size:23px;margin:8px 0}.project-copy p{font-size:13px}.project-visuals{grid-template-columns:1fr 1fr}.project-visual,.project-visual img,.project-placeholder{min-height:145px}.project-visual img{height:145px}.project-admin{padding:0 9px}.project-admin-grid{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएं</a>
@@ -370,6 +398,41 @@ footer{background:linear-gradient(110deg,#033d26,#075b35);margin-top:5px}
     <a class="quick-card" href="schools.html"><span class="quick-icon">🏫</span><b>विद्यालय</b><small>सरकारी एवं निजी स्कूल</small></a>
     <a class="quick-card" href="anganwadi.html"><span class="quick-icon">👶</span><b>आंगनवाड़ी केंद्र</b><small>केंद्र एवं सेवाओं की जानकारी</small></a>
   </div>
+</section>
+
+
+<section class="project-showcase" aria-label="प्रस्तावित परियोजना">
+ <div class="project-showcase-inner">
+  <div class="project-copy">
+   <span class="project-kicker" id="home-project-kicker">ग्राम पंचायत की विशेष परियोजना</span>
+   <h2 id="home-project-title">प्रस्तावित ग्रामीण खेल मैदान परियोजना</h2>
+   <p id="home-project-description">ग्राम पंचायत की प्रस्तावित परियोजनाओं और विकास योजनाओं की जानकारी यहां प्रदर्शित होगी।</p>
+   <div class="project-location" id="home-project-location">📍 खेड़िया ग्राम पंचायत, करौली (राजस्थान)</div>
+  </div>
+  <div class="project-visuals">
+   <div class="project-visual"><div class="project-placeholder" id="home-project-placeholder-1">🏟️<br>परियोजना की मुख्य तस्वीर</div><img id="home-project-image-1" alt="परियोजना की मुख्य तस्वीर" hidden><span class="project-image-label" id="home-project-label-1">प्रस्तावित डिजाइन</span></div>
+   <div class="project-visual"><div class="project-placeholder" id="home-project-placeholder-2">🗺️<br>परियोजना का स्थान / नक्शा</div><img id="home-project-image-2" alt="परियोजना का स्थान / नक्शा" hidden><span class="project-image-label" id="home-project-label-2">स्थान एवं पहुंच मार्ग</span></div>
+  </div>
+ </div>
+</section>
+<section class="project-admin hidden" id="home-project-admin">
+ <details>
+  <summary>⚙️ Admin Control — परियोजना की जानकारी बदलें</summary>
+  <div class="project-admin-grid">
+   <div><label for="project-kicker-input">छोटा शीर्षक</label><input id="project-kicker-input" maxlength="90" placeholder="जैसे: ग्राम पंचायत की विशेष परियोजना"></div>
+   <div><label for="project-title-input">परियोजना का नाम</label><input id="project-title-input" maxlength="140" placeholder="परियोजना का नाम"></div>
+   <div><label for="project-location-input">स्थान</label><input id="project-location-input" maxlength="160" placeholder="खेड़िया ग्राम पंचायत, करौली"></div>
+   <div><label for="project-label-1-input">पहली फोटो का लेबल</label><input id="project-label-1-input" maxlength="60" placeholder="प्रस्तावित डिजाइन"></div>
+   <div><label for="project-label-2-input">दूसरी फोटो का लेबल</label><input id="project-label-2-input" maxlength="60" placeholder="स्थान एवं पहुंच मार्ग"></div>
+   <div><label for="project-description-input">परियोजना का विवरण</label><textarea id="project-description-input" maxlength="900" placeholder="परियोजना की जानकारी लिखें"></textarea></div>
+  </div>
+  <button type="button" id="save-project-info">जानकारी सेव करें</button><p class="project-status" id="project-info-status"></p>
+  <div class="project-admin-grid">
+   <div><label for="project-image-1-input">मुख्य परियोजना की फोटो बदलें</label><input type="file" id="project-image-1-input" accept="image/*"><button type="button" id="save-project-image-1">पहली फोटो अपलोड करें</button><p class="project-status" id="project-image-1-status"></p></div>
+   <div><label for="project-image-2-input">स्थान / नक्शे की फोटो बदलें</label><input type="file" id="project-image-2-input" accept="image/*"><button type="button" id="save-project-image-2">दूसरी फोटो अपलोड करें</button><p class="project-status" id="project-image-2-status"></p></div>
+  </div>
+  <p class="project-status">केवल अधिकृत Admin यह जानकारी बदल सकते हैं। फोटो JPEG में compress होकर सेव होंगी।</p>
+ </details>
 </section>
 
 <main class="content" id="main-content">
@@ -518,6 +581,57 @@ const ADMIN_EMAILS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];
 const $=id=>document.getElementById(id);
 const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let homepageAdmin=false,latestHomeNews=[];
+
+const projectInfoRef=doc(db,'siteContent','homepageProjectInfo');
+const projectImageRefs=[doc(db,'siteContent','homepageProjectImage1'),doc(db,'siteContent','homepageProjectImage2')];
+let projectInfo={kicker:'ग्राम पंचायत की विशेष परियोजना',title:'प्रस्तावित ग्रामीण खेल मैदान परियोजना',description:'ग्राम पंचायत की प्रस्तावित परियोजनाओं और विकास योजनाओं की जानकारी यहां प्रदर्शित होगी।',location:'📍 खेड़िया ग्राम पंचायत, करौली (राजस्थान)',label1:'प्रस्तावित डिजाइन',label2:'स्थान एवं पहुंच मार्ग'};
+function renderProjectInfo(){
+ $('home-project-kicker').textContent=projectInfo.kicker||'ग्राम पंचायत की विशेष परियोजना';
+ $('home-project-title').textContent=projectInfo.title||'परियोजना';
+ $('home-project-description').textContent=projectInfo.description||'';
+ $('home-project-location').textContent=projectInfo.location||'';
+ $('home-project-label-1').textContent=projectInfo.label1||'मुख्य तस्वीर';
+ $('home-project-label-2').textContent=projectInfo.label2||'स्थान / नक्शा';
+ ['kicker','title','location','label1','label2','description'].forEach(k=>{const el=$('project-'+k+'-input');if(el)el.value=projectInfo[k]||'';});
+}
+function renderProjectImage(index,data){
+ const img=$('home-project-image-'+index),placeholder=$('home-project-placeholder-'+index);
+ if(data){img.src=data;img.hidden=false;placeholder.hidden=true;}
+ else{img.hidden=true;img.removeAttribute('src');placeholder.hidden=false;}
+}
+onSnapshot(projectInfoRef,snap=>{if(snap.exists()){projectInfo={...projectInfo,...snap.data()};}renderProjectInfo();},err=>console.error('Project info load error',err));
+projectImageRefs.forEach((ref,i)=>onSnapshot(ref,snap=>renderProjectImage(i+1,snap.exists()?snap.data().imageData:''),err=>console.error('Project image load error',err)));
+function compressProjectImage(file){
+ return new Promise((resolve,reject)=>{
+  if(!file||!file.type.startsWith('image/')){reject(new Error('कृपया image file चुनें।'));return;}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+   URL.revokeObjectURL(url);let w=img.width,h=img.height,scale=Math.min(1,1200/Math.max(w,h));w=Math.round(w*scale);h=Math.round(h*scale);
+   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');let data='',quality=.78;
+   for(let n=0;n<6;n++){canvas.width=w;canvas.height=h;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);data=canvas.toDataURL('image/jpeg',quality);if(data.length<620000)break;quality-=.08;if(quality<.42){w=Math.round(w*.82);h=Math.round(h*.82);quality=.68;}}
+   if(data.length>=650000){reject(new Error('फोटो का आकार कम नहीं हो पाया। दूसरी या छोटी फोटो चुनें।'));return;}resolve(data);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('फोटो पढ़ी नहीं जा सकी।'));};img.src=url;
+ });
+}
+$('save-project-info').addEventListener('click',async()=>{
+ const btn=$('save-project-info'),status=$('project-info-status');
+ const user=auth.currentUser;if(!user||!ADMIN_EMAILS.includes((user.email||'').toLowerCase())){status.textContent='Admin Login जरूरी है।';return;}
+ const data={kicker:$('project-kicker-input').value.trim(),title:$('project-title-input').value.trim(),location:$('project-location-input').value.trim(),label1:$('project-label-1-input').value.trim(),label2:$('project-label-2-input').value.trim(),description:$('project-description-input').value.trim(),updatedAt:serverTimestamp()};
+ if(!data.title){status.textContent='परियोजना का नाम लिखें।';return;}
+ btn.disabled=true;status.textContent='सेव किया जा रहा है…';
+ try{await setDoc(projectInfoRef,data,{merge:true});projectInfo={...projectInfo,...data};renderProjectInfo();status.textContent='परियोजना की जानकारी अपडेट हो गई।';}
+ catch(e){status.textContent='सेव नहीं हुआ: '+e.message;}finally{btn.disabled=false;}
+});
+[1,2].forEach(i=>$('save-project-image-'+i).addEventListener('click',async()=>{
+ const btn=$('save-project-image-'+i),status=$('project-image-'+i+'-status'),file=$('project-image-'+i+'-input').files[0],user=auth.currentUser;
+ if(!user||!ADMIN_EMAILS.includes((user.email||'').toLowerCase())){status.textContent='Admin Login जरूरी है।';return;}
+ if(!file){status.textContent='पहले फोटो चुनें।';return;}
+ btn.disabled=true;status.textContent='फोटो compress और upload हो रही है…';
+ try{const imageData=await compressProjectImage(file);await setDoc(projectImageRefs[i-1],{imageData,updatedAt:serverTimestamp(),updatedBy:user.email});status.textContent='फोटो अपडेट हो गई।';$('project-image-'+i+'-input').value='';}
+ catch(e){status.textContent='अपलोड नहीं हुआ: '+e.message;}finally{btn.disabled=false;}
+}));
+
 function renderHomeNews(){
  if(!homeNews)return;
  homeNews.replaceChildren();
@@ -572,6 +686,7 @@ onAuthStateChanged(auth,user=>{
  const allowed=!!user&&ADMIN_EMAILS.includes((user.email||'').toLowerCase());
  homepageAdmin=allowed;renderHomeNews();
  $('sarpanch-admin-box')?.classList.toggle('hidden',!allowed);
+ $('home-project-admin')?.classList.toggle('hidden',!allowed);
  if(allowed){$('sarpanch-message-input').value=$('sarpanch-home-message').textContent;}
 });
 $('sarpanch-photo-input')?.addEventListener('change',async e=>{
