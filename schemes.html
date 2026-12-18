@@ -1,100 +1,107 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#092b55"><title>सरकारी योजनाएं</title><link rel="stylesheet" href="style.css">
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073765">
+<title>सरकारी योजनाएं | खेड़िया ग्राम पंचायत</title>
 <style>
-:root{--navy:#092b55;--navy2:#061e3e;--red:#941b2b;--blue:#1769aa;--ink:#18334e;--muted:#667b90;--line:#dce6ef;--paper:#f3f7fb;--green:#176b43;--amber:#946200;--danger:#a3212e}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
-.site-head{background:linear-gradient(110deg,var(--navy),#15527f);color:#fff;padding:16px max(14px,calc((100% - 1120px)/2))}
-.site-head a{color:#fff;text-decoration:none}.site-head h1{font-size:clamp(22px,4vw,32px);margin:8px 0 2px}.site-head p{margin:0;color:#dceafa;font-size:13px}
-.site-nav{background:#073765;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:7px max(10px,calc((100% - 1120px)/2))}
-.site-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 11px;border-radius:8px}.site-nav a:hover{background:#1678b5}
-main{max-width:1120px;margin:20px auto;padding:0 14px 38px}
-.panel,.card,.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 3px 12px #173d5c0b}
-h2{margin:0 0 8px;color:var(--navy);font-size:22px}h3{margin:5px 0;color:var(--navy);font-size:17px}
-.muted,.hint{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
-.field{width:100%;border:1px solid #cbd9e5;border-radius:8px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink);margin:4px 0 10px}
-label{display:block;font-weight:750;font-size:13px;margin-top:8px}
-textarea.field{min-height:100px;resize:vertical}
-.btn{display:inline-block;border:0;border-radius:8px;background:var(--red);color:#fff;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer;margin:4px 4px 0 0;text-decoration:none}
-.btn.secondary{background:#e8f1f8;color:var(--navy)}.btn.green{background:var(--green)}.btn.danger{background:var(--danger)}
-.hidden{display:none!important}.status{min-height:22px;font-size:13px;color:var(--green);overflow-wrap:anywhere}
-.pill{display:inline-block;border-radius:30px;padding:3px 10px;background:#edf2f7;color:#43576a;font-size:12px;font-weight:800}
-.item-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-wrap:anywhere}
-.item-card img{max-width:100%;height:auto;border-radius:10px}
-.admin-box{border:1px dashed #9bb6cc;background:#f9fcff}
-.back{display:inline-block;margin:2px 0 12px;color:var(--blue);font-weight:750;text-decoration:none}
-footer{background:var(--navy2);color:#e4eff8;text-align:center;padding:20px 12px;font-size:12px}footer a{color:#d6eaff}
-.person-photo{width:116px;height:116px;object-fit:cover;border-radius:50%;border:4px solid #e4edf5;background:#eef3f7}
-.large-work-photo{display:block;width:100%;max-height:520px;object-fit:contain;background:#f3f6f9;border-radius:12px;margin:10px 0}
-@media(max-width:600px){main{padding-left:10px;padding-right:10px}.panel{padding:13px}.grid{grid-template-columns:1fr}.site-nav a{font-size:12px}}
+:root{--navy:#073765;--navy2:#06284f;--blue:#0869ad;--ink:#142f50;--muted:#627a94;--line:#d5e6f5;--bg:#eef7ff;--gold:#ffca28;--green:#148447}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e8f5ff,#f6faff 55%,#eaf5ff);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+.site-head{background:linear-gradient(105deg,#062e60,#075a99);color:white;padding:14px max(15px,calc((100% - 1240px)/2));position:relative;overflow:hidden}
+.site-head:after{content:"🏛️";position:absolute;right:7%;top:-22px;font-size:100px;opacity:.13}
+.brand{display:flex;align-items:center;gap:13px;position:relative;z-index:1}.brand-mark{width:56px;height:56px;border:2px solid #ffffff80;border-radius:50%;display:grid;place-items:center;background:#ffffff18;font-size:30px}.brand h1{font-size:clamp(21px,3vw,30px);margin:0}.brand p{margin:0;color:#dceeff;font-size:13px}
+nav{display:flex;gap:5px;overflow-x:auto;white-space:nowrap;background:#052f60;padding:8px max(10px,calc((100% - 1240px)/2));scrollbar-width:thin}
+nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:750;padding:8px 11px;border-radius:9px}nav a.active{background:#ffca28;color:#14365b}
+main{max-width:1240px;margin:18px auto;padding:0 15px 34px}
+.hero{position:relative;display:flex;align-items:center;overflow:hidden;min-height:150px;padding:24px 30px;border-radius:25px;color:#fff;background:radial-gradient(ellipse at 82% 15%,#2494d0 0,transparent 35%),linear-gradient(110deg,#073775,#0879ba);box-shadow:0 12px 28px #073b7625}
+.hero:after{content:"🇮🇳";position:absolute;right:9%;top:20px;font-size:75px;filter:drop-shadow(0 7px 5px #002b5055);opacity:.95}
+.hero-copy{position:relative;z-index:1;max-width:78%}.hero-kicker{display:inline-block;border:1px solid #ffffff60;background:#ffffff19;border-radius:30px;padding:4px 12px;font-size:12px;font-weight:750}.hero h2{margin:8px 0 3px;color:white;font-size:clamp(29px,4vw,43px)}.hero p{margin:0;color:#e9f6ff;font-size:15px}
+.crumb{margin:12px 3px 14px;color:#175b92;font-weight:750;font-size:14px}.crumb a{color:inherit;text-decoration:none}
+.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(265px,.9fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(150deg,#fff,#f8fbff);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 7px 22px #143e650d;margin-bottom:14px}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-bottom:13px}.search-wrap{position:relative}.search-wrap span{position:absolute;left:14px;top:10px;font-size:20px}.search{width:100%;border:1px solid #bcd5ed;border-radius:13px;background:white;padding:12px 14px 12px 43px;font:inherit;outline:none}.search:focus{border-color:#1676bc;box-shadow:0 0 0 3px #1681c51b}.select{border:1px solid #bcd5ed;border-radius:13px;background:#fff;padding:11px 13px;font:inherit;color:#173d65}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:3px 0 12px;scrollbar-width:thin}.chip{white-space:nowrap;border:1px solid #bfd8f0;background:#fff;color:#153e69;border-radius:30px;padding:8px 15px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.chip.active{background:#07549a;color:white;border-color:#07549a}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:3px 0 10px}.section-head h2{margin:0;color:#0b3769;font-size:22px}.count{font-size:13px;color:#637b94}
+.scheme-list{display:grid;gap:10px}.scheme-card{display:grid;grid-template-columns:124px minmax(0,1fr) auto;gap:14px;align-items:center;background:linear-gradient(110deg,#fff,#f8fbff);border:1px solid #d3e5f7;border-radius:17px;padding:12px;box-shadow:0 4px 13px #16446c0a;min-width:0}
+.scheme-art{height:104px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#dff2ff,#a9d9f6);font-size:47px;overflow:hidden}.scheme-card:nth-child(3n+2) .scheme-art{background:linear-gradient(145deg,#fff0d6,#ffd99a)}.scheme-card:nth-child(3n) .scheme-art{background:linear-gradient(145deg,#e5f7e9,#b9e8c3)}
+.scheme-body{min-width:0}.scheme-title{margin:0 0 5px;color:#102f56;font-size:17px;line-height:1.35}.scheme-desc{margin:4px 0;color:#536e88;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:11px;font-weight:850;padding:3px 9px;border-radius:30px;background:#e8f4ff;color:#075a9c}.tag.central{background:#e5f6eb;color:#147342}.tag.state{background:#e7f0ff;color:#245ca2}.tag.other{background:#f2eaff;color:#7041a5}
+.scheme-actions{display:flex;flex-direction:column;gap:7px}.btn{border:1px solid #a9caeb;border-radius:30px;background:#f4f9ff;color:#083a70;padding:8px 12px;font:inherit;font-size:12px;font-weight:850;text-decoration:none;white-space:nowrap;cursor:pointer;text-align:center}.btn.primary{background:linear-gradient(100deg,#07529a,#0879bd);border-color:#0872b6;color:white}.btn.edit{background:#eaf3fb}.btn.delete{background:#fff0f0;color:#a11e2c;border-color:#efc8cc}
+.empty{padding:28px 15px;text-align:center;border:1px dashed #b8d3ed;border-radius:14px;color:#657d96;background:#f8fbff}
+.side-title{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900;color:#13385f;background:linear-gradient(90deg,#fff3c9,#fffaf0);border-radius:11px;padding:8px 10px;margin:-2px -2px 10px}
+.popular-list,.links-list{list-style:none;padding:0;margin:0}.popular-list li,.links-list li{border-bottom:1px solid #e3edf7}.popular-list li:last-child,.links-list li:last-child{border:0}.popular-list button,.links-list a{display:flex;align-items:center;gap:9px;width:100%;padding:9px 4px;border:0;background:none;text-align:left;color:#173b64;font:inherit;font-size:13px;font-weight:750;text-decoration:none;cursor:pointer}.tick{width:18px;height:18px;display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#e0f5e7;color:#138443;font-size:12px}
+.help-panel{background:linear-gradient(145deg,#fff,#f3f8ff)}.help-panel h3{margin:0 0 5px;color:#143b68;font-size:19px}.help-panel p{font-size:13px;color:#5d748e;margin:5px 0 12px}.call-btn{display:block;text-align:center;border:1px solid #51bc78;border-radius:30px;background:#ecfff2;color:#08783a;text-decoration:none;font-weight:850;padding:10px}
+.admin-panel{padding:11px;border-style:dashed}.admin-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:255px;padding:8px 11px;border:1px solid #c4d8ea;border-radius:10px;background:#edf4fa;color:#163e65;font:inherit;font-size:13px;font-weight:850;cursor:pointer}.admin-content[hidden]{display:none!important}.admin-content{padding:12px 2px 2px}.admin-content h3{margin:7px 0;color:#143b68;font-size:17px}.admin-content label{display:block;margin:8px 0 3px;font-size:12px;font-weight:800}.field{width:100%;border:1px solid #c9d9e8;border-radius:9px;padding:9px 10px;font:inherit;font-size:13px;background:white;color:#173a60}.admin-content textarea{min-height:75px;resize:vertical}.admin-note{font-size:12px;color:#647b93;margin:6px 0}.status{min-height:18px;color:#147342;font-size:12px;overflow-wrap:anywhere}
+footer{position:relative;background:#052f60;color:#e5f2ff;text-align:center;padding:28px 14px 23px;font-size:13px;margin-top:8px}footer:before{content:"";display:block;height:22px;max-width:1050px;margin:0 auto 12px;border-bottom:2px solid #75b6e4;border-radius:50%}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-column .panel{margin-bottom:0}.admin-panel{grid-column:1/-1}}
+@media(max-width:570px){.site-head{padding:12px 14px}.brand-mark{width:48px;height:48px;font-size:25px}nav{padding:7px 8px}nav a{font-size:12px;padding:7px 9px}main{padding:0 10px 25px}.hero{min-height:140px;padding:20px 17px;border-radius:19px}.hero:after{right:2%;font-size:54px;top:34px}.hero-copy{max-width:84%}.hero p{font-size:12px}.layout{gap:10px}.panel{padding:12px;border-radius:15px}.search-row{grid-template-columns:1fr}.select{width:100%}.section-head h2{font-size:19px}.scheme-card{grid-template-columns:66px minmax(0,1fr);gap:10px;padding:10px}.scheme-art{height:70px;font-size:34px}.scheme-title{font-size:15px}.scheme-desc{font-size:12px}.scheme-actions{grid-column:2;flex-direction:row;flex-wrap:wrap}.btn{font-size:11px;padding:7px 10px}.side-column{grid-template-columns:1fr}.admin-panel{grid-column:auto}.side-title{font-size:17px}}
 </style>
-<style id="compact-admin-controls-style">
-.admin-compact-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:260px;padding:7px 11px;margin:0 0 8px;border:1px solid #c8d6e3;border-radius:9px;background:#edf3f8;color:#163c60;font-size:12px;font-weight:800;box-shadow:none}
-.admin-compact-toggle:after{content:'＋';font-size:15px}.admin-compact-toggle[aria-expanded="true"]:after{content:'−'}
-.admin-compact-content[hidden]{display:none!important}
-.admin-compact-shell{padding:9px!important;margin-top:8px!important;border-radius:11px!important}
-.admin-compact-shell h2{font-size:16px!important;margin-bottom:7px!important}
-.admin-compact-shell label{font-size:12px!important;margin:7px 0 3px!important}
-.admin-compact-shell input,.admin-compact-shell select,.admin-compact-shell textarea{padding:8px 9px!important;font-size:13px!important}
-.admin-compact-shell textarea{min-height:76px}
-.admin-compact-shell button:not(.admin-compact-toggle){padding:7px 10px!important;font-size:12px!important;margin:3px 3px 0 0!important}
-.admin-compact-shell .status,.admin-compact-shell p{font-size:12px}
-</style>
-</head><body>
-<header class="site-head"><a href="index.html">← मुख्य पृष्ठ</a><h1>सरकारी योजनाएं</h1><p>योजना विवरण • पात्रता • दस्तावेज • आधिकारिक लिंक</p></header><nav class="site-nav">
-<a href="index.html">मुख्य पृष्ठ</a><a href="village.html">गांव परिचय</a><a href="janpratinidhi.html">जनप्रतिनिधि</a>
-<a href="schemes.html">योजनाएं</a><a href="facilities.html">ग्राम सुविधाएं</a><a href="online-services.html">ऑनलाइन सेवाएं</a>
-<a href="anganwadi.html">आंगनवाड़ी</a><a href="hospital.html">अस्पताल</a><a href="schools.html">विद्यालय</a>
-<a href="development.html">विकास कार्य</a><a href="live-news.html">Live News</a><a href="notices.html">सूचना/आदेश</a>
-<a href="documents.html">दस्तावेज</a><a href="gallery.html">गैलरी</a><a href="contact.html">संपर्क</a>
+</head>
+<body>
+<header class="site-head"><div class="brand"><div class="brand-mark">🌿</div><div><h1>खेड़िया ग्राम पंचायत</h1><p>GRAM PANCHAYAT DIGITAL PORTAL</p><p>मासलपुर, करौली, राजस्थान</p></div></div></header>
+<nav aria-label="मुख्य नेविगेशन">
+<a href="index.html">⌂ मुख्य पृष्ठ</a><a href="village.html">गांव परिचय</a><a href="janpratinidhi.html">जनप्रतिनिधि</a><a class="active" href="schemes.html">▦ योजनाएं</a><a href="facilities.html">ग्राम सुविधाएं</a><a href="gallery.html">गैलरी</a><a href="documents.html">दस्तावेज</a><a href="notices.html">सूचना एवं आदेश</a><a href="contact.html">संपर्क करें</a>
 </nav>
 <main>
-<section class="panel"><h2>सरकारी योजनाएं एवं महत्वपूर्ण जानकारी</h2><p class="muted">Admin योजना का नाम, पात्रता, जरूरी दस्तावेज, विवरण और आधिकारिक लिंक जोड़ सकता है। आवेदन से पहले संबंधित सरकारी विभाग की वेबसाइट पर जानकारी जांचें।</p><div id="scheme-list" class="grid"><p class="muted">योजनाएं लोड हो रही हैं...</p></div></section>
-<section id="scheme-admin" class="panel admin-box hidden"><h2>🔐 Admin: योजना जोड़ें / बदलें</h2>
-<label>योजना का नाम</label><input id="s-title" class="field" maxlength="140">
-<label>आइकन (वैकल्पिक, जैसे 🏠)</label><input id="s-icon" class="field" maxlength="8" value="🏛️">
-<label>विभाग / श्रेणी</label><input id="s-category" class="field" maxlength="120">
-<label>पूरी जानकारी</label><textarea id="s-description" class="field" maxlength="3500"></textarea>
-<label>पात्रता</label><textarea id="s-eligibility" class="field" maxlength="1800"></textarea>
-<label>जरूरी दस्तावेज</label><textarea id="s-documents" class="field" maxlength="1800"></textarea>
-<label>आधिकारिक आवेदन / जानकारी लिंक</label><input id="s-url" class="field" type="url" placeholder="https://...">
-<button id="s-save" class="btn">योजना सेव करें</button><button id="s-cancel" class="btn secondary hidden">नया फॉर्म</button><p id="s-status" class="status"></p></section>
-</main><footer><b>ग्राम पंचायत खेड़िया | Khediya Gram Panchayat</b><br>पंचायत समिति मासलपुर • जिला करौली • राजस्थान – 322242<br>यह स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
-
+<section class="hero"><div class="hero-copy"><span class="hero-kicker">🇮🇳 केंद्र एवं राज्य सरकार की योजनाएं</span><h2>सरकारी योजनाएं</h2><p>योजना की जानकारी, पात्रता, लाभ, जरूरी दस्तावेज और आवेदन प्रक्रिया एक ही स्थान पर।</p></div></section>
+<div class="crumb"><a href="index.html">⌂ मुख्य पृष्ठ</a>　›　सरकारी योजनाएं</div>
+<div class="layout">
+<section class="main-column">
+<div class="panel">
+<div class="search-row"><div class="search-wrap"><span>⌕</span><input id="search" class="search" type="search" placeholder="योजना का नाम खोजें..." aria-label="योजना खोजें"></div><select id="sort-category" class="select" aria-label="योजना श्रेणी चुनें"><option value="all">▦ सभी योजनाएं</option><option value="central">केंद्र सरकार</option><option value="state">राज्य सरकार</option><option value="other">अन्य योजनाएं</option></select></div>
+<div class="chips"><button class="chip active" data-filter="all">▦ सभी योजनाएं (<span id="total-count">0</span>)</button><button class="chip" data-filter="central">🏛 केंद्र सरकार (<span id="central-count">0</span>)</button><button class="chip" data-filter="state">राजस्थान सरकार (<span id="state-count">0</span>)</button><button class="chip" data-filter="other">▱ अन्य योजनाएं (<span id="other-count">0</span>)</button></div>
+<div class="section-head"><h2>उपलब्ध योजनाएं</h2><span id="result-count" class="count">0 योजनाएं</span></div>
+<div id="scheme-list" class="scheme-list"><div class="empty">योजनाएं लोड हो रही हैं...</div></div>
+</div>
+</section>
+<aside class="side-column">
+<section class="panel"><div class="side-title">⭐ लोकप्रिय योजनाएं</div><ul class="popular-list">
+<li><button data-search="प्रधानमंत्री आवास"><span class="tick">✓</span> प्रधानमंत्री आवास योजना (ग्रामीण)</button></li>
+<li><button data-search="मनरेगा"><span class="tick">✓</span> मनरेगा (MGNREGS)</button></li>
+<li><button data-search="आयुष्मान"><span class="tick">✓</span> आयुष्मान भारत योजना</button></li>
+<li><button data-search="किसान सम्मान"><span class="tick">✓</span> किसान सम्मान निधि</button></li>
+<li><button data-search="सामाजिक सुरक्षा पेंशन"><span class="tick">✓</span> सामाजिक सुरक्षा पेंशन योजना</button></li>
+</ul></section>
+<section class="panel"><div class="side-title">🔗 महत्वपूर्ण लिंक</div><ul class="links-list">
+<li><a href="https://www.india.gov.in/" target="_blank" rel="noopener">▣ केंद्र सरकार की योजनाएं　↗</a></li>
+<li><a href="https://rajasthan.gov.in/" target="_blank" rel="noopener">▣ राजस्थान सरकार की योजनाएं　↗</a></li>
+<li><a href="https://sje.rajasthan.gov.in/" target="_blank" rel="noopener">▣ सामाजिक न्याय एवं अधिकारिता विभाग　↗</a></li>
+<li><a href="https://nrega.nic.in/" target="_blank" rel="noopener">▣ मनरेगा आधिकारिक पोर्टल　↗</a></li>
+</ul></section>
+<section class="panel help-panel"><h3>🎧 सहायता / जानकारी</h3><p>किसी भी योजना से संबंधित जानकारी या सहायता के लिए ग्राम पंचायत कार्यालय से संपर्क करें।</p><a class="call-btn" href="contact.html">☎ कार्यालय से संपर्क करें</a></section>
+<section id="admin-panel" class="panel admin-panel">
+<button id="admin-toggle" class="admin-toggle" type="button" aria-expanded="false">⚙️ Admin Control <span>＋</span></button>
+<div id="admin-content" class="admin-content" hidden>
+<h3>योजना जोड़ें / अपडेट करें</h3><p class="admin-note">केवल अधिकृत Admin इस जानकारी को प्रकाशित कर सकता है।</p>
+<label for="s-title">योजना का नाम</label><input id="s-title" class="field" maxlength="140">
+<label for="s-icon">आइकन (वैकल्पिक)</label><input id="s-icon" class="field" maxlength="8" value="🏛️">
+<label for="s-category">विभाग / श्रेणी</label><input id="s-category" class="field" maxlength="120" placeholder="केंद्र सरकार / राज्य सरकार">
+<label for="s-description">योजना का विवरण</label><textarea id="s-description" class="field" maxlength="3500"></textarea>
+<label for="s-eligibility">पात्रता</label><textarea id="s-eligibility" class="field" maxlength="1800"></textarea>
+<label for="s-documents">जरूरी दस्तावेज</label><textarea id="s-documents" class="field" maxlength="1800"></textarea>
+<label for="s-url">आधिकारिक लिंक</label><input id="s-url" class="field" type="url" placeholder="https://...">
+<button id="s-save" class="btn primary" type="button">योजना सेव करें</button><button id="s-cancel" class="btn" type="button" hidden>रद्द करें</button><p id="s-status" class="status"></p>
+</div>
+<p id="admin-login-note" class="admin-note">योजना अपडेट करने के लिए अधिकृत Admin Login करें।</p><a id="admin-login" class="btn" href="live-news.html">🔐 Admin Login</a>
+</section>
+</aside>
+</div>
+</main>
+<footer><b>ग्राम पंचायत खेड़िया　|　पंचायत समिति मासलपुर　|　जिला करौली, राजस्थान – 322242</b><br>यह सरकारी योजनाओं की सूचना हेतु ग्राम पंचायत का स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</footer>
 <script type="module">
-import{firebaseConfig}from'./firebase-config.js';import{initializeApp,getApps,getApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';import{getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,serverTimestamp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMINS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];const $=id=>document.getElementById(id);let allowed=false,editId=null,records=[];
+import{firebaseConfig}from'./firebase-config.js';
+import{initializeApp,getApps,getApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import{getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,serverTimestamp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMINS=['kakainarahul2004@gmail.com','tinkulalmeena05@gmail.com'];const $=id=>document.getElementById(id);let allowed=false,editId=null,records=[],filter='all',query='';
 const fields=['title','icon','category','description','eligibility','documents','url'];
-function reset(){editId=null;fields.forEach(k=>$(('s-'+k)).value=k==='icon'?'🏛️':'');$('s-save').textContent='योजना सेव करें';$('s-cancel').classList.add('hidden');}
-function render(){const box=$('scheme-list');box.replaceChildren();if(!records.length){box.textContent='अभी योजनाएं Admin द्वारा जोड़ी नहीं गई हैं।';return;}records.forEach(r=>{const c=document.createElement('article');c.className='item-card';const h=document.createElement('h3');h.textContent=(r.icon||'🏛️')+' '+(r.title||'योजना');const p=document.createElement('p');p.textContent=r.description||'';const e=document.createElement('p');e.className='muted';e.textContent='पात्रता: '+(r.eligibility||'विवरण उपलब्ध नहीं');const d=document.createElement('p');d.className='muted';d.textContent='दस्तावेज: '+(r.documents||'विवरण उपलब्ध नहीं');c.append(h,p,e,d);if(r.url){const a=document.createElement('a');a.className='btn secondary';a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent='आधिकारिक लिंक खोलें';c.append(a);}if(allowed){const b=document.createElement('button');b.className='btn secondary';b.textContent='Edit';b.onclick=()=>{editId=r.id;fields.forEach(k=>$(('s-'+k)).value=r[k]||'');$('s-save').textContent='Update';$('s-cancel').classList.remove('hidden');$('scheme-admin').scrollIntoView({behavior:'smooth'});};const x=document.createElement('button');x.className='btn danger';x.textContent='Delete';x.onclick=async()=>{if(confirm('इस योजना को हटाएं?'))await deleteDoc(doc(db,'schemes',r.id));};c.append(b,x);}box.append(c);});}
-onAuthStateChanged(auth,u=>{allowed=!!u&&ADMINS.includes((u.email||'').toLowerCase());$('scheme-admin').classList.toggle('hidden',!allowed);render();});
-onSnapshot(collection(db,'schemes'),s=>{records=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));render();},e=>$('scheme-list').textContent='लोड नहीं हुआ: '+e.message);
-$('s-save').onclick=async()=>{if(!allowed)return;const data={};fields.forEach(k=>data[k]=$(('s-'+k)).value.trim());if(!data.title){$('s-status').textContent='योजना का नाम भरें।';return;}try{if(editId)await updateDoc(doc(db,'schemes',editId),{...data,updatedAt:serverTimestamp()});else await addDoc(collection(db,'schemes'),{...data,createdAt:serverTimestamp()});$('s-status').textContent='योजना सेव हो गई।';reset();}catch(e){$('s-status').textContent='सेव नहीं हुई: '+e.message;}};
+function group(r){const c=(r.category||'').toLowerCase();if(c.includes('राज्य')||c.includes('राजस्थान')||c.includes('state'))return'state';if(c.includes('केंद्र')||c.includes('केन्द्र')||c.includes('central')||c.includes('भारत सरकार'))return'central';return'other';}
+function reset(){editId=null;fields.forEach(k=>$('s-'+k).value=k==='icon'?'🏛️':'');$('s-save').textContent='योजना सेव करें';$('s-cancel').hidden=true;}
+function render(){const counts={all:records.length,central:records.filter(r=>group(r)==='central').length,state:records.filter(r=>group(r)==='state').length,other:records.filter(r=>group(r)==='other').length};$('total-count').textContent=counts.all;$('central-count').textContent=counts.central;$('state-count').textContent=counts.state;$('other-count').textContent=counts.other;$('sort-category').value=filter;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));const filtered=records.filter(r=>(filter==='all'||group(r)===filter)&&[r.title,r.description,r.category,r.eligibility].join(' ').toLowerCase().includes(query));$('result-count').textContent=filtered.length+' योजनाएं';const box=$('scheme-list');box.replaceChildren();if(!filtered.length){const e=document.createElement('div');e.className='empty';e.textContent=records.length?'आपकी खोज से मेल खाती कोई योजना नहीं मिली।':'अभी योजनाएं Admin द्वारा जोड़ी नहीं गई हैं।';box.append(e);return;}filtered.forEach(r=>{const c=document.createElement('article');c.className='scheme-card';const art=document.createElement('div');art.className='scheme-art';art.textContent=r.icon||'🏛️';const body=document.createElement('div');body.className='scheme-body';const h=document.createElement('h3');h.className='scheme-title';h.textContent=r.title||'सरकारी योजना';const tags=document.createElement('div');tags.className='tags';const t=document.createElement('span');t.className='tag '+group(r);t.textContent=group(r)==='central'?'केंद्र सरकार':group(r)==='state'?'राज्य सरकार':'अन्य योजना';tags.append(t);if(r.category){const cat=document.createElement('span');cat.className='tag';cat.textContent=r.category;tags.append(cat);}const desc=document.createElement('p');desc.className='scheme-desc';desc.textContent=r.description||'योजना का विवरण उपलब्ध नहीं है।';body.append(h,tags,desc);const actions=document.createElement('div');actions.className='scheme-actions';const detail=document.createElement('button');detail.className='btn';detail.textContent='ⓘ विवरण देखें';detail.onclick=()=>{const full=[r.description?'योजना का विवरण：\n'+r.description:'',r.eligibility?'\nपात्रता：\n'+r.eligibility:'',r.documents?'\nजरूरी दस्तावेज：\n'+r.documents:''].filter(Boolean).join('\n');alert((r.title||'योजना')+'\n\n'+full);};actions.append(detail);if(r.url){const a=document.createElement('a');a.className='btn primary';a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent='आधिकारिक लिंक ↗';actions.append(a);}if(allowed){const ed=document.createElement('button');ed.className='btn';ed.textContent='Edit';ed.onclick=()=>{editId=r.id;fields.forEach(k=>$('s-'+k).value=r[k]||'');$('s-save').textContent='Update';$('s-cancel').hidden=false;$('admin-content').hidden=false;$('admin-toggle').setAttribute('aria-expanded','true');$('admin-content').scrollIntoView({behavior:'smooth',block:'center'});};const del=document.createElement('button');del.className='btn delete';del.textContent='Delete';del.onclick=async()=>{if(confirm('क्या इस योजना को हटाना चाहते हैं?'))try{await deleteDoc(doc(db,'schemes',r.id));}catch(e){alert('Delete नहीं हुआ: '+e.message);}};actions.append(ed,del);}c.append(art,body,actions);box.append(c);});}
+onAuthStateChanged(auth,u=>{allowed=!!u&&ADMINS.includes((u.email||'').toLowerCase());$('admin-content').hidden=true;$('admin-login').hidden=allowed;$('admin-login-note').hidden=allowed;$('admin-panel').querySelector('h3')?.remove();$('admin-toggle').style.display=allowed?'flex':'none';if(allowed){$('admin-login-note').textContent='Admin access सक्रिय है।';$('admin-login-note').hidden=false;}render();});
+onSnapshot(collection(db,'schemes'),s=>{records=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));render();},e=>{$('scheme-list').textContent='योजनाएं लोड नहीं हुईं: '+e.message;});
+$('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});$('sort-category').addEventListener('change',e=>{filter=e.target.value;render();});document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render();}));document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',()=>{$('search').value=b.dataset.search;query=b.dataset.search.toLowerCase();filter='all';render();}));
+$('admin-toggle').onclick=()=>{const open=$('admin-content').hidden;$('admin-content').hidden=!open;$('admin-toggle').setAttribute('aria-expanded',String(open));$('admin-toggle').lastElementChild.textContent=open?'−':'＋';};
 $('s-cancel').onclick=reset;
-</script>
-
-<script id="compact-admin-controls-script">
-(()=>{
- const ids=['scheme-admin'];
- function compact(id){
-  const box=document.getElementById(id);
-  if(!box||box.dataset.compactReady==='1')return;
-  box.dataset.compactReady='1';
-  box.classList.add('admin-compact-shell');
-  const toggle=document.createElement('button');
-  toggle.type='button';toggle.className='admin-compact-toggle';
-  toggle.textContent='⚙️ Admin Control';toggle.setAttribute('aria-expanded','false');
-  const content=document.createElement('div');content.className='admin-compact-content';content.hidden=true;
-  while(box.firstChild)content.appendChild(box.firstChild);
-  toggle.addEventListener('click',()=>{const opening=content.hidden;content.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));toggle.textContent=opening?'⚙️ Admin Control बंद करें':'⚙️ Admin Control';});
-  box.append(toggle,content);
-  const nativeScroll=box.scrollIntoView.bind(box);
-  box.scrollIntoView=(...args)=>{content.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='⚙️ Admin Control बंद करें';nativeScroll(...args);};
- }
- function init(){ids.forEach(compact);}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- const observer=new MutationObserver(init);observer.observe(document.documentElement,{childList:true,subtree:true});
- setTimeout(()=>observer.disconnect(),12000);
-})();
+$('s-save').onclick=async()=>{if(!allowed){$('s-status').textContent='पहले Admin Login करें।';return;}const data={};fields.forEach(k=>data[k]=$('s-'+k).value.trim());if(!data.title){$('s-status').textContent='योजना का नाम भरें।';return;}if(data.url&&!/^https?:\/\//i.test(data.url)){$('s-status').textContent='कृपया सही आधिकारिक URL डालें।';return;}try{if(editId)await updateDoc(doc(db,'schemes',editId),{...data,updatedAt:serverTimestamp()});else await addDoc(collection(db,'schemes'),{...data,createdAt:serverTimestamp(),createdBy:auth.currentUser.email});$('s-status').textContent='योजना सफलतापूर्वक सेव हो गई।';reset();}catch(e){$('s-status').textContent='सेव नहीं हुई: '+e.message;}};
 </script>
 </body></html>
